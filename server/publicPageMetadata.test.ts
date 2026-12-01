@@ -73,6 +73,20 @@ describe("metadata in the HTML received by sharing crawlers", () => {
     );
   });
 
+  it("keeps Signal Forge reachable by URL but prevents indexing its archive", () => {
+    const archive = applyPublicPageMetadata(
+      template,
+      "/experiences/signal-forge/?utm_source=old-link"
+    );
+    expect(archive).toContain('<meta name="robots" content="noindex,follow"');
+    expect(archive).toContain('href="https://jceelabs.com/experiences/signal-forge"');
+    for (const path of ["/", "/experiences/evidence-engine"]) {
+      expect(applyPublicPageMetadata(template, path)).toContain(
+        '<meta name="robots" content="index,follow,max-image-preview:large"'
+      );
+    }
+  });
+
   it("does not promote unknown paths or use them as metadata", () => {
     expect(
       applyPublicPageMetadata(template, "/unknown/<script>alert(1)</script>")

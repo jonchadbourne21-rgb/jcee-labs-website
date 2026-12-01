@@ -13,6 +13,7 @@ const engine = read("components/magicpath/JCEEWorldLabEvidenceEngine.tsx");
 const forgePage = read("pages/SignalForgePage.tsx"), enginePage = read("pages/EvidenceEnginePage.tsx");
 const browser = read("../../scripts/public-surface-check.mjs");
 const footerVisual = read("../../scripts/footer-visual-capture.mjs");
+const sitemap = read("../public/sitemap.xml");
 
 describe("MagicPath concepts are isolated, bounded public experiences", () => {
   it("registers lazy routes and metadata without eager-loading the homepage", () => {
@@ -20,7 +21,6 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
       expect(routes.filter(x => x === route)).toHaveLength(1);
       expect(metadata[route].title).toContain("JCEE WorldLab");
       expect(home).toContain('<BrandFooter');
-      expect(footer).toContain(`href="${route}"`);
     }
     expect(app).toContain('lazy(() => import("./pages/SignalForgePage"))');
     expect(app).toContain('lazy(() => import("./pages/EvidenceEnginePage"))');
@@ -28,6 +28,14 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
     expect(app).toContain('<Route path="/experiences/evidence-engine" component={EvidenceEnginePage} />');
     expect(home).not.toContain("<JCEESignalForge");
     expect(home).not.toContain("<JCEEWorldLabEvidenceEngine");
+  });
+  it("preserves Signal Forge as an unlisted archive without hiding Evidence Engine", () => {
+    expect(footer).not.toContain('/experiences/signal-forge');
+    expect(enginePage).not.toContain('/experiences/signal-forge');
+    expect(sitemap).not.toContain('/experiences/signal-forge');
+    expect(forgePage).toContain("ARCHIVED INTERACTIVE CONCEPT");
+    expect(footer).toContain('href="/experiences/evidence-engine"');
+    expect(sitemap).toContain('/experiences/evidence-engine');
   });
   it("preserves correct website chrome and primary H1 within each prototype", () => {
     for (const s of [forgePage,enginePage]) {
@@ -68,9 +76,9 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
     expect(browser).toContain("Evidence Engine browser-local reconciliation did not update observed status");
     expect(browser).toContain("Evidence Engine workspace navigation is not vertically stacked in the sidebar");
     expect(read("pages/worldlab-experiences.css")).toContain('.je-sidebar nav[aria-label="Workspace navigation"]');
-    expect(footerVisual).toContain("assert.equal(v.links.length,24)");
+    expect(footerVisual).toContain("assert.equal(v.links.length,23)");
     expect(footerVisual).toContain("href === '/research#builds-and-experiments'");
-    expect(footerVisual).toContain("href === '/experiences/signal-forge'");
+    expect(footerVisual).toContain("href === '/experiences/signal-forge').length,0");
     expect(footerVisual).toContain("href === '/experiences/evidence-engine'");
   });
 });

@@ -15,7 +15,6 @@ export default function EvidenceEnginePage() {
         <div className="experience-gateway">
           <p>EVIDENCE ENGINE · Review the outcome. Fictional records. No live system access.</p>
           <nav aria-label="Explore JCEE interface studies">
-            <a href="/experiences/signal-forge">Explore Signal Forge ↗</a>
             <a href="/technology">Engineering evidence ↗</a>
           </nav>
         </div>
