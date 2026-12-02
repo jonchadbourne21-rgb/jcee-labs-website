@@ -16,3 +16,32 @@
  #root#root#root .animated-brand-stacked { display:block; }
  #root#root#root .animated-brand { max-width:340px; }
 }
+
+/* The shared footer's desktop identity spans the same width as its links.
+   Keep the established stacked mobile lockup. */
+@media (min-width: 1001px) {
+ #root .brand-footer.brand-footer--wide {
+   --footer-gutter: max(36px, calc((100vw - 1280px) / 2));
+   box-sizing: border-box;
+   max-width: none;
+   width: 100%;
+   padding-inline: var(--footer-gutter) !important;
+ }
+ #root .brand-footer.brand-footer--wide .brand-footer-field {
+   margin-inline: calc(-1 * var(--footer-gutter));
+   mask-image: none;
+ }
+ #root .brand-footer--wide .brand-footer-bottom-identity > div {
+   align-items: center;
+ }
+ #root#root#root .brand-footer--wide .animated-brand {
+   box-sizing: border-box;
+   width: 100%;
+   max-width: none;
+   margin-inline: 0;
+   padding: clamp(20px, 2.6vw, 38px);
+ }
+ #root .brand-footer--wide .footer-founder {
+   text-align: center;
+ }
+}

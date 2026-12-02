@@ -6,7 +6,7 @@ const projects = [
   { id: "hosted-evidence-november", title: "Evidence services & connected interfaces", type: "Software", value: "Give people a record they can retrieve, inspect, and reconstruct.", application: "Building blocks for operational review, incident investigation, and evidence access through connected tools." },
   { id: "formal-foundation-november", title: "CBAW: authority, action & evidence", type: "Formal research", value: "Make the obligations behind an authorized action explicit.", application: "A formal foundation for evaluating how permission, an action, and its evidence are connected within a defined system." },
   { id: "quantum-record-verification", title: "Quantum experiments & record verification", type: "Hardware research", value: "Connect a circuit's intended execution to retained provider records.", application: "Research into reproducible experiments, measurement, and the relationship between models and observed outcomes." },
-  { id: "artle-november", title: "ARTLE: embodied synthetic worlds", type: "Architecture & simulation direction", value: "Explore how perception, action, and replay can meet in a modeled world.", application: "A research direction for manipulation, transport, and inspection, with physical fidelity treated as an explicit engineering requirement." },
+  { id: "artle-november", title: "ARTLE Minds", type: "Robotics research", value: "Watch a recorded simulated transfer from pickup to placement.", application: "Meet ARTLE, ALCO, VELA, and ALVI and see what the transfer evidence establishes." },
 ];
 
 export default function BuildsAndExperiments() {
@@ -29,7 +29,8 @@ export default function BuildsAndExperiments() {
             <p>{record.boundary}</p>
             <p className="editorial-kicker">Evidence record: {record.date}</p>
           </details>
-          <a className="editorial-text-link" href={`${import.meta.env.BASE_URL}registry#${project.id}`}>Explore the record →</a>
+          {project.id === "artle-november" && <a className="editorial-text-link" href={`${import.meta.env.BASE_URL}research/artle-minds`}>Explore ARTLE Minds →</a>}
+          <a className="editorial-text-link" href={`${import.meta.env.BASE_URL}registry#${project.id}`}>{project.id === "artle-november" ? "Read the architecture record →" : "Explore the record →"}</a>
         </article>;
       })}
     </div>

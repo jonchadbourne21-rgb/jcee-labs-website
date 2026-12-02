@@ -114,7 +114,7 @@ fs.writeFileSync(
   JSON.stringify(routeMetadata, null, 2) + "\n"
 );
 
-// Inventory is shared by sitemap generation, prerendering, and production routing.
+// Routable pages are prerendered even when they are not eligible for the sitemap.
 const publicRoutes = [
   ...new Set(
     [
@@ -129,7 +129,9 @@ fs.writeFileSync(
   JSON.stringify(publicRoutes, null, 2) + "\n"
 );
 fs.copyFileSync("robots.txt", "client/public/robots.txt");
-const sitemapRoutes = publicRoutes.filter(p => p !== "/research-evidence");
+const sitemapRoutes = publicRoutes.filter(
+  p => p !== "/research-evidence" && p !== "/experiences/signal-forge"
+);
 fs.writeFileSync(
   "client/public/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

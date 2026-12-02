@@ -56,6 +56,12 @@ export function applyPublicPageMetadata(html: string, requestPath: string) {
       /(<meta\s+property="og:type"\s+content=")[^"]*/,
       (_, prefix) => `${prefix}${meta.type || "website"}`
     );
+  if (pathname === "/experiences/signal-forge") {
+    result = result.replace(
+      'content="index,follow,max-image-preview:large"',
+      'content="noindex,follow"'
+    );
+  }
   if (meta.publishedTime) {
     result = result.replace(
       "</head>",

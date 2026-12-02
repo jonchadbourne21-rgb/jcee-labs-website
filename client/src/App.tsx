@@ -35,6 +35,7 @@ const InfrastructurePage = lazy(() => import("./pages/InfrastructurePage"));
 const TechnologyPage = lazy(() => import("./pages/TechnologyPage"));
 const EngineeringLogPage = lazy(() => import("./pages/EngineeringLogPage"));
 const ResearchTopicPage = lazy(() => import("./pages/ResearchTopicPage"));
+const ArtleMindsPage = lazy(() => import("./pages/ArtleMindsPage"));
 const ResearchPage = lazy(() => import("./pages/ResearchPage"));
 const ResearchFieldsPage = lazy(() => import("./pages/ResearchFieldsPage"));
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
@@ -177,6 +178,7 @@ function Router() {
         <Route path="/research/evidence-standards">
           {() => <ResearchTopicPage topic="evidence-standards" />}
         </Route>
+        <Route path="/research/artle-minds" component={ArtleMindsPage} />
         <Route path="/research" component={ResearchPage} />
         <Route path="/resources" component={ResourcesPage} />
         <Route path="/company" component={CompanyPage} />
