@@ -9,7 +9,7 @@ export default function BrandFooter({
   backToTopHref = "/#top",
 }: BrandFooterProps) {
   return (
-    <footer className="brand-footer">
+    <footer className="brand-footer brand-footer--wide">
       <div className="brand-footer-field" aria-hidden="true">
         <HexWaveField variant="worldlab" seed={11} intensity={1.1} waveCount={3} pulse className="signature-field" />
       </div>
@@ -41,6 +41,7 @@ export default function BrandFooter({
           <a href="/resources">Blog and resources</a>
           <a href="/research">Research publications</a>
           <a href="/research#builds-and-experiments">Builds &amp; experiments</a>
+          <a href="/research/artle-minds">ARTLE Minds · Robotics research</a>
           <a href="/research/fields">Research fields</a>
           <a href="/experiences/evidence-engine">Evidence Engine · Interface study</a>
           <a href="/registry">Public Registry</a>
@@ -68,7 +69,7 @@ export default function BrandFooter({
 
       <div className="brand-footer-meta">
         <span>© {new Date().getFullYear()} JCEE Labs LLC</span>
-        <a href={backToTopHref} aria-label="Back to the top of the home page">BACK TO TOP ↑</a>
+        <a href={backToTopHref} aria-label={backToTopHref.startsWith("#") ? "Back to the top of this page" : "Back to the top of the home page"}>BACK TO TOP ↑</a>
       </div>
     </footer>
   );
