@@ -4,7 +4,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import InternalRouteNavigation from "./components/InternalRouteNavigation";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 
 const Home = lazy(() => import("./pages/Home"));
 const EditorialSite = lazy(() => import("./pages/EditorialSite"));
@@ -58,6 +58,11 @@ function RouteShimmer() {
 // Finding an ID in prerendered/hidden markup alone does not mean it can scroll.
 function RouteScrollManager() {
   const [location] = useLocation();
+  const previousLocation = useRef(location);
+  // The outer App may mount while this route is still waiting for JavaScript.
+  useEffect(() => {
+    document.getElementById("root")?.setAttribute("data-client-ready", "true");
+  }, []);
 
   useLayoutEffect(() => {
     let firstFrame = 0;
@@ -94,7 +99,10 @@ function RouteScrollManager() {
     for (const event of events) window.addEventListener(event, scroll);
     window.addEventListener("wheel", cancel, { passive: true });
     window.addEventListener("touchstart", cancel, { passive: true });
-    scroll();
+    // A direct, unfragmented visit already has its native scroll position.
+    // A delayed reset here can undo scrolling to a link just before a click.
+    if (previousLocation.current !== location || window.location.hash) scroll();
+    previousLocation.current = location;
     return () => {
       cancel();
       for (const event of events) window.removeEventListener(event, scroll);
@@ -224,9 +232,6 @@ function Router() {
 }
 
 function App() {
-  useEffect(() => {
-    document.getElementById("root")?.setAttribute("data-client-ready", "true");
-  }, []);
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
