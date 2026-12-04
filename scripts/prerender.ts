@@ -33,9 +33,13 @@ try {
   for (const route of routes) {
     const body = await render(route);
     if (!body.includes("<h1")) throw new Error(`Missing rendered H1: ${route}`);
+    // These landing pages have deterministic first renders and can reuse the
+    // existing DOM while their interactive route modules are downloading.
+    const rootAttributes = ["/", "/solutions", "/technology"].includes(route)
+      ? ` data-prerendered-path="${route}"` : "";
     const html = applyPublicPageMetadata(template, route).replace(
       '<div id="root"></div>',
-      () => `<div id="root">${body}</div>`
+      () => `<div id="root"${rootAttributes}>${body}</div>`
     );
     const directory = path.join(root, route.slice(1));
     fs.mkdirSync(directory, { recursive: true });
