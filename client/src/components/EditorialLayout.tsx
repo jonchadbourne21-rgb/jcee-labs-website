@@ -1,10 +1,29 @@
 import routeMetadata from "@/content/routeMetadata.json";
 import type { ReactNode } from "react";
 import BrandFooter from "./BrandFooter";
-import SignaturePanel from "./SignaturePanel";
+import "./signature-panel.css";
 import CoreHeader, { type CoreHeaderCurrent } from "./CoreHeader";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation } from "wouter";
+
+const SignaturePanel = lazy(() => import("./SignaturePanel"));
+
+function EditorialArtwork({ label, title }: { label: string; title: string }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    // Give the browser a paint opportunity before importing the canvas.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setReady(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const placeholder = <div className="signature-panel editorial-hero-art" aria-hidden="true" />;
+  return ready ? (
+    <Suspense fallback={placeholder}>
+      <SignaturePanel className="editorial-hero-art" label={label} seedKey={title} />
+    </Suspense>
+  ) : placeholder;
+}
 
 export default function EditorialLayout({
   title,
@@ -65,7 +84,7 @@ export default function EditorialLayout({
             <h1>{title}</h1>
             <p className="editorial-deck">{description}</p>
           </div>
-          <SignaturePanel className="editorial-hero-art" label={eyebrow} seedKey={title} />
+          <EditorialArtwork label={eyebrow} title={title} />
         </header>
         {children}
       </div>

@@ -4,6 +4,8 @@ import ProductOverview from "@/components/ProductOverview";
 import TechnicalBento from "@/components/TechnicalBento";
 import CapabilityCatalog from "@/components/CapabilityCatalog";
 import "./home-editorial-refresh.css";
+import "@/evidence-home.css";
+import "@/pages/worldlab-home.css";
 
 /**
  * Buyer-first homepage: one hero with the three ways to work with us, the
