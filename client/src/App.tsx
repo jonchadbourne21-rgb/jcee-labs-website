@@ -4,7 +4,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import InternalRouteNavigation from "./components/InternalRouteNavigation";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 
 const Home = lazy(() => import("./pages/Home"));
 const EditorialSite = lazy(() => import("./pages/EditorialSite"));
@@ -60,11 +60,9 @@ function RouteScrollManager() {
   const [location] = useLocation();
   const previousLocation = useRef(location);
   // The outer App may mount while this route is still waiting for JavaScript.
-  useEffect(() => {
-    document.getElementById("root")?.setAttribute("data-client-ready", "true");
-  }, []);
-
   useLayoutEffect(() => {
+    const root = document.getElementById("root");
+    root?.setAttribute("data-client-ready", "true");
     let firstFrame = 0;
     let secondFrame = 0;
     const cancel = () => {
@@ -104,6 +102,8 @@ function RouteScrollManager() {
     if (previousLocation.current !== location || window.location.hash) scroll();
     previousLocation.current = location;
     return () => {
+      // Suspense runs layout cleanup when it hides the outgoing route.
+      root?.removeAttribute("data-client-ready");
       cancel();
       for (const event of events) window.removeEventListener(event, scroll);
       window.removeEventListener("wheel", cancel);
