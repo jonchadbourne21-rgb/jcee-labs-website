@@ -3,6 +3,7 @@ import CoreHeader from "@/components/CoreHeader";
 import BrandFooter from "@/components/BrandFooter";
 import "./home-editorial-refresh.css";
 import { buildConsultationDraft, consultationServices } from "@/lib/consultationDraft";
+import "@/consultation-preview.css";
 
 const serviceGroups = [
   ["01", "Architecture & systems", "AI and software architecture, systems analysis, engineering design, and discovery."],

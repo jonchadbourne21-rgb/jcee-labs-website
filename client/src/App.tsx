@@ -4,10 +4,10 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import InternalRouteNavigation from "./components/InternalRouteNavigation";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-import EditorialSite from "./pages/EditorialSite";
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 
+const Home = lazy(() => import("./pages/Home"));
+const EditorialSite = lazy(() => import("./pages/EditorialSite"));
 const AssurancePage = lazy(() => import("./pages/AssurancePage"));
 const CareerPortfolio = lazy(() => import("./pages/CareerPortfolio"));
 const CharterV11 = lazy(() => import("./pages/CharterV11"));

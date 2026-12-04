@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import "@/vow-durability.css";
 
 type DemoState = "armed" | "crashed" | "recovering" | "verified";
 

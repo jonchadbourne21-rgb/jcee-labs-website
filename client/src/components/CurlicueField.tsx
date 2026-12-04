@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import "@/curlicue.css";
 
 const ALPHA = Math.SQRT2 - 1;
 const TAU = Math.PI * 2;

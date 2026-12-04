@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import "@/qcs-gate.css";
 
 type Phase = "unknown" | "proved" | "stale" | "disproved";
 
