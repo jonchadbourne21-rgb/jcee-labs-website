@@ -45,9 +45,12 @@ export const getMobileMenuState = (menuOpen: boolean) =>
 export default function CoreHeader({
   current,
   integrated = false,
-  contactLabel = "Discuss your workflow",
-  contactHref = `${import.meta.env.BASE_URL}consultation`,
+  contactLabel = "Request a demo",
+  contactHref = `${import.meta.env.BASE_URL}consultation?interest=evidence-engine`,
 }: CoreHeaderProps) {
+  const compactContactLabel = contactLabel === "Request a demo"
+    ? "Demo"
+    : contactLabel === "Discuss your workflow" ? "Let’s talk" : undefined;
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
@@ -194,9 +197,9 @@ export default function CoreHeader({
           </nav>
         </div>
 
-        <a className="header-contact" href={contactHref}>
-          <span className={contactLabel === "Discuss your workflow" ? "contact-label-full" : undefined}>{contactLabel}</span>
-          {contactLabel === "Discuss your workflow" && <span className="contact-label-short">Let’s talk</span>}
+        <a className="header-contact" href={contactHref} aria-label={contactLabel}>
+          <span className={compactContactLabel ? "contact-label-full" : undefined}>{contactLabel}</span>
+          {compactContactLabel && <span className="contact-label-short">{compactContactLabel}</span>}
           <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.8} />
         </a>
       </div>

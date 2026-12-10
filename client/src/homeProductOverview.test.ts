@@ -33,8 +33,8 @@ describe("homepage binary-first landing", () => {
     expect(section).toContain("Put AI to work.");
     expect(section).toContain("Stay in control.");
     expect(section).toContain("We build custom software and connect the systems your business");
-    expect(section).toContain('href="/consultation"');
-    expect(section).toContain('href="/solutions"');
+    expect(section).toContain('href="/consultation?interest=evidence-engine"');
+    expect(section).toContain('href="#story"');
     expect(section).toContain('href="/solutions#assessment"');
     expect(section).toContain('href="/solutions#build"');
   });

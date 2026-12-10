@@ -312,7 +312,7 @@ try {
     title: document.querySelector('h1')?.textContent,
     distributionLink: !!document.querySelector('.site-header a[href="${prefix}/solutions/distribution"]'),
     story: !!document.querySelector('#story'),
-    inquiry: !!document.querySelector('a.customer-button[href="${prefix}/consultation"]')
+    inquiry: !!document.querySelector('a.customer-button[href="${prefix}/consultation?interest=evidence-engine"]')
   })`);
   if (!/Put AI to work\.\s*Stay in control\./.test(commercial.title ?? "") || commercial.distributionLink || !commercial.story || !commercial.inquiry)
     failures.push("Customer-led homepage contract failed: " + JSON.stringify(commercial));
@@ -373,7 +373,7 @@ try {
     productOverview.panelBackground !== "rgb(8, 11, 18)" ||
     productOverview.headingColor !== "rgb(240, 245, 251)" ||
     productOverview.primaryBackground !== "rgb(106, 184, 255)" ||
-    !productOverview.primaryHref?.endsWith("/consultation") ||
+    productOverview.primaryHref !== `${prefix}/consultation?interest=evidence-engine` ||
     !productOverview.offers?.includes("Workflow Assurance assessment") ||
     !productOverview.offers?.includes("Build around your business") ||
     !productOverview.offers?.includes("Build the next step together") ||
@@ -941,6 +941,81 @@ try {
   if (!consultationResubmitted.ready || !consultationResubmitted.updated || consultationResubmitted.stale) {
     failures.push('consultation did not regenerate its draft from the current form');
   }
+
+  // Intent-only navigation must update the same route and clear stale form state.
+  // Other query parameters must preserve the visitor's in-progress request.
+  const readConsultation = () => evaluate(page.send, `({
+    title: document.querySelector('#consult-title')?.textContent || '',
+    service: document.querySelector('#consult-service')?.value,
+    name: document.querySelector('#consult-name')?.value,
+    summary: document.querySelector('#consult-summary')?.value,
+    draft: document.querySelector('.preview-draft-review')?.textContent || '',
+    headerHref: document.querySelector('.header-contact')?.getAttribute('href')
+  })`);
+  const waitForIntent = async demo => {
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const state = await readConsultation();
+      if (state.title.includes(demo ? 'See Evidence Engine.' : 'A real problem.')) return state;
+      await sleep(100);
+    }
+    return readConsultation();
+  };
+  const checkFreshIntent = async (demo, label) => {
+    const state = await waitForIntent(demo);
+    if (!state.title.includes(demo ? 'See Evidence Engine.' : 'A real problem.') ||
+        state.service !== (demo ? 'Evidence Engine demo' : '') || state.name || state.summary || state.draft ||
+        state.headerHref !== `${prefix}/consultation?interest=evidence-engine`) {
+      failures.push(`${label}: wrong intent or stale consultation fields: ${JSON.stringify(state)}`);
+    }
+  };
+  await evaluate(page.send, `history.pushState(null, '', '${prefix}/consultation?interest=evidence-engine')`);
+  await checkFreshIntent(true, 'query-only demo navigation');
+  await evaluate(page.send, `(() => {
+    const setField = (id, value) => {
+      const el = document.getElementById(id);
+      const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    setField('consult-name', 'Demo Fixture');
+    setField('consult-email', 'demo@example.invalid');
+    setField('consult-summary', 'Demo fixture workflow');
+    document.querySelector('.preview-consult-form').requestSubmit();
+  })()`);
+  await waitForDraft('Demo fixture workflow');
+  const demoDraft = await readConsultation();
+  if (!demoDraft.draft.includes('[EVIDENCE ENGINE DEMO REQUEST]') ||
+      !demoDraft.draft.includes('Service interest: Evidence Engine demo') ||
+      !demoDraft.draft.includes('NOT SENT YET')) failures.push('demo intent missing from honest email fallback');
+  await evaluate(page.send, `history.pushState(null, '', '${prefix}/consultation?interest=evidence-engine&utm_source=fixture')`);
+  await sleep(150);
+  const trackedDraft = await readConsultation();
+  if (trackedDraft.name !== 'Demo Fixture' || trackedDraft.summary !== 'Demo fixture workflow' ||
+      trackedDraft.draft !== demoDraft.draft) failures.push('tracking-only query change discarded the request');
+
+  await evaluate(page.send, `(() => {
+    const select = document.querySelector('#consult-service');
+    select.value = 'Custom workflow software and integration';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await sleep(150);
+  if ((await readConsultation()).draft) failures.push('changing demo interest retained a stale draft');
+  await evaluate(page.send, `document.querySelector('.preview-consult-form').requestSubmit()`);
+  await waitForDraft('Custom workflow software and integration');
+  const overrideDraft = await readConsultation();
+  if (!overrideDraft.draft.includes('[FREE CONSULTATION REQUEST]') ||
+      overrideDraft.draft.includes('[EVIDENCE ENGINE DEMO REQUEST]')) failures.push('visitor service override was not respected');
+
+  await evaluate(page.send, `history.pushState(null, '', '${prefix}/consultation?interest=unrecognized')`);
+  await checkFreshIntent(false, 'unrecognized interest');
+  await evaluate(page.send, 'history.back()');
+  await checkFreshIntent(true, 'Back to demo intent');
+  await evaluate(page.send, 'history.forward()');
+  await checkFreshIntent(false, 'Forward to general intent');
+  await navigate(page.send, baseUrl, '/consultation?interest=evidence-engine');
+  await checkFreshIntent(true, 'direct demo request link');
+  console.log('Consultation intent checked: demo preselection and fallback, visitor override, tracking preservation, Back/Forward reset, and direct link.');
 
   await navigate(page.send, baseUrl, "/terms");
   const termsText = await readBody(page.send);

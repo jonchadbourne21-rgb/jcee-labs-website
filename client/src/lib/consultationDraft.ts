@@ -6,7 +6,10 @@ export type ConsultationFields = {
   summary: string;
 };
 
+export const evidenceEngineDemoInterest = "Evidence Engine demo";
+
 export const consultationServices = [
+  evidenceEngineDemoInterest,
   "Custom workflow software and integration",
   "Design partner / shadow-mode pilot",
   "Distribution and order integrity",
@@ -19,9 +22,10 @@ export const consultationServices = [
 
 export function buildConsultationDraft(fields: ConsultationFields) {
   const company = fields.organization.trim();
-  const subject = `[FREE CONSULTATION REQUEST] ${company || fields.name.trim()}`;
+  const demoRequest = fields.service === evidenceEngineDemoInterest;
+  const subject = `[${demoRequest ? "EVIDENCE ENGINE DEMO REQUEST" : "FREE CONSULTATION REQUEST"}] ${company || fields.name.trim()}`;
   const body = [
-    "JCEE WorldLab — first consultation request",
+    demoRequest ? "JCEE WorldLab — Evidence Engine demo request" : "JCEE WorldLab — first consultation request",
     "Free first call: 10–30 minutes.",
     "",
     `Name: ${fields.name.trim()}`,

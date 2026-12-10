@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { buildConsultationDraft } from "./lib/consultationDraft";
+import { buildConsultationDraft, evidenceEngineDemoInterest } from "./lib/consultationDraft";
 
 const base = {
   name: "Avery & Sam",
@@ -40,6 +40,17 @@ describe("free consultation preview", () => {
     expect(result.body).toContain("Service interest: Not selected");
     expect(result.subject).not.toContain("confirmed");
   });
+  it("carries the selected demo interest into the safely encoded email fallback", () => {
+    const result = buildConsultationDraft({ ...base, service: evidenceEngineDemoInterest });
+    const url = new URL(result.mailto);
+    expect(result.subject).toBe("[EVIDENCE ENGINE DEMO REQUEST] Example & Co");
+    expect(result.body).toContain("Service interest: Evidence Engine demo");
+    expect(url.searchParams.get("subject")).toBe(result.subject);
+    expect(url.searchParams.get("body")).toBe(result.body);
+    expect(result.body).toContain("does not book an appointment");
+    // A visitor can override the suggested interest and still request other work.
+    expect(buildConsultationDraft(base).subject).toBe("[FREE CONSULTATION REQUEST] Example & Co");
+  });
   it("keeps the customer story linked to an accurately described consultation request", () => {
     const home = readFileSync(
       path.join(import.meta.dirname, "pages/Home.tsx"),
@@ -49,7 +60,7 @@ describe("free consultation preview", () => {
       path.join(import.meta.dirname, "pages/ConsultationPreview.tsx"),
       "utf8"
     );
-    expect(home).toContain('href="/consultation"');
+    expect(home).toContain('href="/consultation?interest=evidence-engine"');
     expect(inquiry).toContain("Send request");
     expect(inquiry).toContain("api/consultation");
     expect(inquiry).toContain("sales@jceelabs.com");

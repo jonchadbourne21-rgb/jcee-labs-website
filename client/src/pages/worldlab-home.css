@@ -123,7 +123,7 @@
 }
 @media(max-width:900px) {
  #root#root#root .worldlab-home .site-header { height:80px!important;min-height:80px!important;padding-inline:22px!important; }
- #root#root#root .worldlab-home .site-header .header-contact {display:none;}
+ #root#root#root .worldlab-home .site-header .header-contact {display:inline-flex;min-height:44px;padding:10px 12px!important;}
  #root#root#root .worldlab-home .site-header .wordmark {font-size:22px!important;}
 }
 /* Retained request-to-record controls must remain legible on the dark surface. */
