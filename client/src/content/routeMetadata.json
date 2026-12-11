@@ -153,6 +153,22 @@
     "title": "Software, Integration & Partnerships | JCEE WorldLab",
     "description": "Build custom business software and connect your systems with clear controls. Explore workflow assessments, implementation, and design partnerships."
   },
+  "/products": {
+    "title": "Products and Engineering Technology | JCEE WorldLab",
+    "description": "Explore Evidence Engine, our synthetic Order Intelligence prototype, execution technology, and the engineering infrastructure behind WorldLab's software."
+  },
+  "/services": {
+    "title": "Custom Software & Engineering Services | JCEE WorldLab",
+    "description": "Define, build and test business software, systems integrations and reviewable automation. Explore engineering assessments, implementation and partnerships."
+  },
+  "/work": {
+    "title": "Our Work: Software and Tested Prototypes | JCEE WorldLab",
+    "description": "Explore working synthetic prototypes, interactive interface studies and dated engineering results, with clear descriptions of what each test establishes."
+  },
+  "/experiences/order-intelligence": {
+    "title": "Order Intelligence: Sample Workflow | JCEE WorldLab",
+    "description": "Replay nine synthetic order-workflow outcomes from the tested Order Intelligence prototype. Review mock permissions and results without live ERP access."
+  },
   "/blog/recovery-with-current-permission": {
     "title": "Recovering Work Without Losing the Permission Boundary — JCEE WorldLab",
     "description": "Our November engineering update adds native interruption tests, installed client qualification and hosted evidence while keeping the full integration gate open.",
@@ -260,21 +276,5 @@
     "description": "The broad operational-burden claim did not survive the tested comparison. A narrower integration-surface result remains.",
     "type": "article",
     "publishedTime": "2026-09-14T00:00:00Z"
-  },
-  "/products": {
-    "title": "Products and Engineering Technology | JCEE WorldLab",
-    "description": "Explore Evidence Engine, our synthetic Order Intelligence prototype, execution technology, and the engineering infrastructure behind WorldLab's software."
-  },
-  "/services": {
-    "title": "Custom Software & Engineering Services | JCEE WorldLab",
-    "description": "Define, build and test business software, systems integrations and reviewable automation. Explore engineering assessments, implementation and partnerships."
-  },
-  "/work": {
-    "title": "Our Work: Software and Tested Prototypes | JCEE WorldLab",
-    "description": "Explore working synthetic prototypes, interactive interface studies and dated engineering results, with clear descriptions of what each test establishes."
-  },
-  "/experiences/order-intelligence": {
-    "title": "Order Intelligence: Sample Workflow | JCEE WorldLab",
-    "description": "Replay nine synthetic order-workflow outcomes from the tested Order Intelligence prototype. Review mock permissions and results without live ERP access."
   }
 }
