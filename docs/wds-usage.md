@@ -2,7 +2,7 @@
 Source: WDS-1.0-F0; Figma master OVjzKZQOoButlPqOQVNIkl, version 2431543821401324097. Parent PR 112, commit 0b0a26efadd490df652114ec617fc8d989cb51dc.
 
 ## Brand
-Use the existing approved compact wordmarks in client/public/brand/jcee-worldlab-compact-dark.svg and jcee-worldlab-compact-light.svg. Select for background contrast as CoreHeader does. Preserve aspect ratio, orbital geometry, lettering and original asset colors; do not redraw, stretch, recolor or overlay text. Keep surrounding space clear. Orbital graphics are supporting motifs, not substitutes for the wordmark. Marketing uses the dark institutional palette; product surfaces support Light and Dark. Use the tagline Intelligence that leaves receipts.
+Use the approved broken-orbit JWL mark beside the WorldLab lettering in the header. The dark- and light-background lockups are in client/public/brand/jwl-worldlab-header-{dark,light}.svg. Preserve their aspect ratio, lettering and four original mark paths. Keep surrounding space clear. Orbital graphics are supporting motifs, not substitutes for the wordmark. Marketing uses the dark institutional palette; product surfaces support Light and Dark. Use the tagline Intelligence that leaves receipts.
 
 ## Foundations
 design/worldlab.tokens.json is the source of truth; generate CSS with pnpm foundations:generate and verify with pnpm foundations:check. Use semantic roles rather than literal palette values. Space Grotesk for display, DM Sans for body, IBM Plex Mono for technical data. Preserve existing responsive breakpoints, focus visibility and reduced-motion rules. Use 44px minimum interactive targets where the shared control token applies. Status labels must remain readable without color.
