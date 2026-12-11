@@ -7,8 +7,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const retiredRoutes = [
-  "/products",
-  "/services",
   "/team",
   "/faq",
   "/truerpm",
@@ -442,7 +440,7 @@ try {
       bento: bento.length,
       noBentoStatusChrome: bento.length === 3 && bento.every(tile => !tile.querySelector('.wl-bento-signal, .wl-bento-disclosure')),
       scrollStory: !!story,
-      accessibleNav: JSON.stringify([...document.querySelectorAll('.desktop-nav a')].map(a => [a.textContent.trim(),a.getAttribute('href')])) === JSON.stringify([['Products','/products'],['Industry Solutions','/solutions'],['Engineering Services','/services'],['Our Work','/work'],['Research','/research'],['Company','/company']])
+      accessibleNav: JSON.stringify([...document.querySelectorAll('.desktop-nav a')].map(a => [a.textContent.trim(),a.getAttribute('href')?.replace(/^\\/jcee-labs-website(?=\\/)/,'')])) === JSON.stringify([['Products','/products'],['Industry Solutions','/solutions'],['Engineering Services','/services'],['Our Work','/work'],['Research','/research'],['Company','/company']])
     };
   })()`);
   if (
@@ -1229,6 +1227,54 @@ try {
     })()`);
     if (!band.h || band.h > 100 || band.lit < 10 || band.overflow) failures.push(`Phone signature band ${route}: ${JSON.stringify(band)}`);
   }
+  await page.send("Emulation.clearDeviceMetricsOverride", {});
+
+
+  // The commercial sample walkthrough has its own deterministic browser
+  // acceptance. Exercise both static delivery prefixes as well as the app.
+  const replayRoute="/experiences/order-intelligence";
+  const replayCases=[
+    ["lost_reply_committed","Observed","PASS","1",4,"TIMEOUT","AVAILABLE"],
+    ["lost_reply_missing","Uncertain","MISSING ORDER","1",4,"TIMEOUT","AVAILABLE"],
+    ["observer_unavailable","Uncertain","Not checked","1",4,"TIMEOUT","UNAVAILABLE"],
+    ["field_mismatch","Held","FIELD MISMATCH","1",4,"ACKNOWLEDGED","AVAILABLE"],
+    ["duplicate_order","Held","DUPLICATE ORDER","1",4,"TIMEOUT","AVAILABLE"],
+    ["ppa","Observed","PASS","1",4,"ACKNOWLEDGED","AVAILABLE"],
+    ["acknowledged","Observed","PASS","1",4,"ACKNOWLEDGED","AVAILABLE"],
+    ["withdrawn","Held","Not checked","0",4,"NOT SENT","NOT CHECKED"],
+    ["no_permission","Held","Not checked","0",2,"NOT SENT","NOT CHECKED"]
+  ];
+  let replayPasses=0;
+  for(const width of [1440,390]){
+    await page.send("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width===390});
+    await navigate(page.send,baseUrl,replayRoute);
+    for(const mode of ["dark","light"]){
+      if(await evaluate(page.send,"document.querySelector('.oi-replay').dataset.wdsTheme")!==mode){
+        await evaluate(page.send,"document.querySelector('.oi-head button').click()");
+        await sleep(100);
+      }
+      for(const [id,status,verdict,count,steps,reply,observation] of replayCases){
+        await evaluate(page.send,"(()=>{const select=document.querySelector('#oi-scenario');select.value="+JSON.stringify(id)+";select.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('.oi-controls button').click();})()");
+        await sleep(60);
+        for(let step=0;step<steps;step++){
+          const exists=await evaluate(page.send,"(()=>{const b=document.querySelector('.oi-primary');if(!b||b.disabled)return false;b.click();return true})()");
+          if(!exists)throw Error("Replay command missing: "+id+"/"+step);
+          await sleep(60);
+        }
+        const result=await evaluate(page.send,`(()=>{
+          const app=document.querySelector('.oi-replay');
+          const raw=JSON.parse(app.querySelector('pre').textContent);
+          const read=id=>document.getElementById(id).textContent.trim();
+          const exportButton=[...app.querySelectorAll('button')].find(b=>b.textContent==="Download replay record");
+          return {mode:app.dataset.wdsTheme,status:read('oi-status'),verdict:read('oi-verdict'),count:read('oi-dispatch'),reply:read('oi-response'),observation:read('oi-observation'),done:!app.querySelector('.oi-primary'),exportReady:!!exportButton&&!exportButton.disabled,raw,overflow:document.documentElement.scrollWidth>innerWidth+1,small:[...app.querySelectorAll('button,select')].some(e=>e.getBoundingClientRect().height<43.5)};
+        })()`);
+        if(result.mode!==mode||result.status!==status||result.verdict!==verdict||result.count!==count||result.reply!==reply||result.observation!==observation||!result.done||!result.exportReady||result.overflow||result.small||result.raw.scenario!==id||result.raw.kind!=="SOURCE_RESULT_REPLAY_NOT_EXECUTION_RECEIPT"||result.raw.externalEffects!==0||result.raw.automaticRetry!==false)
+          failures.push("Order Intelligence replay "+width+"/"+mode+"/"+id+": "+JSON.stringify(result));
+        else replayPasses++;
+      }
+    }
+  }
+  console.log("Order Intelligence replay: "+replayPasses+"/36 browser cases passed.");
   await page.send("Emulation.clearDeviceMetricsOverride", {});
 
   if (page.runtimeErrors.length) {
