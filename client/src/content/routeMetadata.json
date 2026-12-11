@@ -262,19 +262,19 @@
     "publishedTime": "2026-09-14T00:00:00Z"
   },
   "/products": {
-    "title": "Products & Technology | JCEE WorldLab",
-    "description": "Explore Evidence Engine, the WorldLab Industrial Order Intelligence prototype, and the engineering infrastructure behind our software."
+    "title": "Products and Engineering Technology | JCEE WorldLab",
+    "description": "Explore Evidence Engine, our synthetic Order Intelligence prototype, execution technology, and the engineering infrastructure behind WorldLab's software."
   },
   "/services": {
-    "title": "Engineering Services | JCEE WorldLab",
-    "description": "Scope, build and test business software, system integrations and reviewable automation around your existing workflows."
+    "title": "Custom Software & Engineering Services | JCEE WorldLab",
+    "description": "Define, build and test business software, systems integrations and reviewable automation. Explore engineering assessments, implementation and partnerships."
   },
   "/work": {
-    "title": "Our Work | JCEE WorldLab",
-    "description": "Explore working synthetic prototypes, interface studies and dated engineering results with their actual evidence boundaries."
+    "title": "Our Work: Software and Tested Prototypes | JCEE WorldLab",
+    "description": "Explore working synthetic prototypes, interactive interface studies and dated engineering results, with clear descriptions of what each test establishes."
   },
   "/experiences/order-intelligence": {
-    "title": "Order Intelligence — Interactive Sample Walkthrough | JCEE WorldLab",
-    "description": "Replay nine synthetic order-workflow outcomes derived from the tested Order Intelligence prototype. No live ERP or external execution."
+    "title": "Order Intelligence: Sample Workflow | JCEE WorldLab",
+    "description": "Replay nine synthetic order-workflow outcomes from the tested Order Intelligence prototype. Review mock permissions and results without live ERP access."
   }
 }
