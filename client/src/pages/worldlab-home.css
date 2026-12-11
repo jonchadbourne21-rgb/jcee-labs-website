@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap');
 /* Orbital-blue homepage composition; shared Rust-generated tokens extend the identity site-wide.
    Specificity matches the retained global surface rules, including !important. */
 #root#root#root .worldlab-home { --wl-bg:#080b12; --wl-ink:#f0f5fb; --wl-muted:#a8b7c8; --wl-accent:#6ab8ff; --wl-green:var(--wl-accent); --wl-line:#2a3a49; --worldlab-font:'DM Sans',Arial,sans-serif; --wl-display:'Space Grotesk',Arial,sans-serif; --customer-ink:var(--wl-ink); --customer-muted:var(--wl-muted); --customer-line:var(--wl-line); color-scheme:dark; background:var(--wl-bg)!important; color:var(--wl-ink); font-family:var(--worldlab-font); }
