@@ -1,7 +1,28 @@
-import type { ReactNode } from "react";
+import type { ReactNode, ComponentProps } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./wds-components.css";
 
+/** Native actions keep application-specific classes and behavior. */
+export function WdsAction({ busy = false, disabled, ...props }: ComponentProps<"button"> & {busy?:boolean}) {
+  return <button {...props} disabled={disabled || busy} aria-busy={busy || undefined} />;
+}
+/** Native label/control structure; browser validation remains authoritative. */
+export function WdsField({htmlFor, children}: {htmlFor:string;children:ReactNode}) {
+  return <label className="wds-field" htmlFor={htmlFor}>{children}</label>;
+}
+export type WdsOutcome = "Uncertain" | "Held" | "Observed";
+export function WdsStatus({status}: {status:WdsOutcome}) {
+  return <span className={`je-status je-status-${status.toLowerCase()}`}><span aria-hidden="true" />{status}</span>;
+}
+export function WdsEvidenceRecord({status,title,id,system,time,selected,onClick,symbol,chevron}: {
+  status:WdsOutcome;title:string;id:string;system:string;time:string;selected:boolean;onClick:()=>void;symbol:ReactNode;chevron:ReactNode;
+}) {
+  return <button type="button" className={`je-record-row ${selected ? 'selected' : ''}`} onClick={onClick} aria-pressed={selected}>
+    <span className={`je-record-symbol ${status.toLowerCase()}`}>{symbol}</span>
+    <span className="je-record-name"><strong>{title}</strong><small><span className="je-record-id" data-wds-type="data">{id}</span><span className="je-record-separator">·</span>{system}</small></span>
+    <span className="je-record-state"><WdsStatus status={status}/><small data-wds-type="data">{time} / EXAMPLE</small></span>{chevron}
+  </button>;
+}
 export function WdsShowcase({ kicker, title, description, href, label }: {
   kicker: string; title: string; description: string; href: string; label: string;
 }) {

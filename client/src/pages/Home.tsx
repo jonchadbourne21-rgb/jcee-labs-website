@@ -17,7 +17,6 @@ export default function Home() {
       <CoreHeader integrated />
       <ProductOverview />
 
-      <WdsPortfolio />
       <CapabilityCatalog />
 
       <section
@@ -57,6 +56,7 @@ export default function Home() {
         </p>
       </section>
 
+      <WdsPortfolio />
       <section
         id="fit"
         className="customer-shell customer-section"

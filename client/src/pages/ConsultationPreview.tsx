@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSearch } from "wouter";
 import CoreHeader from "@/components/CoreHeader";
+import { WdsField, WdsAction } from "@/components/WdsComponents";
 import BrandFooter from "@/components/BrandFooter";
 import "./home-editorial-refresh.css";
 import { buildConsultationDraft, consultationServices, evidenceEngineDemoInterest } from "@/lib/consultationDraft";
@@ -111,15 +112,15 @@ function ConsultationEntry({ demoRequest }: { demoRequest: boolean }) {
             <h2 id="request-title">Tell us what you’re working on.</h2>
             <p>Three required fields. No lengthy intake before a first conversation.</p>
             <div className="preview-form-grid">
-              <label htmlFor="consult-name">Name <span>(required)</span><input ref={nameRef} id="consult-name" name="name" autoComplete="name" maxLength={100} required /></label>
-              <label htmlFor="consult-email">Email <span>(required)</span><input id="consult-email" name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+              <WdsField htmlFor="consult-name">Name <span>(required)</span><input ref={nameRef} id="consult-name" name="name" autoComplete="name" maxLength={100} required /></WdsField>
+              <WdsField htmlFor="consult-email">Email <span>(required)</span><input id="consult-email" name="email" type="email" autoComplete="email" maxLength={254} required /></WdsField>
             </div>
-            <label htmlFor="consult-company">Company <span>(optional)</span><input id="consult-company" name="organization" autoComplete="organization" maxLength={150} /></label>
-            <label htmlFor="consult-service">Service interest <span>(optional)</span><select id="consult-service" name="service" defaultValue={demoRequest ? evidenceEngineDemoInterest : ""}><option value="">Not sure yet — let’s discuss</option>{consultationServices.map(service => <option key={service}>{service}</option>)}</select></label>
-            <label htmlFor="consult-summary">What are you trying to build or resolve? <span>(required)</span><textarea id="consult-summary" name="summary" rows={4} maxLength={2000} required aria-describedby="consult-summary-help" placeholder="For example: an account change crosses our support and billing systems. Timeouts leave the team checking the result manually." /></label>
+            <WdsField htmlFor="consult-company">Company <span>(optional)</span><input id="consult-company" name="organization" autoComplete="organization" maxLength={150} /></WdsField>
+            <WdsField htmlFor="consult-service">Service interest <span>(optional)</span><select id="consult-service" name="service" defaultValue={demoRequest ? evidenceEngineDemoInterest : ""}><option value="">Not sure yet — let’s discuss</option>{consultationServices.map(service => <option key={service}>{service}</option>)}</select></WdsField>
+            <WdsField htmlFor="consult-summary">What are you trying to build or resolve? <span>(required)</span><textarea id="consult-summary" name="summary" rows={4} maxLength={2000} required aria-describedby="consult-summary-help" placeholder="For example: an account change crosses our support and billing systems. Timeouts leave the team checking the result manually." /></WdsField>
             <p id="consult-summary-help" className="preview-form-help">Use a non-confidential summary. Do not include credentials, personal customer records, payment details, private source code, or sensitive incident evidence. Agree a secure exchange separately.</p>
             <label className="preview-honeypot" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-            <button className="preview-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send request"} <span aria-hidden="true">→</span></button>
+            <WdsAction className="preview-button" type="submit" busy={status === "sending"}>{status === "sending" ? "Sending…" : "Send request"} <span aria-hidden="true">→</span></WdsAction>
             <p className="preview-form-help">Your request goes to sales@jceelabs.com. We use these details only to reply to you.</p>
             {status === "sent" && <p className="preview-copy-status" role="status"><strong>Request sent.</strong> We’ll reply from sales@jceelabs.com to agree a time. This does not confirm an appointment.</p>}
             <a className="preview-text-link" href="/privacy">Privacy information ↗</a>

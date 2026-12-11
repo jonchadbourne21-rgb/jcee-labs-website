@@ -15,3 +15,6 @@ Use actual screenshots for actual software; label illustrative workflows and fic
 
 ## Acceptance
 Run pnpm release:check and both static site variants on the exact candidate. Inspect desktop and mobile reference views and compare implemented components to their Figma counterparts. Record mismatches, not assumed parity. Keep the versioned Figma checkpoint and exact Git source lineage together.
+
+## Component implementation checkpoint
+The nine component families map to existing native header/footer and shared WdsAction, WdsField, WdsStatus, WdsEvidenceRecord, WdsMetric, WdsShowcase and WdsWorkflowStep. Theme-dependent evidence records/statuses use the existing WDS product CSS. Actions retain application-specific class names and native keyboard behavior; busy state is exposed and prevents repeat activation. Consultation fields retain browser validation and form IDs. Catalog remains immediately after the hero and before the workflow story; the portfolio follows the story. The reference screens are design specifications, not pixel-for-pixel captures. Final browser qualification remains authoritative.

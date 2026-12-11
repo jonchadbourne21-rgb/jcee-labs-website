@@ -16,3 +16,10 @@
 .wds-metric span { color:var(--wds-color-text-secondary); font:var(--wds-type-body-small-weight) var(--wds-type-body-small-size)/var(--wds-type-body-small-line-height) var(--wds-font-body); }
 @media(max-width:900px){.wds-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.wds-showcase-grid{grid-template-columns:minmax(0,1fr)}.wds-portfolio{padding-block:var(--wds-space-10)}}
+
+/* Consultation fields use the established Light semantic palette, while the surrounding marketing shell retains its accepted layout. */
+#root .customer-inquiry .wds-field { color:var(--wds-palette-graphite-800); }
+#root .customer-inquiry .wds-field :is(input,select,textarea) { background:var(--wds-palette-slate-75); color:var(--wds-palette-graphite-800); border-color:var(--wds-palette-slate-400); border-radius:var(--wds-radius-control); min-height:var(--wds-layout-control-min-target); }
+#root .customer-inquiry .wds-field :is(input,select,textarea):focus-visible { outline:var(--wds-border-focus) solid var(--wds-palette-blue-600); outline-offset:var(--wds-border-focus-offset); }
+#root .customer-inquiry .wds-field :is(input,select,textarea):user-invalid { border-color:var(--wds-palette-red-700); }
+#root .customer-inquiry .wds-field :is(input,select,textarea):disabled { background:var(--wds-palette-slate-100); color:var(--wds-palette-slate-500); border-color:var(--wds-palette-slate-200); }

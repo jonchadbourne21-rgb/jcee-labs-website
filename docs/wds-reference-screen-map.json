@@ -31,15 +31,15 @@
     },
     {
       "node": "17:51",
-      "code": "client/src/components/ui/button.tsx; existing marketing actions"
+      "code": "client/src/components/WdsComponents.tsx#WdsAction; product and consultation actions; native button states"
     },
     {
       "node": "17:64",
-      "code": "client/src/components/magicpath/JCEEWorldLabEvidenceEngine.tsx#StatusPill"
+      "code": "client/src/components/WdsComponents.tsx#WdsStatus; existing product semantic CSS"
     },
     {
       "node": "17:153",
-      "code": "client/src/components/magicpath/JCEEWorldLabEvidenceEngine.tsx"
+      "code": "client/src/components/WdsComponents.tsx#WdsEvidenceRecord; Evidence Engine review queue"
     },
     {
       "node": "17:204",
@@ -51,13 +51,13 @@
     },
     {
       "node": "17:116",
-      "code": "client/src/pages/ConsultationPreview.tsx"
+      "code": "client/src/components/WdsComponents.tsx#WdsField; ConsultationPreview native validation"
     },
     {
       "node": "17:169",
-      "code": "client/src/pages/Home.tsx#story"
+      "code": "client/src/components/WdsComponents.tsx#WdsWorkflowStep; Home ordered list"
     }
   ],
-  "limits": "Reference designs are not pixel-identical code captures. Existing accepted hero and distribution heading retained. New portfolio, metrics and shared workflow step integrated; existing navigation, form, status and record behavior retained. Six-section navigation reorganization and full visual parity remain open.",
+  "limits": "All nine Figma component families have a frontend implementation. Existing approved hero, catalog adjacency, distribution heading, header and footer preserved. Component-level role and behavior mapping, not pixel-identical Figma screenshots. Existing header navigation is the accepted buyer-first shell; the six-section commercial reorganization belongs to Phase 3. Product workspace supports both themes; consultation uses the Light field implementation. Native controls determine interaction states.",
   "documentation": "docs/wds-usage.md"
 }
