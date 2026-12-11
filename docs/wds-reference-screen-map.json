@@ -1,0 +1,62 @@
+{
+  "schema": "wds.reference-screen-map/1",
+  "parent": "0b0a26efadd490df652114ec617fc8d989cb51dc",
+  "figma": "OVjzKZQOoButlPqOQVNIkl",
+  "referenceFrames": {
+    "home": [
+      "19:10",
+      "19:106"
+    ],
+    "distribution": [
+      "19:196",
+      "19:279"
+    ],
+    "evidenceDark": [
+      "19:356",
+      "19:440"
+    ],
+    "evidenceLight": [
+      "19:518",
+      "19:602"
+    ]
+  },
+  "componentMappings": [
+    {
+      "node": "17:75",
+      "code": "client/src/components/WdsComponents.tsx#WdsShowcase"
+    },
+    {
+      "node": "17:160",
+      "code": "client/src/components/WdsComponents.tsx#WdsMetric"
+    },
+    {
+      "node": "17:51",
+      "code": "client/src/components/ui/button.tsx; existing marketing actions"
+    },
+    {
+      "node": "17:64",
+      "code": "client/src/components/magicpath/JCEEWorldLabEvidenceEngine.tsx#StatusPill"
+    },
+    {
+      "node": "17:153",
+      "code": "client/src/components/magicpath/JCEEWorldLabEvidenceEngine.tsx"
+    },
+    {
+      "node": "17:204",
+      "code": "client/src/components/CoreHeader.tsx"
+    },
+    {
+      "node": "17:205",
+      "code": "client/src/components/BrandFooter.tsx"
+    },
+    {
+      "node": "17:116",
+      "code": "client/src/pages/ConsultationPreview.tsx"
+    },
+    {
+      "node": "17:169",
+      "code": "client/src/pages/Home.tsx#story"
+    }
+  ],
+  "limits": "Reference designs are not pixel-identical code captures. Existing Evidence Engine interactions and receipt replay preserved. New homepage portfolio and distribution metrics implemented; navigation reorganization and full component parity remain open."
+}

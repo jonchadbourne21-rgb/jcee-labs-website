@@ -1,3 +1,4 @@
+import { WdsMetric } from "@/components/WdsComponents";
 import BuildStatusList from "@/components/BuildStatusList";
 import EditorialLayout from "@/components/EditorialLayout";
 const checks = [
@@ -20,7 +21,7 @@ export default function DistributionPage() {
     <EditorialLayout
       current="solutions"
       eyebrow="Solutions / Industrial distribution"
-      title="JCEE Distribution: order review with evidence and human control"
+      title="Order Intelligence: compare the order. Find the exception."
       description="JCEE Distribution is in development to help teams compare purchase orders with sales orders, investigate exceptions, and measure the work those exceptions create."
     >
       <section className="editorial-section distribution-intro">
@@ -78,19 +79,10 @@ export default function DistributionPage() {
           </div>
           <span className="status-label">Synthetic prototype</span>
         </div>
-        <div className="evidence-numbers">
-          <div>
-            <strong>20 / 20</strong>
-            <span>Expected synthetic classifications matched</span>
-          </div>
-          <div>
-            <strong>4</strong>
-            <span>Result categories exercised</span>
-          </div>
-          <div>
-            <strong>0</strong>
-            <span>External effects</span>
-          </div>
+        <div className="wds-showcase-grid">
+          <WdsMetric value="20 / 20" label="Expected synthetic classifications matched" />
+          <WdsMetric value="4" label="Result categories exercised" />
+          <WdsMetric value="0" label="External effects" />
         </div>
         <p className="editorial-intro">
           On the test cases, the comparison produced the expected results

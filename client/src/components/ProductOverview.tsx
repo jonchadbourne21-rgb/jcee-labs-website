@@ -22,12 +22,12 @@ export default function ProductOverview() {
           <div className="wl-product-stage-copy">
             <p className="wl-product-eyebrow">
               <span aria-hidden="true" className="wl-product-dot" />
-              SOFTWARE FOR YOUR OPERATIONS
+              ENGINEERING / INTELLIGENCE / APPLICATION
             </p>
             <h1 id="product-overview-title">
-              Put AI to work.
+              Inventing technology.
               <br />
-              Stay in control.
+              Engineering solutions.
             </h1>
             <p className="wl-product-tagline">Intelligence that leaves receipts.</p>
             <p className="wl-product-lead">

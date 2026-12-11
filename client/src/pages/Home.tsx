@@ -3,6 +3,7 @@ import BrandFooter from "@/components/BrandFooter";
 import ProductOverview from "@/components/ProductOverview";
 import TechnicalBento from "@/components/TechnicalBento";
 import CapabilityCatalog from "@/components/CapabilityCatalog";
+import { WdsPortfolio } from "@/components/WdsComponents";
 import "./home-editorial-refresh.css";
 
 /**
@@ -16,6 +17,7 @@ export default function Home() {
       <CoreHeader integrated />
       <ProductOverview />
 
+      <WdsPortfolio />
       <CapabilityCatalog />
 
       <section
