@@ -58,5 +58,6 @@
       "code": "client/src/pages/Home.tsx#story"
     }
   ],
-  "limits": "Reference designs are not pixel-identical code captures. Existing Evidence Engine interactions and receipt replay preserved. New homepage portfolio and distribution metrics implemented; navigation reorganization and full component parity remain open."
+  "limits": "Reference designs are not pixel-identical code captures. Existing accepted hero and distribution heading retained. New portfolio, metrics and shared workflow step integrated; existing navigation, form, status and record behavior retained. Six-section navigation reorganization and full visual parity remain open.",
+  "documentation": "docs/wds-usage.md"
 }

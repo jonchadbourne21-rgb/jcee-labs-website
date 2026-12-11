@@ -3,7 +3,7 @@ import BrandFooter from "@/components/BrandFooter";
 import ProductOverview from "@/components/ProductOverview";
 import TechnicalBento from "@/components/TechnicalBento";
 import CapabilityCatalog from "@/components/CapabilityCatalog";
-import { WdsPortfolio } from "@/components/WdsComponents";
+import { WdsPortfolio, WdsWorkflowStep } from "@/components/WdsComponents";
 import "./home-editorial-refresh.css";
 
 /**
@@ -36,21 +36,9 @@ export default function Home() {
           the system recorded, and which outcomes still need your attention.
         </p>
         <ol className="customer-steps">
-          <li>
-            <span>01</span>
-            <h3>The permission</h3>
-            <p>Review the permission attached to the action and the scope it covers.</p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>The action</h3>
-            <p>See the requested change alongside the system’s recorded activity.</p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>The outcome</h3>
-            <p>Separate an observed result from a held or unresolved action before deciding what to do next.</p>
-          </li>
+          <WdsWorkflowStep index="01" title="The permission">Review the permission attached to the action and the scope it covers.</WdsWorkflowStep>
+          <WdsWorkflowStep index="02" title="The action">See the requested change alongside the system’s recorded activity.</WdsWorkflowStep>
+          <WdsWorkflowStep index="03" title="The outcome">Separate an observed result from a held or unresolved action before deciding what to do next.</WdsWorkflowStep>
         </ol>
         <p className="customer-deck">
           In the order example above, a missing reply leaves the outcome

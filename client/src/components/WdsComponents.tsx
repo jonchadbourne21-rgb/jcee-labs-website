@@ -17,8 +17,11 @@ export function WdsShowcaseGrid({children}: {children: ReactNode}) {
 export function WdsMetric({value,label}: {value:string;label:string}) {
   return <div className="wds-metric"><strong>{value}</strong><span>{label}</span></div>;
 }
+export function WdsWorkflowStep({index,title,children}: {index:string;title:string;children:ReactNode}) {
+  return <li><span>{index}</span><h3>{title}</h3><p>{children}</p></li>;
+}
 export function WdsPortfolio() {
-  return <section className="customer-shell wds-portfolio" aria-labelledby="wds-portfolio-title">
+  return <section className="customer-shell wds-portfolio" id="products" aria-labelledby="wds-portfolio-title">
     <p className="wds-kicker">01 / WHAT WE INVENT</p>
     <h2 id="wds-portfolio-title">Inventing technology. Engineering solutions.</h2>
     <WdsShowcaseGrid>

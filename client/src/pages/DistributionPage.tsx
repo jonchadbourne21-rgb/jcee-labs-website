@@ -21,7 +21,7 @@ export default function DistributionPage() {
     <EditorialLayout
       current="solutions"
       eyebrow="Solutions / Industrial distribution"
-      title="Order Intelligence: compare the order. Find the exception."
+      title="JCEE Distribution: order review with evidence and human control"
       description="JCEE Distribution is in development to help teams compare purchase orders with sales orders, investigate exceptions, and measure the work those exceptions create."
     >
       <section className="editorial-section distribution-intro">
@@ -29,7 +29,7 @@ export default function DistributionPage() {
           <p className="editorial-kicker">
             Begin alongside your existing systems
           </p>
-          <h2>One workflow. A measurable improvement.</h2>
+          <h2>Order Intelligence: compare the order. Find the exception.</h2>
           <p>
             The initial focus is purchase-order integrity: compare what was
             requested with what was entered, then give a person enough context
