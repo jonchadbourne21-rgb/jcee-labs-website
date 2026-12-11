@@ -1,0 +1,9 @@
+/* WDS Phase 3: six direct commercial destinations. Retain the established mobile disclosure. */
+@media(min-width:1101px){
+ #root#root#root .site-header.wds-commercial-header .desktop-nav{gap:clamp(10px,1.2vw,20px)!important;min-width:0}
+ #root#root#root .site-header.wds-commercial-header .desktop-nav a{font-size:12px!important;white-space:nowrap;padding-inline:0!important}
+}
+@media(min-width:1101px) and (max-width:1250px){
+ #root#root#root .site-header.wds-commercial-header{padding-inline:24px!important;gap:16px!important}
+ #root#root#root .site-header.wds-commercial-header .desktop-nav{gap:10px!important}
+}

@@ -50,12 +50,14 @@ export function WdsPortfolio() {
       <WdsShowcase kicker="LANGUAGE / EXECUTION" title="VOW" description="Explore our execution language and runtime." href="/vow" label="Explore VOW" />
       <WdsShowcase kicker="INFRASTRUCTURE" title="JCEE-INFRA" description="Authorization, execution and evidence infrastructure. See the engineering scope." href="/capabilities/infrastructure" label="Engineering overview" />
     </WdsShowcaseGrid>
+    <a className="wds-link" href="/products">Explore all products and technology <ArrowUpRight size={16} aria-hidden="true" /></a>
     <p className="wds-kicker">02 / WHERE IT APPLIES</p>
     <h2>Built for the real work.</h2>
     <WdsShowcaseGrid>
-      <WdsShowcase kicker="INDUSTRIAL DISTRIBUTION / IN DEVELOPMENT" title="Order Intelligence" description="Compare purchase orders and sales orders, identify exceptions and preserve their context. Begin with a proposed read-only evaluation." href="/solutions/distribution" label="Explore industry solution" />
-      <WdsShowcase kicker="ENGINEERING" title="Build around your business" description="Scoped custom software and systems integration." href="/solutions#build" label="Explore services" />
+      <WdsShowcase kicker="INDUSTRIAL DISTRIBUTION / IN DEVELOPMENT" title="Order Intelligence" description="Explore our tested synthetic order workflow, find discrepancies and review the outcome. Begin with a proposed read-only evaluation." href="/solutions/distribution" label="Explore industry solution" />
+      <WdsShowcase kicker="ENGINEERING" title="Build around your business" description="Scoped custom software and systems integration." href="/services" label="Explore services" />
       <WdsShowcase kicker="RESEARCH" title="See the work behind it" description="Published research, experiments and the Public Registry." href="/research" label="Explore research" />
     </WdsShowcaseGrid>
+    <div className="editorial-actions"><a className="wds-link" href="/experiences/order-intelligence">Try Order Intelligence <ArrowUpRight size={16} aria-hidden="true" /></a><a className="wds-link" href="/work">Explore our work <ArrowUpRight size={16} aria-hidden="true" /></a></div>
   </section>;
 }

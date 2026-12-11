@@ -81,3 +81,5 @@ import "./worldlab-cohesion.css";
 import "./pages/worldlab-home.css";
 import "./customer-ready.css";
 import "./generated/worldlab-foundations.css";
+
+import "./commercial.css";

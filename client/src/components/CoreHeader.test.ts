@@ -21,21 +21,39 @@ describe("CoreHeader mobile navigation", () => {
 });
 
 describe("CoreHeader public information architecture", () => {
-  it("leads with buyer navigation and keeps research one level down", () => {
-    expect(publicNavigationLinks.map(link => link.id)).toEqual([
-      "solutions",
-      "technology",
-      "resources",
-      "company",
-      "research",
-    ]);
-    expect(publicNavigationLinks.map(link => link.label)).toEqual([
-      "Solutions",
-      "How it works",
-      "Resources",
-      "Company",
-      "Research",
-    ]);
+  it("exposes all six approved commercial sections in order", () => {
+    expect(publicNavigationLinks.map(link => [link.id, link.label, link.href])).toEqual([
+  [
+    "products",
+    "Products",
+    "/products"
+  ],
+  [
+    "solutions",
+    "Industry Solutions",
+    "/solutions"
+  ],
+  [
+    "services",
+    "Engineering Services",
+    "/services"
+  ],
+  [
+    "work",
+    "Our Work",
+    "/work"
+  ],
+  [
+    "research",
+    "Research",
+    "/research"
+  ],
+  [
+    "company",
+    "Company",
+    "/company"
+  ]
+]);
   });
 
   it("does not present Mirrored as part of the JCEE public site", () => {

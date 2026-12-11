@@ -442,7 +442,7 @@ try {
       bento: bento.length,
       noBentoStatusChrome: bento.length === 3 && bento.every(tile => !tile.querySelector('.wl-bento-signal, .wl-bento-disclosure')),
       scrollStory: !!story,
-      accessibleNav: [...document.querySelectorAll('.desktop-nav a')].some(a => a.textContent.trim() === 'Solutions')
+      accessibleNav: JSON.stringify([...document.querySelectorAll('.desktop-nav a')].map(a => [a.textContent.trim(),a.getAttribute('href')])) === JSON.stringify([['Products','/products'],['Industry Solutions','/solutions'],['Engineering Services','/services'],['Our Work','/work'],['Research','/research'],['Company','/company']])
     };
   })()`);
   if (

@@ -1,0 +1,31 @@
+#root#root .oi-replay.je-app{background:var(--wds-color-background-canvas);color:var(--wds-color-text-primary);border:1px solid var(--wds-color-border-default);border-radius:var(--wds-radius-large);padding:var(--wds-space-6);min-height:0;min-width:0;display:block;overflow:hidden;box-shadow:none}
+#root#root .oi-replay :is(h2,h3,p,label,li,strong,span,dt,dd,button,select,summary){color:var(--wds-color-text-primary)}
+#root#root .oi-replay :is(h2,h3){margin:0 0 12px}
+#root#root .oi-replay .oi-kicker{font-size:12px;letter-spacing:.08em;color:var(--wds-color-link-default);margin:0 0 8px}
+#root#root .oi-replay .oi-boundary,#root#root .oi-replay .oi-note{color:var(--wds-color-text-secondary);font-size:14px;line-height:1.55}
+.oi-head,.oi-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.oi-controls{align-items:flex-end;margin:20px 0}
+.oi-controls label{flex:1;min-width:0;display:block}.oi-controls select{display:block;width:100%;margin-top:8px}
+#root#root .oi-replay :is(button,select,summary){min-height:44px;padding:10px 14px;border:1px solid var(--wds-color-border-strong);border-radius:var(--wds-radius-control);background:var(--wds-color-background-raised);font-family:inherit;white-space:normal;max-width:100%;box-sizing:border-box}
+#root#root .oi-replay button:not(:disabled){cursor:pointer}#root#root .oi-replay button:disabled{opacity:.7;cursor:not-allowed}
+#root#root .oi-replay button.oi-primary{background:var(--wds-color-action-primary);color:var(--wds-color-action-on-primary);border-color:var(--wds-color-action-primary)}
+#root#root .oi-replay :is(button,select,summary):focus-visible{outline:2px solid var(--wds-color-border-focus);outline-offset:3px}
+.oi-stages{list-style:none!important;padding:0!important;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0!important}
+#root#root .oi-replay .oi-stages li{flex:1 1 120px;min-width:0;background:var(--wds-color-background-surface);border:1px solid var(--wds-color-border-default);border-radius:var(--wds-radius-panel);padding:12px;font-size:12px;margin:0;line-height:1.4}
+#root#root .oi-replay .oi-stages li[data-complete=true]{border-color:var(--wds-color-link-default)}
+.oi-stages strong{display:block}
+.oi-grid,.oi-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.oi-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.oi-panel,.oi-metrics>div{padding:20px;border:1px solid var(--wds-color-border-default);border-radius:var(--wds-radius-panel);background:var(--wds-color-background-surface);min-width:0}
+.oi-metrics span,.oi-metrics strong{display:block;overflow-wrap:anywhere}
+.oi-metrics span{font-size:12px}.oi-metrics strong{font-size:clamp(17px,2vw,26px);margin-top:6px}
+.oi-panel dl{display:grid;gap:6px;margin:16px 0}.oi-panel dt{font-size:12px}.oi-panel dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+#root#root .oi-replay .oi-status{display:inline-flex;padding:4px 12px;border-radius:var(--wds-radius-pill);border:1px solid var(--wds-color-border-default);font-weight:700}
+#root#root .oi-replay .oi-status.observed,#root#root .oi-replay .oi-check.pass{color:var(--wds-color-status-observed-text);background:var(--wds-color-status-observed-background)}
+#root#root .oi-replay .oi-status.uncertain{color:var(--wds-color-status-uncertain-text);background:var(--wds-color-status-uncertain-background)}
+#root#root .oi-replay .oi-status.held,#root#root .oi-replay .oi-check.fail{color:var(--wds-color-status-held-text);background:var(--wds-color-status-held-background)}
+.oi-checks{padding:0!important;list-style:none!important;margin:0!important}
+#root#root .oi-replay .oi-checks li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;margin:0;border-bottom:1px solid var(--wds-color-border-default);font-size:14px}
+.oi-check{padding:4px 7px;border-radius:4px;text-align:center;flex-shrink:0}
+#root#root .oi-replay pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--wds-color-background-inset);color:var(--wds-color-text-primary);padding:12px;border-radius:4px}
+@media(max-width:700px){#root#root .oi-replay.je-app{padding:12px}.oi-grid{grid-template-columns:1fr}.oi-metrics{gap:6px}.oi-metrics>div,.oi-panel{padding:12px}.oi-controls{align-items:stretch;flex-direction:column}.oi-head{align-items:flex-start}.oi-stages li{flex-basis:95px}.oi-metrics strong{font-size:16px}.oi-replay button{max-width:100%}}

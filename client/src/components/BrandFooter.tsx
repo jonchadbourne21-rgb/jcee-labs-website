@@ -28,7 +28,10 @@ export default function BrandFooter({
           <a href="/charter/archive/v1.0/">Charter v1.0 Archive</a>
         </div>
         <div>
-          <span>SOLUTIONS &amp; TECHNOLOGY</span>
+          <span>PRODUCTS &amp; SOLUTIONS</span>
+          <a href="/products">Products</a>
+          <a href="/solutions/distribution">Industrial distribution</a>
+          <a href="/experiences/order-intelligence">Order Intelligence · Sample walkthrough</a>
           <a href="/solutions">Solutions for your operations</a>
           <a href="/solutions#design-partners">Become a design partner</a>
           <a href="/solutions#assessment">Workflow Assurance assessment</a>
@@ -37,7 +40,10 @@ export default function BrandFooter({
           <a href="/assurance">JCEE Assurance</a>
         </div>
         <div>
-          <span>RESOURCES</span>
+          <span>OUR WORK &amp; RESEARCH</span>
+          <a href="/work">Our Work</a>
+          <a href="/technology">How it works</a>
+          <a href="/technology/engineering-log">Engineering log</a>
           <a href="/resources">Blog and resources</a>
           <a href="/research">Research publications</a>
           <a href="/research#builds-and-experiments">Builds &amp; experiments</a>
@@ -48,7 +54,8 @@ export default function BrandFooter({
           <a href="/research/jrp-000">JRP-000 · Evidence Boundary</a>
         </div>
         <div>
-          <span>CONTACT</span>
+          <span>ENGINEERING &amp; CONTACT</span>
+          <a href="/services">Engineering Services</a>
           <a href="/partners">Partner with JCEE WorldLab</a>
           <a href="/partners/enterprise">Enterprise pathway</a>
           <a href="/partners/research">Research pathway</a>

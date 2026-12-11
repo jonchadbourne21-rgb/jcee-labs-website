@@ -39,7 +39,8 @@ export default function DistributionPage() {
             The proposed first evaluation is a read-only shadow of an existing
             order workflow. Your team keeps control of order entry and every high-impact action.
           </p>
-          <a className="editorial-button" href="/partners/enterprise">
+          <div className="editorial-actions"><a className="editorial-button" href="/experiences/order-intelligence">Try Order Intelligence →</a><a className="editorial-text-link" href="/work">See our recorded work →</a></div>
+          <a className="editorial-text-link" href="/partners/enterprise">
             Discuss your workflow →
           </a>
         </div>
@@ -96,6 +97,7 @@ export default function DistributionPage() {
           Read the engineering update →
         </a>
       </section>
+      <section className="editorial-section" id="order-intelligence"><p className="editorial-kicker">SYNTHETIC PROTOTYPE / DECEMBER 11, 2026</p><h2>See a complete order-review workflow.</h2><div className="wds-showcase-grid"><WdsMetric value="24 / 24" label="Python tests passed on each of 3.10 and 3.12" /><WdsMetric value="12 / 12" label="Chromium acceptance cases passed" /><WdsMetric value="0" label="External effects" /></div><p>The private synthetic application covers preparation, mock permission, submission, target readback and comparison. The website walkthrough replays selected outcomes; it is not a live ERP connection or production authority.</p><a className="editorial-button" href="/experiences/order-intelligence">Explore the walkthrough →</a></section>
       <section className="editorial-section editorial-section-muted">
         <p className="editorial-kicker">The first checks</p>
         <h2>Find the mismatch. Keep its context.</h2>
