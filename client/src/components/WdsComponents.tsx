@@ -20,7 +20,7 @@ export function WdsMetric({value,label}: {value:string;label:string}) {
 export function WdsPortfolio() {
   return <section className="customer-shell wds-portfolio" aria-labelledby="wds-portfolio-title">
     <p className="wds-kicker">01 / WHAT WE INVENT</p>
-    <h2 id="wds-portfolio-title">Our technology, in your workflow.</h2>
+    <h2 id="wds-portfolio-title">Inventing technology. Engineering solutions.</h2>
     <WdsShowcaseGrid>
       <WdsShowcase kicker="PRODUCT / REVIEW" title="Evidence Engine" description="Review authorization, recorded activity and unresolved outcomes. Explore fictional sample records." href="/experiences/evidence-engine" label="Explore sample demo" />
       <WdsShowcase kicker="LANGUAGE / EXECUTION" title="VOW" description="Explore our execution language and runtime." href="/vow" label="Explore VOW" />
