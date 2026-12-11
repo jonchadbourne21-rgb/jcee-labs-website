@@ -134,10 +134,7 @@ export default function CoreHeader({
       <a className="skip-link" href="#page-content">
         Skip to content
       </a>
-      <a className="wordmark" href="/" aria-label="JCEE WorldLab home">
-        <img className="brand-logo-image brand-logo-on-light" src={`${import.meta.env.BASE_URL}brand/jwl-worldlab-header-light.svg`} width="1480" height="300" alt="" aria-hidden="true" />
-        <img className="brand-logo-image brand-logo-on-dark" src={`${import.meta.env.BASE_URL}brand/jwl-worldlab-header-dark.svg`} width="1480" height="300" alt="" aria-hidden="true" />
-      </a>
+      <a className="wordmark" href="/" aria-label="Jcee WorldLab home" />
 
       <nav className="desktop-nav" aria-label="Main navigation">
         {renderLinks()}
