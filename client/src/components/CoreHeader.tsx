@@ -3,6 +3,9 @@ import "@/worldlab-interactions.css";
 import { useEffect, useRef, useState } from "react";
 
 export type CoreHeaderCurrent =
+  | "products"
+  | "services"
+  | "work"
   | "jcee"
   | "vow"
   | "qcs"
@@ -24,16 +27,14 @@ type CoreHeaderProps = {
   contactHref?: string;
 };
 
-/**
- * Buyer-first order. Research stays one click away under Company (desktop
- * menu) and at the end of the mobile menu.
- */
+/** The six commercial sections, in the founder-approved WDS direction. */
 export const publicNavigationLinks = [
-  { id: "solutions", label: "Solutions", href: "/solutions" },
-  { id: "technology", label: "How it works", href: "/technology" },
-  { id: "resources", label: "Resources", href: "/resources" },
-  { id: "company", label: "Company", href: "/company" },
+  { id: "products", label: "Products", href: "/products" },
+  { id: "solutions", label: "Industry Solutions", href: "/solutions" },
+  { id: "services", label: "Engineering Services", href: "/services" },
+  { id: "work", label: "Our Work", href: "/work" },
   { id: "research", label: "Research", href: "/research" },
+  { id: "company", label: "Company", href: "/company" },
 ] as const;
 
 export const getMobileMenuLabel = (menuOpen: boolean) =>
@@ -45,36 +46,25 @@ export const getMobileMenuState = (menuOpen: boolean) =>
 export default function CoreHeader({
   current,
   integrated = false,
-  contactLabel = "Discuss your workflow",
-  contactHref = `${import.meta.env.BASE_URL}consultation`,
+  contactLabel = "Request a demo",
+  contactHref = `${import.meta.env.BASE_URL}consultation?interest=evidence-engine`,
 }: CoreHeaderProps) {
+  const compactContactLabel = contactLabel === "Request a demo"
+    ? "Demo"
+    : contactLabel === "Discuss your workflow" ? "Let’s talk" : undefined;
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   const [scrolled, setScrolled] = useState(false);
-  const companyMenuRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
-    const close = (event: PointerEvent) => {
-      if (!companyMenuRef.current?.contains(event.target as Node)) companyMenuRef.current?.removeAttribute("open");
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && companyMenuRef.current?.open) {
-        companyMenuRef.current.removeAttribute("open");
-        companyMenuRef.current.querySelector("summary")?.focus();
-      }
-    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", escape);
     return () => {
       window.removeEventListener("scroll", update);
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", escape);
     };
   }, [integrated]);
 
@@ -117,15 +107,15 @@ export default function CoreHeader({
   }, [menuOpen]);
 
   const renderLinks = (mobile = false) =>
-    publicNavigationLinks.filter(link => mobile || (link.id !== "company" && link.id !== "research")).map((link, index) => (
+    publicNavigationLinks.map((link, index) => (
       <a
         key={link.id}
         href={link.href}
         aria-current={
           current === link.id ||
-          (link.id === "technology" &&
-            ["vow", "qcs", "assurance"].includes(current ?? "")) ||
-          (link.id === "resources" && current === "registry") ||
+          (link.id === "products" &&
+            ["technology", "vow", "qcs", "assurance"].includes(current ?? "")) ||
+          (link.id === "work" && ["resources", "registry"].includes(current ?? "")) ||
           (link.id === "company" &&
             ["jcee", "charter", "partners"].includes(current ?? ""))
             ? "page"
@@ -140,25 +130,17 @@ export default function CoreHeader({
     ));
 
   return (
-    <header className={`site-header${integrated ? " integrated-header" : ""}${scrolled ? " is-scrolled" : ""}`}>
+    <header className={`site-header wds-commercial-header${integrated ? " integrated-header" : ""}${scrolled ? " is-scrolled" : ""}`}>
       <a className="skip-link" href="#page-content">
         Skip to content
       </a>
       <a className="wordmark" href="/" aria-label="JCEE WorldLab home">
-        <img className="brand-logo-image brand-logo-on-light" src={`${import.meta.env.BASE_URL}brand/jcee-worldlab-compact-light.svg`} width="1547" height="236" alt="" aria-hidden="true" />
-        <img className="brand-logo-image brand-logo-on-dark" src={`${import.meta.env.BASE_URL}brand/jcee-worldlab-compact-dark.svg`} width="1547" height="236" alt="" aria-hidden="true" />
+        <img className="brand-logo-image brand-logo-on-light" src={`${import.meta.env.BASE_URL}brand/jwl-worldlab-header-light.svg`} width="1480" height="300" alt="" aria-hidden="true" />
+        <img className="brand-logo-image brand-logo-on-dark" src={`${import.meta.env.BASE_URL}brand/jwl-worldlab-header-dark.svg`} width="1480" height="300" alt="" aria-hidden="true" />
       </a>
 
       <nav className="desktop-nav" aria-label="Main navigation">
         {renderLinks()}
-        {<details className="header-company-menu" ref={companyMenuRef}>
-          <summary>Company <span aria-hidden="true">⌄</span></summary>
-          <div className="header-company-links">
-            <a href="/company">About JCEE WorldLab</a>
-            <a href="/research">Research</a>
-            <a href="/solutions#design-partners">Design partnerships</a>
-          </div>
-        </details>}
       </nav>
 
       <div className="header-actions">
@@ -194,9 +176,9 @@ export default function CoreHeader({
           </nav>
         </div>
 
-        <a className="header-contact" href={contactHref}>
-          <span className={contactLabel === "Discuss your workflow" ? "contact-label-full" : undefined}>{contactLabel}</span>
-          {contactLabel === "Discuss your workflow" && <span className="contact-label-short">Let’s talk</span>}
+        <a className="header-contact" href={contactHref} aria-label={contactLabel}>
+          <span className={compactContactLabel ? "contact-label-full" : undefined}>{contactLabel}</span>
+          {compactContactLabel && <span className="contact-label-short">{compactContactLabel}</span>}
           <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.8} />
         </a>
       </div>

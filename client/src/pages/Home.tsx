@@ -3,6 +3,7 @@ import BrandFooter from "@/components/BrandFooter";
 import ProductOverview from "@/components/ProductOverview";
 import TechnicalBento from "@/components/TechnicalBento";
 import CapabilityCatalog from "@/components/CapabilityCatalog";
+import { WdsPortfolio, WdsWorkflowStep } from "@/components/WdsComponents";
 import "./home-editorial-refresh.css";
 
 /**
@@ -23,35 +24,39 @@ export default function Home() {
         className="customer-shell customer-section"
         aria-labelledby="story-title"
       >
-        <p className="customer-kicker">HOW IT WORKS</p>
+        <p className="customer-kicker">EVIDENCE ENGINE / HOW IT WORKS</p>
         <h2 id="story-title">
-          From request to a result
+          See the request.
           <br />
-          you can check.
+          Check the outcome.
         </h2>
         <p className="customer-deck">
-          When an automated change crosses several tools, your team should not
-          need hours of investigation to learn what happened.
+          A review workspace for AI actions. See what was authorized, what
+          the system recorded, and which outcomes still need your attention.
         </p>
         <ol className="customer-steps">
-          <li>
-            <span>01</span>
-            <h3>The request</h3>
-            <p>Capture the intended change and the approval it needs.</p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>The work</h3>
-            <p>Connect the workflow to your systems with clear permissions.</p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>The result</h3>
-            <p>Check the outcome and keep a record your team can review.</p>
-          </li>
+          <WdsWorkflowStep index="01" title="The permission">Review the permission attached to the action and the scope it covers.</WdsWorkflowStep>
+          <WdsWorkflowStep index="02" title="The action">See the requested change alongside the system’s recorded activity.</WdsWorkflowStep>
+          <WdsWorkflowStep index="03" title="The outcome">Separate an observed result from a held or unresolved action before deciding what to do next.</WdsWorkflowStep>
         </ol>
+        <p className="customer-deck">
+          In the order example above, a missing reply leaves the outcome
+          uncertain. Check the record before repeating the request.
+        </p>
+        <div className="customer-actions">
+          <a className="customer-button" href="/experiences/evidence-engine">
+            Explore the sample demo ↗
+          </a>
+          <a className="customer-link" href="/technology">
+            Read the engineering overview ↗
+          </a>
+        </div>
+        <p className="customer-note">
+          The public demo uses fictional sample records. No live systems are connected.
+        </p>
       </section>
 
+      <WdsPortfolio />
       <section
         id="fit"
         className="customer-shell customer-section"
@@ -79,18 +84,19 @@ export default function Home() {
         <div>
           <p className="customer-kicker">LET’S BUILD SOMETHING USEFUL</p>
           <h2 id="consultation-title">
-            What would you like
+            Bring us one workflow.
             <br />
-            your systems to do better?
+            See where JCEE could fit.
           </h2>
           <p>
-            Tell us what you want to build, connect, or improve. The first
-            conversation is free; paid work follows an agreed scope.
+            Walk through Evidence Engine with us, then discuss what you want
+            to build, connect, or improve. The first conversation is free;
+            paid work follows an agreed scope.
           </p>
         </div>
         <div>
-          <a className="customer-button" href="/consultation">
-            Discuss your workflow ↗
+          <a className="customer-button" href="/consultation?interest=evidence-engine">
+            Request a demo ↗
           </a>
           <p id="evidence" className="customer-note customer-evidence-note">
             <span id="evidence-frontier" />

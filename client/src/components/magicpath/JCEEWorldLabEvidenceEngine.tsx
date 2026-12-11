@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useProductTheme } from './useProductTheme';
 import './JCEEWorldLabEvidenceEngine.css';
-type Status = 'Uncertain' | 'Held' | 'Observed';
+import { WdsAction, WdsStatus as StatusPill, WdsEvidenceRecord, type WdsOutcome } from '../WdsComponents';
+type Status = WdsOutcome;
 type Receipt = {
   id: string;
   title: string;
@@ -73,7 +75,9 @@ function Icon({
     download: <><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" /></>,
     refresh: <><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5" /></>,
     close: <path d="m6 6 12 12M6 18 18 6" />,
-    menu: <path d="M4 6h16M4 12h16M4 18h16" />
+    menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+    sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" /></>,
+    moon: <path d="M20.5 13A9 9 0 0 1 11 3.5a9 9 0 1 0 9.5 9.5Z" />
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths.file}</svg>;
 }
@@ -83,24 +87,18 @@ function Orbit({
   mini?: boolean;
 }) {
   return <svg className={mini ? 'je-orbit-mini' : 'je-orbit'} viewBox="0 0 260 220" fill="none" aria-hidden="true">
-    <defs><linearGradient id={mini ? 'je-mini-line' : 'je-line'} x1="40" y1="20" x2="220" y2="200"><stop stopColor="#b5e1f5" /><stop offset=".45" stopColor="#4689b7" /><stop offset="1" stopColor="#374f66" /></linearGradient></defs>
+    <defs><linearGradient id={mini ? 'je-mini-line' : 'je-line'} x1="40" y1="20" x2="220" y2="200"><stop stopColor="var(--wds-color-link-hover)" /><stop offset=".45" stopColor="var(--wds-color-link-default)" /><stop offset="1" stopColor="var(--wds-color-border-strong)" /></linearGradient></defs>
     <g stroke={`url(#${mini ? 'je-mini-line' : 'je-line'})`} strokeWidth={mini ? 6 : 1.1}>
       <ellipse cx="130" cy="110" rx="101" ry="40" transform="rotate(-34 130 110)" />
       <ellipse cx="130" cy="110" rx="101" ry="40" transform="rotate(34 130 110)" />
       <ellipse cx="130" cy="110" rx="40" ry="101" />
     </g>
-    <circle cx="130" cy="110" r="23" fill="#101e2d" stroke="#44627d" /><path d="M134 96v21c0 10-15 10-15 0" stroke="#9aceef" strokeWidth="3" />
-    <circle cx="200" cy="66" r={mini ? 8 : 5} fill="#72beff" /><circle cx="63" cy="151" r={mini ? 7 : 3} fill="#78c6c1" /><circle cx="155" cy="203" r={mini ? 7 : 3} fill="#577a97" />
+    <circle cx="130" cy="110" r="23" fill="var(--wds-color-background-raised)" stroke="var(--wds-color-border-strong)" /><path d="M134 96v21c0 10-15 10-15 0" stroke="var(--wds-color-link-default)" strokeWidth="3" />
+    <circle cx="200" cy="66" r={mini ? 8 : 5} fill="var(--wds-color-link-default)" /><circle cx="63" cy="151" r={mini ? 7 : 3} fill="var(--wds-color-status-observed-text)" /><circle cx="155" cy="203" r={mini ? 7 : 3} fill="var(--wds-color-text-muted)" />
   </svg>;
 }
-function StatusPill({
-  status
-}: {
-  status: Status;
-}) {
-  return <span className={`je-status je-status-${status.toLowerCase()}`}><span />{status}</span>;
-}
 export const JCEEWorldLabEvidenceEngine = () => {
+  const { theme, toggleTheme } = useProductTheme();
   const [records, setRecords] = useState(examples);
   const [selectedId, setSelectedId] = useState(examples[0].id);
   const [filter, setFilter] = useState('All records');
@@ -168,7 +166,7 @@ export const JCEEWorldLabEvidenceEngine = () => {
       setNotice('Example reconciled: membership is already present. No retry was sent.');
     }, 900);
   }
-  return <div className="je-app" data-demo="browser-only">
+  return <div className="je-app" data-demo="browser-only" data-wds-theme={theme}>
     <aside className={`je-sidebar ${menuOpen ? 'je-sidebar-open' : ''}`}>
       <div className="je-workspace"><span className="je-workspace-mark">W</span><div><strong>Example workspace</strong><small>Browser-only example</small></div><span className="je-workspace-dots">···</span></div>
       <p className="je-nav-label">WORKSPACE</p>
@@ -183,9 +181,9 @@ export const JCEEWorldLabEvidenceEngine = () => {
     </aside>
 
     <div className="je-shell">
-      <header className="je-topbar"><div className="je-breadcrumb"><button className="je-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}><Icon name="menu" /></button><span>Workspace</span><span className="je-slash">/</span><strong>Evidence Engine</strong></div><div className="je-topbar-right"><span className="je-demo-label"><span /> PROTOTYPE</span><span className="je-avatar" aria-label="Example workspace">W</span></div></header>
+      <header className="je-topbar"><div className="je-breadcrumb"><button className="je-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}><Icon name="menu" /></button><span>Workspace</span><span className="je-slash">/</span><strong>Evidence Engine</strong></div><div className="je-topbar-right"><span className="je-demo-label"><span /> PROTOTYPE</span><button className="je-theme-toggle" type="button" onClick={toggleTheme} aria-label="Light product theme" aria-pressed={theme === 'light'} title={theme === 'dark' ? 'Switch product to light theme' : 'Switch product to dark theme'}><Icon name={theme === 'dark' ? 'moon' : 'sun'} size={16} /><span>{theme === 'dark' ? 'Dark' : 'Light'}</span></button><span className="je-avatar" aria-label="Example workspace">W</span></div></header>
       <main className="je-main">
-        <section className="je-title-row"><div><p className="je-eyebrow"><span /> JCEE INFRASTRUCTURE / EVIDENCE ENGINE</p><h1>{view === 'Overview' ? 'Know what happened.' : view === 'Review queue' ? 'Resolve what’s uncertain.' : 'Follow the evidence.'}</h1><p className="je-subtitle">Current authority. Observed effect. An inspectable record.</p></div><button className="je-button je-button-muted je-reset" onClick={reset}><Icon name="refresh" size={15} /> Reset example</button></section>
+        <section className="je-title-row"><div><p className="je-eyebrow"><span /> JCEE INFRASTRUCTURE / EVIDENCE ENGINE</p><h1>{view === 'Overview' ? 'Know what happened.' : view === 'Review queue' ? 'Resolve what’s uncertain.' : 'Follow the evidence.'}</h1><p className="je-subtitle">Current authority. Observed effect. An inspectable record.</p></div><WdsAction className="je-button je-button-muted je-reset" onClick={reset}><Icon name="refresh" size={15} /> Reset example</WdsAction></section>
 
         <div className="je-metrics" aria-label="Fictional example counts">
           <div><span className="je-metric-icon"><Icon name="layers" /></span><div><p>Example records</p><strong>{records.length.toString().padStart(2, '0')}</strong></div><small>FICTIONAL DATA</small></div>
@@ -194,7 +192,7 @@ export const JCEEWorldLabEvidenceEngine = () => {
         </div>
 
         <section className="je-feature" aria-labelledby="je-feature-heading">
-          <div className="je-feature-copy"><p className="je-eyebrow">01 / THE TIMEOUT ILLUSION</p><h2 id="je-feature-heading">No response.<br /><span>Not the whole story.</span></h2><p>A timeout leaves an open question. Inspect the target state and check current permission before trying again.</p><button className="je-button je-button-primary" onClick={reconcile} disabled={running || records[0].status === 'Observed'}>{running ? <span className="je-spinner" /> : <Icon name={records[0].status === 'Observed' ? 'check' : 'arrow'} size={17} />} {running ? 'Checking example…' : records[0].status === 'Observed' ? 'Example reconciled' : 'Run example check'}</button><small>Browser-local simulation. No external action.</small></div>
+          <div className="je-feature-copy"><p className="je-eyebrow">01 / THE TIMEOUT ILLUSION</p><h2 id="je-feature-heading">No response.<br /><span>Not the whole story.</span></h2><p>A timeout leaves an open question. Inspect the target state and check current permission before trying again.</p><WdsAction className="je-button je-button-primary" onClick={reconcile} busy={running} disabled={records[0].status === 'Observed'}>{running ? <span className="je-spinner" /> : <Icon name={records[0].status === 'Observed' ? 'check' : 'arrow'} size={17} />} {running ? 'Checking example…' : records[0].status === 'Observed' ? 'Example reconciled' : 'Run example check'}</WdsAction><small>Browser-local simulation. No external action.</small></div>
           <div className="je-flow"><div className="je-flow-heading"><span>ILLUSTRATIVE CONTROL TRACE</span><span>DEMO-0042</span></div><div className="je-flow-line" aria-label="Illustrative workflow trace">
             <div className="je-flow-node"><div className="je-node-circle"><Icon name="shield" size={25} /></div><span>01 / AUTHORITY</span><strong>Check permission</strong><small>At the point of action</small></div>
             <div className={`je-flow-node ${records[0].status === 'Observed' ? 'resolved' : 'uncertain'}`}><div className="je-node-circle"><Icon name={records[0].status === 'Observed' ? 'check' : 'clock'} size={25} /></div><span>02 / EFFECT</span><strong>{records[0].status === 'Observed' ? 'Already present' : 'Outcome unknown'}</strong><small>{records[0].status === 'Observed' ? 'No repeat dispatch' : 'Response timed out'}</small></div>
@@ -206,10 +204,7 @@ export const JCEEWorldLabEvidenceEngine = () => {
           <section className="je-records-panel" aria-labelledby="je-records-heading"><div className="je-panel-heading"><div><h2 id="je-records-heading">Action records</h2><span>Inspect the intent, decision, and result.</span></div><span className="je-mini-label">{visible.length} OF {records.length}</span></div>
             <div className="je-controls"><div className="je-filters" aria-label="Filter records">{['All records', 'Needs review', 'Observed'].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? 'active' : ''} aria-pressed={filter === f}>{f}</button>)}</div><label className="je-search"><Icon name="search" size={15} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a record" aria-label="Search action records" /></label></div>
             <div className="je-list-heading"><span>WORKFLOW / RECORD</span><span>OUTCOME</span></div>
-            <div className="je-record-list">{visible.length ? visible.map(r => <button key={r.id} className={`je-record-row ${selectedId === r.id ? 'selected' : ''}`} onClick={() => {
-                setSelectedId(r.id);
-                setDetailTab('Trace');
-              }} aria-pressed={selectedId === r.id}><span className={`je-record-symbol ${r.status.toLowerCase()}`}><Icon name={r.status === 'Observed' ? 'check' : r.status === 'Held' ? 'pause' : 'clock'} size={18} /></span><span className="je-record-name"><strong>{r.title}</strong><small>{r.id}<span>·</span>{r.system}</small></span><span className="je-record-state"><StatusPill status={r.status} /><small>{r.time} / EXAMPLE</small></span><Icon name="chevron" size={16} /></button>) : <div className="je-empty"><Icon name="search" size={24} /><h3>No matching records</h3><p>Try a different name or clear the filters.</p><button onClick={() => {
+            <div className="je-record-list">{visible.length ? visible.map(r => <WdsEvidenceRecord key={r.id} id={r.id} title={r.title} system={r.system} time={r.time} status={r.status} selected={selectedId === r.id} onClick={() => {setSelectedId(r.id);setDetailTab('Trace');}} symbol={<Icon name={r.status === 'Observed' ? 'check' : r.status === 'Held' ? 'pause' : 'clock'} size={18} />} chevron={<Icon name="chevron" size={16} />} />) : <div className="je-empty"><Icon name="search" size={24} /><h3>No matching records</h3><p>Try a different name or clear the filters.</p><button onClick={() => {
                   setSearch('');
                   setFilter('All records');
                 }}>Clear search and filters</button></div>}</div>

@@ -433,6 +433,9 @@
   color: #454545;
   text-shadow: none;
 }
+#root .customer-inquiry .preview-call-facts span {
+  color: var(--wl-muted);
+}
 #root .customer-inquiry :is(input, select, textarea) {
   background: #fff;
   color: #080808;

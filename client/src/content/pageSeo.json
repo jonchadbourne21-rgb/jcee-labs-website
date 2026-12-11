@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "JCEE WorldLab — Intelligence That Leaves Receipts.",
-    "description": "Custom software and connected workflows with clear permissions, controlled recovery, and reviewable records. Explore JCEE WorldLab solutions and partnerships."
+    "description": "Custom software and connected workflows with clear permissions and reviewable outcomes. Explore Evidence Engine and request a demo for your business."
   },
   "/assurance": {
     "title": "AI Assurance Method: Permission & Evidence | JCEE WorldLab",
@@ -32,8 +32,8 @@
     "description": "Read JCEE WorldLab notes on connected software, backup restoration, evidence testing, current permission, and recovery, with dated results and limits."
   },
   "/consultation": {
-    "title": "Free 10–30 Minute Technical Consultation | JCEE WorldLab",
-    "description": "Free 10–30-minute consultation for AI architecture, custom applications, testing, verification, technical research, systems analysis, and engineering design."
+    "title": "Request a Demo or Technical Consultation | JCEE WorldLab",
+    "description": "Request a free Evidence Engine walkthrough or technical consultation. Discuss your workflow, custom software, integrations, testing and verification with us."
   },
   "/research/publications": {
     "title": "Research Reports & Publications: Evidence | JCEE WorldLab",
@@ -130,5 +130,21 @@
   "/research": {
     "title": "Builds & Experiments: Software & Research | JCEE WorldLab",
     "description": "Explore JCEE WorldLab software, order-review tools, formal research, quantum experiments, and embodied-world plans. Find a project to build with us."
+  },
+  "/products": {
+    "title": "Products and Engineering Technology | JCEE WorldLab",
+    "description": "Explore Evidence Engine, our synthetic Order Intelligence prototype, execution technology, and the engineering infrastructure behind WorldLab's software."
+  },
+  "/services": {
+    "title": "Custom Software & Engineering Services | JCEE WorldLab",
+    "description": "Define, build and test business software, systems integrations and reviewable automation. Explore engineering assessments, implementation and partnerships."
+  },
+  "/work": {
+    "title": "Our Work: Software and Tested Prototypes | JCEE WorldLab",
+    "description": "Explore working synthetic prototypes, interactive interface studies and dated engineering results, with clear descriptions of what each test establishes."
+  },
+  "/experiences/order-intelligence": {
+    "title": "Order Intelligence: Sample Workflow | JCEE WorldLab",
+    "description": "Replay nine synthetic order-workflow outcomes from the tested Order Intelligence prototype. Review mock permissions and results without live ERP access."
   }
 }

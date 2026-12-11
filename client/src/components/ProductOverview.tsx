@@ -32,16 +32,15 @@ export default function ProductOverview() {
             <p className="wl-product-tagline">Intelligence that leaves receipts.</p>
             <p className="wl-product-lead">
               We build custom software and connect the systems your business
-              runs on, with clear permissions, controlled recovery, and a
-              record of what happened.
+              runs on, with clear permissions and a record your team can check.
             </p>
             <div className="wl-product-actions">
-              <a href="/consultation" className="wl-product-primary">
-                Discuss your workflow
+              <a href="/consultation?interest=evidence-engine" className="wl-product-primary">
+                Request a demo
                 <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
               </a>
-              <a href="/solutions" className="wl-product-secondary">
-                Explore solutions
+              <a href="#story" className="wl-product-secondary">
+                Explore Evidence Engine
                 <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>

@@ -1,0 +1,905 @@
+{
+  "schema": "jcee.wds.foundations.v1",
+  "version": "1.0.0",
+  "name": "JCEE WorldLab Design System Foundations",
+  "source": {
+    "repository": "jonchadbourne21-rgb/jcee-labs-website",
+    "baseCommit": "4dd175f8888f0ffe4d42fa5f715ff62a2b6cd0ce",
+    "baseTree": "be25354a55c8766e1e0721a927f11062fe4d83a7"
+  },
+  "modes": [
+    "Light",
+    "Dark"
+  ],
+  "colors": {
+    "primitives": {
+      "white": "#ffffff",
+      "slate/25": "#f4f7fb",
+      "slate/50": "#f0f5fb",
+      "slate/75": "#edf2f8",
+      "slate/100": "#eaf0f7",
+      "slate/200": "#c8d3df",
+      "slate/300": "#a8b7c8",
+      "slate/400": "#8196ad",
+      "slate/500": "#52677e",
+      "slate/600": "#41576f",
+      "graphite/700": "#2a3a49",
+      "graphite/800": "#162638",
+      "graphite/850": "#142132",
+      "graphite/875": "#121e2d",
+      "graphite/900": "#0d1724",
+      "graphite/925": "#090e15",
+      "graphite/950": "#080b12",
+      "graphite/975": "#071827",
+      "blue/25": "#eaf4ff",
+      "blue/50": "#e3effc",
+      "blue/200": "#9cd3ff",
+      "blue/250": "#a2d3fb",
+      "blue/300": "#92b9dc",
+      "blue/400": "#6ab8ff",
+      "blue/500": "#3885c9",
+      "blue/600": "#1764a5",
+      "blue/650": "#195a91",
+      "blue/700": "#124c7f",
+      "blue/800": "#0d3a63",
+      "blue/850": "#315b81",
+      "blue/950": "#102b43",
+      "amber/50": "#fff6e8",
+      "amber/300": "#dfbd82",
+      "amber/400": "#d3a960",
+      "amber/700": "#825815",
+      "amber/850": "#4b4436",
+      "amber/950": "#26261f",
+      "steel/50": "#eaf1fb",
+      "steel/300": "#a6bfdf",
+      "steel/400": "#9cb5d4",
+      "steel/700": "#345c88",
+      "steel/800": "#344b64",
+      "steel/950": "#1b283a",
+      "mint/50": "#e8f5ef",
+      "mint/300": "#8bcab5",
+      "mint/400": "#83b7a0",
+      "mint/700": "#25674f",
+      "mint/850": "#304b40",
+      "mint/950": "#142920",
+      "green/50": "#e8f6ee",
+      "green/300": "#8fd2b5",
+      "green/400": "#86b79e",
+      "green/700": "#246449",
+      "green/850": "#3b6a57",
+      "green/950": "#122a22",
+      "red/50": "#fff0f2",
+      "red/300": "#f3a6ad",
+      "red/400": "#d58a98",
+      "red/700": "#9f253c",
+      "red/850": "#8c4655",
+      "red/950": "#341a23"
+    },
+    "semantic": {
+      "background/canvas": {
+        "Light": "slate/25",
+        "Dark": "graphite/950"
+      },
+      "background/surface": {
+        "Light": "white",
+        "Dark": "graphite/900"
+      },
+      "background/raised": {
+        "Light": "slate/100",
+        "Dark": "graphite/800"
+      },
+      "background/inset": {
+        "Light": "slate/75",
+        "Dark": "graphite/925"
+      },
+      "background/hover": {
+        "Light": "slate/100",
+        "Dark": "graphite/875"
+      },
+      "background/selected": {
+        "Light": "blue/50",
+        "Dark": "graphite/850"
+      },
+      "text/primary": {
+        "Light": "graphite/800",
+        "Dark": "slate/50"
+      },
+      "text/secondary": {
+        "Light": "slate/600",
+        "Dark": "slate/300"
+      },
+      "text/muted": {
+        "Light": "slate/500",
+        "Dark": "slate/400"
+      },
+      "text/inverse": {
+        "Light": "white",
+        "Dark": "graphite/975"
+      },
+      "border/default": {
+        "Light": "slate/200",
+        "Dark": "graphite/700"
+      },
+      "border/strong": {
+        "Light": "slate/400",
+        "Dark": "slate/500"
+      },
+      "border/focus": {
+        "Light": "blue/600",
+        "Dark": "blue/400"
+      },
+      "action/primary": {
+        "Light": "blue/600",
+        "Dark": "blue/400"
+      },
+      "action/hover": {
+        "Light": "blue/700",
+        "Dark": "blue/200"
+      },
+      "action/pressed": {
+        "Light": "blue/800",
+        "Dark": "blue/500"
+      },
+      "action/on-primary": {
+        "Light": "white",
+        "Dark": "graphite/975"
+      },
+      "link/default": {
+        "Light": "blue/600",
+        "Dark": "blue/400"
+      },
+      "link/hover": {
+        "Light": "blue/700",
+        "Dark": "blue/250"
+      },
+      "disabled/background": {
+        "Light": "slate/100",
+        "Dark": "graphite/800"
+      },
+      "disabled/text": {
+        "Light": "slate/500",
+        "Dark": "slate/400"
+      },
+      "disabled/border": {
+        "Light": "slate/200",
+        "Dark": "graphite/700"
+      },
+      "status/uncertain/text": {
+        "Light": "amber/700",
+        "Dark": "amber/300"
+      },
+      "status/uncertain/background": {
+        "Light": "amber/50",
+        "Dark": "amber/950"
+      },
+      "status/uncertain/border": {
+        "Light": "amber/400",
+        "Dark": "amber/850"
+      },
+      "status/held/text": {
+        "Light": "steel/700",
+        "Dark": "steel/300"
+      },
+      "status/held/background": {
+        "Light": "steel/50",
+        "Dark": "steel/950"
+      },
+      "status/held/border": {
+        "Light": "steel/400",
+        "Dark": "steel/800"
+      },
+      "status/observed/text": {
+        "Light": "mint/700",
+        "Dark": "mint/300"
+      },
+      "status/observed/background": {
+        "Light": "mint/50",
+        "Dark": "mint/950"
+      },
+      "status/observed/border": {
+        "Light": "mint/400",
+        "Dark": "mint/850"
+      },
+      "feedback/success/text": {
+        "Light": "green/700",
+        "Dark": "green/300"
+      },
+      "feedback/success/background": {
+        "Light": "green/50",
+        "Dark": "green/950"
+      },
+      "feedback/success/border": {
+        "Light": "green/400",
+        "Dark": "green/850"
+      },
+      "feedback/warning/text": {
+        "Light": "amber/700",
+        "Dark": "amber/300"
+      },
+      "feedback/warning/background": {
+        "Light": "amber/50",
+        "Dark": "amber/950"
+      },
+      "feedback/warning/border": {
+        "Light": "amber/400",
+        "Dark": "amber/850"
+      },
+      "feedback/error/text": {
+        "Light": "red/700",
+        "Dark": "red/300"
+      },
+      "feedback/error/background": {
+        "Light": "red/50",
+        "Dark": "red/950"
+      },
+      "feedback/error/border": {
+        "Light": "red/400",
+        "Dark": "red/850"
+      },
+      "feedback/info/text": {
+        "Light": "blue/650",
+        "Dark": "blue/250"
+      },
+      "feedback/info/background": {
+        "Light": "blue/25",
+        "Dark": "blue/950"
+      },
+      "feedback/info/border": {
+        "Light": "blue/300",
+        "Dark": "blue/850"
+      }
+    }
+  },
+  "fonts": {
+    "body": {
+      "family": "DM Sans",
+      "fallback": "Arial, sans-serif",
+      "variableAxes": [
+        "opsz",
+        "wght"
+      ]
+    },
+    "display": {
+      "family": "Space Grotesk",
+      "fallback": "Arial, sans-serif",
+      "variableAxes": [
+        "wght"
+      ]
+    },
+    "data": {
+      "family": "IBM Plex Mono",
+      "fallback": "ui-monospace, monospace",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  },
+  "typography": {
+    "Display/Hero": {
+      "family": "Space Grotesk",
+      "weight": 650,
+      "size": 80,
+      "lineHeight": 84.4,
+      "letterSpacing": -4.8,
+      "cssSize": "clamp(48px, 5.6vw, 80px)",
+      "responsive": [
+        {
+          "maxWidth": 780,
+          "size": "48px",
+          "authoredSize": "clamp(43px, 10vw, 64px)",
+          "note": "The existing four-ID base selector has higher specificity than the three-ID media rule."
+        },
+        {
+          "maxWidth": 410,
+          "size": "48px",
+          "authoredSize": "41px",
+          "note": "The existing four-ID base selector retains its 48px minimum; preserve effective behavior."
+        }
+      ],
+      "use": "Existing marketing hero; exact geometry retained."
+    },
+    "Display/Hero Compact": {
+      "family": "Space Grotesk",
+      "weight": 650,
+      "size": 48,
+      "lineHeight": 50.64,
+      "letterSpacing": -2.88,
+      "use": "Effective narrow marketing hero: the four-ID base selector retains its 48px minimum over lower-specificity authored media rules."
+    },
+    "Heading/Page": {
+      "family": "Space Grotesk",
+      "weight": 500,
+      "size": 40,
+      "lineHeight": 48,
+      "letterSpacing": -1.6,
+      "use": "Product page heading."
+    },
+    "Heading/Section": {
+      "family": "Space Grotesk",
+      "weight": 500,
+      "size": 28,
+      "lineHeight": 34,
+      "letterSpacing": -0.8,
+      "use": "Product section heading."
+    },
+    "Heading/Panel": {
+      "family": "Space Grotesk",
+      "weight": 500,
+      "size": 20,
+      "lineHeight": 28,
+      "letterSpacing": -0.4,
+      "use": "Product panel title."
+    },
+    "Body/Large": {
+      "family": "DM Sans",
+      "weight": 400,
+      "size": 18,
+      "lineHeight": 30,
+      "letterSpacing": 0,
+      "use": "Introductory copy."
+    },
+    "Body/Default": {
+      "family": "DM Sans",
+      "weight": 400,
+      "size": 14,
+      "lineHeight": 22,
+      "letterSpacing": 0,
+      "use": "Product body copy."
+    },
+    "Body/Small": {
+      "family": "DM Sans",
+      "weight": 400,
+      "size": 12,
+      "lineHeight": 18,
+      "letterSpacing": 0,
+      "use": "Supporting product copy; readable metadata floor."
+    },
+    "Label/Default": {
+      "family": "DM Sans",
+      "weight": 600,
+      "size": 12,
+      "lineHeight": 18,
+      "letterSpacing": 0,
+      "use": "Field and control labels."
+    },
+    "Label/Kicker": {
+      "family": "DM Sans",
+      "weight": 700,
+      "size": 12,
+      "lineHeight": 19.2,
+      "letterSpacing": 1.68,
+      "use": "Existing marketing kicker treatment."
+    },
+    "Action/Default": {
+      "family": "DM Sans",
+      "weight": 650,
+      "size": 12,
+      "lineHeight": 16.8,
+      "letterSpacing": 0,
+      "use": "Existing marketing action weight and text geometry."
+    },
+    "Data/Default": {
+      "family": "IBM Plex Mono",
+      "weight": 400,
+      "size": 12,
+      "lineHeight": 18,
+      "letterSpacing": 0,
+      "use": "Record IDs, timestamps and technical metadata; not narrative copy."
+    },
+    "Data/Emphasis": {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "size": 12,
+      "lineHeight": 18,
+      "letterSpacing": 0,
+      "use": "Selected record identifier."
+    }
+  },
+  "spacing": {
+    "0": 0,
+    "0.5": 2,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "14": 56,
+    "16": 64,
+    "18": 72,
+    "20": 80,
+    "24": 96
+  },
+  "layout": {
+    "content/marketing-max": 1440,
+    "content/product-max": 1680,
+    "gutter/marketing-wide": 56,
+    "gutter/marketing-compact": 22,
+    "gutter/product-wide": 37,
+    "gutter/product-compact": 20,
+    "sidebar/default": 232,
+    "control/min-target": 44,
+    "control/marketing-primary": 49,
+    "icon/small": 16,
+    "icon/default": 20,
+    "icon/large": 24,
+    "breakpoint/product-compact": 760,
+    "breakpoint/product-stacked": 1000,
+    "breakpoint/product-wide": 1250,
+    "breakpoint/product-ultrawide": 1600,
+    "breakpoint/marketing-phone": 410,
+    "breakpoint/marketing-mobile": 780,
+    "breakpoint/marketing-stacked": 900,
+    "breakpoint/marketing-wide": 1100,
+    "breakpoint/marketing-shell-mobile": 700,
+    "breakpoint/marketing-narrow": 370,
+    "breakpoint/marketing-art-ultrawide": 1550
+  },
+  "radii": {
+    "none": 0,
+    "small": 2,
+    "marketing-action": 3,
+    "control": 4,
+    "panel": 5,
+    "medium": 8,
+    "large": 12,
+    "pill": 9999
+  },
+  "borders": {
+    "hairline": 1,
+    "focus": 2,
+    "emphasis": 3,
+    "focus-offset": 4
+  },
+  "motion": {
+    "duration": {
+      "none": 0,
+      "fast": 120,
+      "standard": 160,
+      "deliberate": 220,
+      "spinner": 700
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "enter": "cubic-bezier(0, 0, 0.2, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "linear": "linear"
+    },
+    "reducedMotion": {
+      "duration": 0,
+      "animation": "none",
+      "transition": "none",
+      "scrollBehavior": "auto"
+    }
+  },
+  "elevation": {
+    "Light": {
+      "none": [],
+      "low": [
+        {
+          "x": 0,
+          "y": 3,
+          "blur": 12,
+          "spread": 0,
+          "color": "#080b12",
+          "alpha": 0.1,
+          "inset": false
+        }
+      ],
+      "floating": [
+        {
+          "x": 0,
+          "y": 16,
+          "blur": 48,
+          "spread": 0,
+          "color": "#080b12",
+          "alpha": 0.16,
+          "inset": false
+        }
+      ]
+    },
+    "Dark": {
+      "none": [],
+      "low": [
+        {
+          "x": 0,
+          "y": 3,
+          "blur": 12,
+          "spread": 0,
+          "color": "#000000",
+          "alpha": 0.133333,
+          "inset": false
+        }
+      ],
+      "floating": [
+        {
+          "x": 0,
+          "y": 30,
+          "blur": 100,
+          "spread": 0,
+          "color": "#000000",
+          "alpha": 0.6,
+          "inset": false
+        }
+      ]
+    }
+  },
+  "overlays": {
+    "Light": {
+      "scrim": {
+        "color": "#10233e",
+        "alpha": 0.32
+      }
+    },
+    "Dark": {
+      "scrim": {
+        "color": "#02060c",
+        "alpha": 0.807843
+      }
+    }
+  },
+  "mapping": {
+    "cssPrefix": "--wds-",
+    "generatedCss": "client/src/generated/worldlab-foundations.css",
+    "productScope": ".je-app[data-wds-theme]",
+    "productDefault": "Dark",
+    "productStorageKey": "jcee-product-theme",
+    "marketingTheme": "Dark",
+    "globalAliases": {
+      "--wl-bg": "background/canvas",
+      "--worldlab-surface": "background/surface",
+      "--wl-ink": "text/primary",
+      "--wl-muted": "text/secondary",
+      "--wl-line": "border/default",
+      "--wl-accent": "action/primary",
+      "--wl-green": "action/primary",
+      "--jcee-paper": "background/canvas",
+      "--jcee-ink": "text/primary",
+      "--jcee-muted": "text/secondary",
+      "--jcee-line": "border/default"
+    },
+    "fontAliases": {
+      "--worldlab-font": "body",
+      "--wl-display": "display"
+    },
+    "componentConsumers": [
+      "client/src/components/magicpath/JCEEWorldLabEvidenceEngine.css",
+      "client/src/components/magicpath/JCEEWorldLabEvidenceEngine.tsx",
+      "client/src/pages/worldlab-experiences.css"
+    ],
+    "existingGeometryReference": [
+      "client/src/components/worldlab-product-overview.css",
+      "client/src/pages/worldlab-home.css",
+      "visuals/worldlab/src/theme.css.in"
+    ]
+  },
+  "semantics": {
+    "Observed": "An example effect is observed; not verified success, qualification, or production readiness.",
+    "Held": "The illustrative action is held; do not rename to error.",
+    "Uncertain": "The illustrative outcome remains unresolved; do not rename to failure.",
+    "prototypeBoundary": "Keep all fictional/browser-local/no-live-system/no-durable-receipt labels.",
+    "historicalPrimitives": "Existing five Figma primitives remain historical source; new role-based palette does not overwrite them.",
+    "marketingGeometry": "Preserve current dark marketing dimensions, typography weights and wording.",
+    "themeScope": "User preference affects the Evidence Engine product workspace only, not marketing chrome or archived Signal Forge."
+  },
+  "contrastRequirements": {
+    "bodyAndStatusAndOnAction": 4.5,
+    "focusAgainstAdjacentSurface": 3,
+    "pairs": [
+      {
+        "mode": "Light",
+        "foreground": "text/primary",
+        "background": "background/canvas",
+        "ratio": 14.2816,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/primary",
+        "background": "background/surface",
+        "ratio": 15.3457,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/primary",
+        "background": "background/raised",
+        "ratio": 13.3767,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/secondary",
+        "background": "background/canvas",
+        "ratio": 6.9364,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/secondary",
+        "background": "background/surface",
+        "ratio": 7.4532,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/secondary",
+        "background": "background/raised",
+        "ratio": 6.4969,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/muted",
+        "background": "background/canvas",
+        "ratio": 5.4287,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/muted",
+        "background": "background/surface",
+        "ratio": 5.8331,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "text/muted",
+        "background": "background/raised",
+        "ratio": 5.0847,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "status/uncertain/text",
+        "background": "status/uncertain/background",
+        "ratio": 5.8404,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "status/held/text",
+        "background": "status/held/background",
+        "ratio": 6.0921,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "status/observed/text",
+        "background": "status/observed/background",
+        "ratio": 5.9836,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "feedback/success/text",
+        "background": "feedback/success/background",
+        "ratio": 6.2951,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "feedback/warning/text",
+        "background": "feedback/warning/background",
+        "ratio": 5.8404,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "feedback/error/text",
+        "background": "feedback/error/background",
+        "ratio": 6.7752,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "feedback/info/text",
+        "background": "feedback/info/background",
+        "ratio": 6.483,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "action/on-primary",
+        "background": "action/primary",
+        "ratio": 6.1717,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "action/on-primary",
+        "background": "action/hover",
+        "ratio": 8.8759,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "action/on-primary",
+        "background": "action/pressed",
+        "ratio": 11.6504,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Light",
+        "foreground": "border/focus",
+        "background": "background/canvas",
+        "ratio": 5.7438,
+        "minimum": 3
+      },
+      {
+        "mode": "Light",
+        "foreground": "border/focus",
+        "background": "background/surface",
+        "ratio": 6.1717,
+        "minimum": 3
+      },
+      {
+        "mode": "Light",
+        "foreground": "border/focus",
+        "background": "background/raised",
+        "ratio": 5.3799,
+        "minimum": 3
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/primary",
+        "background": "background/canvas",
+        "ratio": 17.9572,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/primary",
+        "background": "background/surface",
+        "ratio": 16.4434,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/primary",
+        "background": "background/raised",
+        "ratio": 14.0004,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/secondary",
+        "background": "background/canvas",
+        "ratio": 9.628,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/secondary",
+        "background": "background/surface",
+        "ratio": 8.8164,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/secondary",
+        "background": "background/raised",
+        "ratio": 7.5065,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/muted",
+        "background": "background/canvas",
+        "ratio": 6.4666,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/muted",
+        "background": "background/surface",
+        "ratio": 5.9215,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "text/muted",
+        "background": "background/raised",
+        "ratio": 5.0417,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "status/uncertain/text",
+        "background": "status/uncertain/background",
+        "ratio": 8.5099,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "status/held/text",
+        "background": "status/held/background",
+        "ratio": 7.8934,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "status/observed/text",
+        "background": "status/observed/background",
+        "ratio": 8.1982,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "feedback/success/text",
+        "background": "feedback/success/background",
+        "ratio": 8.7346,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "feedback/warning/text",
+        "background": "feedback/warning/background",
+        "ratio": 8.5099,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "feedback/error/text",
+        "background": "feedback/error/background",
+        "ratio": 8.2462,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "feedback/info/text",
+        "background": "feedback/info/background",
+        "ratio": 9.1445,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "action/on-primary",
+        "background": "action/primary",
+        "ratio": 8.48,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "action/on-primary",
+        "background": "action/hover",
+        "ratio": 11.2707,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "action/on-primary",
+        "background": "action/pressed",
+        "ratio": 4.5908,
+        "minimum": 4.5
+      },
+      {
+        "mode": "Dark",
+        "foreground": "border/focus",
+        "background": "background/canvas",
+        "ratio": 9.2912,
+        "minimum": 3
+      },
+      {
+        "mode": "Dark",
+        "foreground": "border/focus",
+        "background": "background/surface",
+        "ratio": 8.508,
+        "minimum": 3
+      },
+      {
+        "mode": "Dark",
+        "foreground": "border/focus",
+        "background": "background/raised",
+        "ratio": 7.2439,
+        "minimum": 3
+      }
+    ]
+  }
+}

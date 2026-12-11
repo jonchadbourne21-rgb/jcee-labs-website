@@ -27,8 +27,8 @@ describe("buyer-readable public positioning with Assurance Playbook control", ()
     expect(plain(product)).toContain("Intelligence that leaves receipts.");
     expect(home).not.toContain('id="orbital-study"');
     expect(home.indexOf("<ProductOverview />")).toBeLessThan(home.indexOf('id="story"'));
-    expect(home).toContain('href="/consultation"');
-    expect(product).toContain('href="/solutions"');
+    expect(home).toContain('href="/consultation?interest=evidence-engine"');
+    expect(product).toContain('href="/solutions#build"');
     expect(home).not.toContain("JCEE Distribution");
   });
   it("labels the illustrative receipt and keeps one evidence note on the page", () => {

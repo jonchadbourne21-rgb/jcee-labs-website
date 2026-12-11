@@ -16,6 +16,10 @@ export default function SolutionsPage() {
         <a className="editorial-button" href="/consultation">Discuss your workflow ↗</a>
         <a className="editorial-text-link" href="#design-partners">Explore design partnerships ↓</a>
       </div>
+      <p className="editorial-kicker">FLAGSHIP INDUSTRY SOLUTION / INDUSTRIAL DISTRIBUTION</p>
+      <h2>WorldLab Industrial: Order Intelligence.</h2>
+      <p>Check purchase orders against entered records, review discrepancies, and understand what remains unresolved. Explore our synthetic workflow before discussing a read-only evaluation of your process.</p>
+      <div className="editorial-actions"><a className="editorial-button" href="/experiences/order-intelligence">Try the sample walkthrough →</a><a className="editorial-text-link" href="/solutions/distribution">See the industrial solution →</a></div>
       <p>You can start with one workflow alongside your existing ERP, CRM, or service desk. We scope the connections and controls your team needs, then build and test the agreed solution.</p>
     </section>
     <section className="editorial-section editorial-section-muted" id="workflows">

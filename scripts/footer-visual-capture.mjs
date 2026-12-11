@@ -35,7 +35,8 @@ try {
     assert.equal(v.logo,true);
     assert.ok(!/PUBLIC SITE|We build for the distance|EVIDENCE OVER CLAIMS/i.test(v.text));
     // Preserve the footer destinations apart from the archived Signal Forge.
-    assert.equal(v.links.length,24);
+    assert.equal(v.links.length,31);
+    for (const route of ["/products","/services","/work","/experiences/order-intelligence"]) assert.equal(v.links.filter(href=>href===route).length,1);
     assert.equal(v.links.filter(href => href === '/research/artle-minds').length,1);
     assert.equal(v.links.filter(href => href === '/research#builds-and-experiments').length,1);
     assert.equal(v.links.filter(href => href === '/solutions').length,1);

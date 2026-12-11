@@ -9,7 +9,7 @@ const base=`http://127.0.0.1:${port}`;
 const profile=path.join(os.tmpdir(),`worldlab-navigation-${process.pid}`);
 const server=start(process.execPath,['dist/index.js'],{env:{...process.env,PORT:String(port),NODE_ENV:'production'}});
 const browser=start(process.env.CHROMIUM_BIN||'chromium',['--headless=new','--no-sandbox','--disable-gpu',`--remote-debugging-port=${debug}`,`--user-data-dir=${profile}`,'about:blank']);
-const links=['/solutions','/technology','/research','/resources','/company'];
+const links=['/products','/solutions','/services','/work','/research','/company'];
 let client;const cases=[];
 try {
  await waitForUrl(base,'navigation test server');client=await connect(debug);const {send}=client;
@@ -58,7 +58,6 @@ try {
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
  for(const href of links){
   await navigate(send,base,'/');
-  if(['/company','/research'].includes(href))await activate('.header-company-menu summary');
   await activate(`.desktop-nav a[href="${href}"]`);await arrived(href);cases.push({width:1440,href,input:'mouse',pass:true});
  }
  await navigate(send,base,'/technology');await activate('.wordmark');await arrived('/');
@@ -92,9 +91,9 @@ try {
  assert.equal(await evaluate(send,"window.__worldlabNavigationDocumentToken"),'solutions-route-check','Solutions to the engineering log caused a document reload');
  cases.push({width:1440,href:'/technology/engineering-log#current-integration',input:'same-document fragment navigation',pass:true});
  // Native anchors remain keyboard-operable, even after a focus excursion.
- await navigate(send,base,'/');await evaluate(send,"document.querySelector('.desktop-nav a[href=\"/technology\"]').focus()");
- await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await arrived('/technology');
- cases.push({width:1440,href:'/technology',input:'keyboard Enter',pass:true});
+ await navigate(send,base,'/');await evaluate(send,"document.querySelector(' .desktop-nav a[href=\"/products\"]').focus()");
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await arrived('/products');
+ cases.push({width:1440,href:'/products',input:'keyboard Enter',pass:true});
  assert.deepEqual(client.runtimeErrors,[]);assert.deepEqual(client.networkFailures,[]);
  const output=path.resolve('node_modules/.cache/worldlab-navigation');
  await mkdir(output,{recursive:true});await writeFile(path.join(output,'result.json'),JSON.stringify({cases,logoHome:true,desktopContact:true,escapeFocusRestored:true,keyboardFocusOutsideCloses:true,runtimeErrors:client.runtimeErrors,networkFailures:client.networkFailures},null,2));

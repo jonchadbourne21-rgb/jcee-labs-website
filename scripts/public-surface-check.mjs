@@ -7,8 +7,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const retiredRoutes = [
-  "/products",
-  "/services",
   "/team",
   "/faq",
   "/truerpm",
@@ -312,7 +310,7 @@ try {
     title: document.querySelector('h1')?.textContent,
     distributionLink: !!document.querySelector('.site-header a[href="${prefix}/solutions/distribution"]'),
     story: !!document.querySelector('#story'),
-    inquiry: !!document.querySelector('a.customer-button[href="${prefix}/consultation"]')
+    inquiry: !!document.querySelector('a.customer-button[href="${prefix}/consultation?interest=evidence-engine"]')
   })`);
   if (!/Put AI to work\.\s*Stay in control\./.test(commercial.title ?? "") || commercial.distributionLink || !commercial.story || !commercial.inquiry)
     failures.push("Customer-led homepage contract failed: " + JSON.stringify(commercial));
@@ -373,7 +371,7 @@ try {
     productOverview.panelBackground !== "rgb(8, 11, 18)" ||
     productOverview.headingColor !== "rgb(240, 245, 251)" ||
     productOverview.primaryBackground !== "rgb(106, 184, 255)" ||
-    !productOverview.primaryHref?.endsWith("/consultation") ||
+    productOverview.primaryHref !== `${prefix}/consultation?interest=evidence-engine` ||
     !productOverview.offers?.includes("Workflow Assurance assessment") ||
     !productOverview.offers?.includes("Build around your business") ||
     !productOverview.offers?.includes("Build the next step together") ||
@@ -442,7 +440,7 @@ try {
       bento: bento.length,
       noBentoStatusChrome: bento.length === 3 && bento.every(tile => !tile.querySelector('.wl-bento-signal, .wl-bento-disclosure')),
       scrollStory: !!story,
-      accessibleNav: [...document.querySelectorAll('.desktop-nav a')].some(a => a.textContent.trim() === 'Solutions')
+      accessibleNav: JSON.stringify([...document.querySelectorAll('.desktop-nav a')].map(a => [a.textContent.trim(),a.getAttribute('href')?.replace(/^\\/jcee-labs-website(?=\\/)/,'')])) === JSON.stringify([['Products','/products'],['Industry Solutions','/solutions'],['Engineering Services','/services'],['Our Work','/work'],['Research','/research'],['Company','/company']])
     };
   })()`);
   if (
@@ -942,6 +940,81 @@ try {
     failures.push('consultation did not regenerate its draft from the current form');
   }
 
+  // Intent-only navigation must update the same route and clear stale form state.
+  // Other query parameters must preserve the visitor's in-progress request.
+  const readConsultation = () => evaluate(page.send, `({
+    title: document.querySelector('#consult-title')?.textContent || '',
+    service: document.querySelector('#consult-service')?.value,
+    name: document.querySelector('#consult-name')?.value,
+    summary: document.querySelector('#consult-summary')?.value,
+    draft: document.querySelector('.preview-draft-review')?.textContent || '',
+    headerHref: document.querySelector('.header-contact')?.getAttribute('href')
+  })`);
+  const waitForIntent = async demo => {
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const state = await readConsultation();
+      if (state.title.includes(demo ? 'See Evidence Engine.' : 'A real problem.')) return state;
+      await sleep(100);
+    }
+    return readConsultation();
+  };
+  const checkFreshIntent = async (demo, label) => {
+    const state = await waitForIntent(demo);
+    if (!state.title.includes(demo ? 'See Evidence Engine.' : 'A real problem.') ||
+        state.service !== (demo ? 'Evidence Engine demo' : '') || state.name || state.summary || state.draft ||
+        state.headerHref !== `${prefix}/consultation?interest=evidence-engine`) {
+      failures.push(`${label}: wrong intent or stale consultation fields: ${JSON.stringify(state)}`);
+    }
+  };
+  await evaluate(page.send, `history.pushState(null, '', '${prefix}/consultation?interest=evidence-engine')`);
+  await checkFreshIntent(true, 'query-only demo navigation');
+  await evaluate(page.send, `(() => {
+    const setField = (id, value) => {
+      const el = document.getElementById(id);
+      const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, value);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    setField('consult-name', 'Demo Fixture');
+    setField('consult-email', 'demo@example.invalid');
+    setField('consult-summary', 'Demo fixture workflow');
+    document.querySelector('.preview-consult-form').requestSubmit();
+  })()`);
+  await waitForDraft('Demo fixture workflow');
+  const demoDraft = await readConsultation();
+  if (!demoDraft.draft.includes('[EVIDENCE ENGINE DEMO REQUEST]') ||
+      !demoDraft.draft.includes('Service interest: Evidence Engine demo') ||
+      !demoDraft.draft.includes('NOT SENT YET')) failures.push('demo intent missing from honest email fallback');
+  await evaluate(page.send, `history.pushState(null, '', '${prefix}/consultation?interest=evidence-engine&utm_source=fixture')`);
+  await sleep(150);
+  const trackedDraft = await readConsultation();
+  if (trackedDraft.name !== 'Demo Fixture' || trackedDraft.summary !== 'Demo fixture workflow' ||
+      trackedDraft.draft !== demoDraft.draft) failures.push('tracking-only query change discarded the request');
+
+  await evaluate(page.send, `(() => {
+    const select = document.querySelector('#consult-service');
+    select.value = 'Custom workflow software and integration';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await sleep(150);
+  if ((await readConsultation()).draft) failures.push('changing demo interest retained a stale draft');
+  await evaluate(page.send, `document.querySelector('.preview-consult-form').requestSubmit()`);
+  await waitForDraft('Custom workflow software and integration');
+  const overrideDraft = await readConsultation();
+  if (!overrideDraft.draft.includes('[FREE CONSULTATION REQUEST]') ||
+      overrideDraft.draft.includes('[EVIDENCE ENGINE DEMO REQUEST]')) failures.push('visitor service override was not respected');
+
+  await evaluate(page.send, `history.pushState(null, '', '${prefix}/consultation?interest=unrecognized')`);
+  await checkFreshIntent(false, 'unrecognized interest');
+  await evaluate(page.send, 'history.back()');
+  await checkFreshIntent(true, 'Back to demo intent');
+  await evaluate(page.send, 'history.forward()');
+  await checkFreshIntent(false, 'Forward to general intent');
+  await navigate(page.send, baseUrl, '/consultation?interest=evidence-engine');
+  await checkFreshIntent(true, 'direct demo request link');
+  console.log('Consultation intent checked: demo preselection and fallback, visitor override, tracking preservation, Back/Forward reset, and direct link.');
+
   await navigate(page.send, baseUrl, "/terms");
   const termsText = await readBody(page.send);
   if (termsText.toUpperCase().includes("MIRRORED")) {
@@ -1154,6 +1227,54 @@ try {
     })()`);
     if (!band.h || band.h > 100 || band.lit < 10 || band.overflow) failures.push(`Phone signature band ${route}: ${JSON.stringify(band)}`);
   }
+  await page.send("Emulation.clearDeviceMetricsOverride", {});
+
+
+  // The commercial sample walkthrough has its own deterministic browser
+  // acceptance. Exercise both static delivery prefixes as well as the app.
+  const replayRoute="/experiences/order-intelligence";
+  const replayCases=[
+    ["lost_reply_committed","Observed","PASS","1",4,"TIMEOUT","AVAILABLE"],
+    ["lost_reply_missing","Uncertain","MISSING ORDER","1",4,"TIMEOUT","AVAILABLE"],
+    ["observer_unavailable","Uncertain","Not checked","1",4,"TIMEOUT","UNAVAILABLE"],
+    ["field_mismatch","Held","FIELD MISMATCH","1",4,"ACKNOWLEDGED","AVAILABLE"],
+    ["duplicate_order","Held","DUPLICATE ORDER","1",4,"TIMEOUT","AVAILABLE"],
+    ["ppa","Observed","PASS","1",4,"ACKNOWLEDGED","AVAILABLE"],
+    ["acknowledged","Observed","PASS","1",4,"ACKNOWLEDGED","AVAILABLE"],
+    ["withdrawn","Held","Not checked","0",4,"NOT SENT","NOT CHECKED"],
+    ["no_permission","Held","Not checked","0",2,"NOT SENT","NOT CHECKED"]
+  ];
+  let replayPasses=0;
+  for(const width of [1440,390]){
+    await page.send("Emulation.setDeviceMetricsOverride",{width,height:1000,deviceScaleFactor:1,mobile:width===390});
+    await navigate(page.send,baseUrl,replayRoute);
+    for(const mode of ["dark","light"]){
+      if(await evaluate(page.send,"document.querySelector('.oi-replay').dataset.wdsTheme")!==mode){
+        await evaluate(page.send,"document.querySelector('.oi-head button').click()");
+        await sleep(100);
+      }
+      for(const [id,status,verdict,count,steps,reply,observation] of replayCases){
+        await evaluate(page.send,"(()=>{const select=document.querySelector('#oi-scenario');select.value="+JSON.stringify(id)+";select.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('.oi-controls button').click();})()");
+        await sleep(60);
+        for(let step=0;step<steps;step++){
+          const exists=await evaluate(page.send,"(()=>{const b=document.querySelector('.oi-primary');if(!b||b.disabled)return false;b.click();return true})()");
+          if(!exists)throw Error("Replay command missing: "+id+"/"+step);
+          await sleep(60);
+        }
+        const result=await evaluate(page.send,`(()=>{
+          const app=document.querySelector('.oi-replay');
+          const raw=JSON.parse(app.querySelector('pre').textContent);
+          const read=id=>document.getElementById(id).textContent.trim();
+          const exportButton=[...app.querySelectorAll('button')].find(b=>b.textContent==="Download replay record");
+          return {mode:app.dataset.wdsTheme,status:read('oi-status'),verdict:read('oi-verdict'),count:read('oi-dispatch'),reply:read('oi-response'),observation:read('oi-observation'),done:!app.querySelector('.oi-primary'),exportReady:!!exportButton&&!exportButton.disabled,raw,overflow:document.documentElement.scrollWidth>innerWidth+1,small:[...app.querySelectorAll('button,select')].some(e=>e.getBoundingClientRect().height<43.5)};
+        })()`);
+        if(result.mode!==mode||result.status!==status||result.verdict!==verdict||result.count!==count||result.reply!==reply||result.observation!==observation||!result.done||!result.exportReady||result.overflow||result.small||result.raw.scenario!==id||result.raw.kind!=="SOURCE_RESULT_REPLAY_NOT_EXECUTION_RECEIPT"||result.raw.externalEffects!==0||result.raw.automaticRetry!==false)
+          failures.push("Order Intelligence replay "+width+"/"+mode+"/"+id+": "+JSON.stringify(result));
+        else replayPasses++;
+      }
+    }
+  }
+  console.log("Order Intelligence replay: "+replayPasses+"/36 browser cases passed.");
   await page.send("Emulation.clearDeviceMetricsOverride", {});
 
   if (page.runtimeErrors.length) {

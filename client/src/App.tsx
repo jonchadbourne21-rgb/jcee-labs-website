@@ -28,6 +28,10 @@ const EnterprisePartnersPage = lazy(
 const ConsultationPage = lazy(() => import("./pages/ConsultationPreview"));
 const ResearchPartnersPage = lazy(() => import("./pages/ResearchPartnersPage"));
 
+const ProductsPage = lazy(() => import("./pages/CommercialPages").then(m => ({ default: m.ProductsPage })));
+const EngineeringServicesPage = lazy(() => import("./pages/CommercialPages").then(m => ({ default: m.EngineeringServicesPage })));
+const OurWorkPage = lazy(() => import("./pages/CommercialPages").then(m => ({ default: m.OurWorkPage })));
+const OrderIntelligencePage = lazy(() => import("./pages/OrderIntelligencePage"));
 const SolutionsPage = lazy(() => import("./pages/SolutionsPage"));
 const DistributionPage = lazy(() => import("./pages/DistributionPage"));
 const OperatingCloudPage = lazy(() => import("./pages/OperatingCloudPage"));
@@ -120,6 +124,10 @@ function Router() {
         <Route path="/capabilities/infrastructure" component={InfrastructurePage} />
         <Route path="/capabilities/assurance">{() => <EditorialSite page="assurance" />}</Route>
         <Route path="/capabilities/technology-validation">{() => <EditorialSite page="technology-validation" />}</Route>
+        <Route path="/products" component={ProductsPage} />
+        <Route path="/services" component={EngineeringServicesPage} />
+        <Route path="/work" component={OurWorkPage} />
+        <Route path="/experiences/order-intelligence" component={OrderIntelligencePage} />
         <Route path="/solutions" component={SolutionsPage} />
         <Route path="/solutions/distribution" component={DistributionPage} />
         <Route path="/operating-cloud" component={OperatingCloudPage} />

@@ -53,3 +53,18 @@
 .je-record-summary { display:grid; gap:1.25rem; margin:0; }
 .je-record-summary dt { color:var(--wl-muted,#a8b7c8); font-size:.75rem; margin-bottom:.4rem; }
 .je-record-summary dd { margin:0; line-height:1.6; overflow-wrap:anywhere; }
+
+/* Product mode is local. Site chrome and the separate archived exhibit stay dark. */
+#root#root#root .worldlab-experience-page .je-app :is(h1,h2,h3),
+#root#root#root .worldlab-experience-page .je-app :is(h1,h2,h3) :is(span,em,strong) {
+  color:var(--wds-color-text-primary)!important;
+}
+#root#root#root .worldlab-experience-page .je-app .je-feature-copy h2 > span {
+  color:var(--wds-color-text-secondary)!important;
+}
+.worldlab-experience-page .je-app :is(button,a,input):focus-visible {
+  outline:var(--wds-border-focus) solid var(--wds-color-border-focus);
+  outline-offset:var(--wds-border-focus-offset);
+}
+.je-app .je-record-summary dt { color:var(--wds-color-text-muted); }
+.je-app .je-record-summary dd { color:var(--wds-color-text-secondary); }

@@ -66,6 +66,8 @@ jobs:
         run: |
           mkdir -p artifacts/enterprise-visual-review/navigation
           cp node_modules/.cache/worldlab-navigation/result.json artifacts/enterprise-visual-review/navigation/result.json
+          mkdir -p artifacts/enterprise-visual-review/product-theme
+          cp -R node_modules/.cache/worldlab-product-theme/. artifacts/enterprise-visual-review/product-theme/
           node scripts/enterprise-visual-capture.mjs
           node scripts/footer-visual-capture.mjs
           node scripts/worldlab-surface-check.mjs

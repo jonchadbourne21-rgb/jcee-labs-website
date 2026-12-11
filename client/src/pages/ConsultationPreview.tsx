@@ -1,8 +1,10 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { useSearch } from "wouter";
 import CoreHeader from "@/components/CoreHeader";
+import { WdsField, WdsAction } from "@/components/WdsComponents";
 import BrandFooter from "@/components/BrandFooter";
 import "./home-editorial-refresh.css";
-import { buildConsultationDraft, consultationServices } from "@/lib/consultationDraft";
+import { buildConsultationDraft, consultationServices, evidenceEngineDemoInterest } from "@/lib/consultationDraft";
 
 const serviceGroups = [
   ["01", "Architecture & systems", "AI and software architecture, systems analysis, engineering design, and discovery."],
@@ -11,7 +13,7 @@ const serviceGroups = [
   ["04", "Research & documentation", "Technical research, research-driven problem solving, and auditable handoff documentation."],
 ] as const;
 
-function ConsultationEntry() {
+function ConsultationEntry({ demoRequest }: { demoRequest: boolean }) {
   const [draft, setDraft] = useState<ReturnType<typeof buildConsultationDraft> | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [copyStatus, setCopyStatus] = useState("");
@@ -85,14 +87,16 @@ function ConsultationEntry() {
 
   return (
     <main id="top" className="jcee-preview preview-consultation-page customer-inquiry">
-      <CoreHeader contactLabel="Discuss your workflow" contactHref="/consultation" />
+      <CoreHeader />
       <section id="page-content" tabIndex={-1} className="preview-section preview-consultation-entry" aria-labelledby="consult-title">
         <div className="preview-consult-copy">
           <div className="preview-consult-intro">
           <a href="/" className="preview-back-link">← Back to JCEE WorldLab</a>
           <p className="preview-kicker">JCEE WORLDLAB / BUILD WITH US</p>
-          <h1 id="consult-title">A real problem.<br /><em>A clear first step.</em></h1>
-          <p className="preview-deck">Start with a free 10–30-minute consultation. For operations, distribution, IT, and engineering teams: tell us what you want to build, which systems need to work together, or where automation needs better control. We will discuss the problem and whether a scoped next step makes sense.</p>
+          <h1 id="consult-title">{demoRequest ? "See Evidence Engine." : "A real problem."}<br /><em>{demoRequest ? "Bring your workflow." : "A clear first step."}</em></h1>
+          <p className="preview-deck">{demoRequest
+            ? "Request a free 10–30-minute walkthrough of Evidence Engine using sample records. Tell us which systems you use and what your team needs to review. We’ll discuss how a scoped integration could fit your workflow."
+            : "Start with a free 10–30-minute consultation. For operations, distribution, IT, and engineering teams: tell us what you want to build, which systems need to work together, or where automation needs better control. We will discuss the problem and whether a scoped next step makes sense."}</p>
           <div className="preview-call-facts"><span>10–30 minutes</span><span>Free first call</span><span>No paid work before agreed scope</span></div>
           </div>
           <ol className="preview-call-process">
@@ -104,19 +108,19 @@ function ConsultationEntry() {
         </div>
         <div className="preview-form-column">
           <form className="preview-consult-form" onSubmit={sendRequest} onChange={invalidateDraft} aria-labelledby="request-title">
-            <div className="preview-panel-top"><span>FIRST CONSULTATION</span><span>10–30 MIN / FREE</span></div>
+            <div className="preview-panel-top"><span>{demoRequest ? "DEMO & WORKFLOW REVIEW" : "FIRST CONSULTATION"}</span><span>10–30 MIN / FREE</span></div>
             <h2 id="request-title">Tell us what you’re working on.</h2>
             <p>Three required fields. No lengthy intake before a first conversation.</p>
             <div className="preview-form-grid">
-              <label htmlFor="consult-name">Name <span>(required)</span><input ref={nameRef} id="consult-name" name="name" autoComplete="name" maxLength={100} required /></label>
-              <label htmlFor="consult-email">Email <span>(required)</span><input id="consult-email" name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+              <WdsField htmlFor="consult-name">Name <span>(required)</span><input ref={nameRef} id="consult-name" name="name" autoComplete="name" maxLength={100} required /></WdsField>
+              <WdsField htmlFor="consult-email">Email <span>(required)</span><input id="consult-email" name="email" type="email" autoComplete="email" maxLength={254} required /></WdsField>
             </div>
-            <label htmlFor="consult-company">Company <span>(optional)</span><input id="consult-company" name="organization" autoComplete="organization" maxLength={150} /></label>
-            <label htmlFor="consult-service">Service interest <span>(optional)</span><select id="consult-service" name="service" defaultValue=""><option value="">Not sure yet — let’s discuss</option>{consultationServices.map(service => <option key={service}>{service}</option>)}</select></label>
-            <label htmlFor="consult-summary">What are you trying to build or resolve? <span>(required)</span><textarea id="consult-summary" name="summary" rows={4} maxLength={2000} required aria-describedby="consult-summary-help" placeholder="For example: an account change crosses our support and billing systems. Timeouts leave the team checking the result manually." /></label>
+            <WdsField htmlFor="consult-company">Company <span>(optional)</span><input id="consult-company" name="organization" autoComplete="organization" maxLength={150} /></WdsField>
+            <WdsField htmlFor="consult-service">Service interest <span>(optional)</span><select id="consult-service" name="service" defaultValue={demoRequest ? evidenceEngineDemoInterest : ""}><option value="">Not sure yet — let’s discuss</option>{consultationServices.map(service => <option key={service}>{service}</option>)}</select></WdsField>
+            <WdsField htmlFor="consult-summary">What are you trying to build or resolve? <span>(required)</span><textarea id="consult-summary" name="summary" rows={4} maxLength={2000} required aria-describedby="consult-summary-help" placeholder="For example: an account change crosses our support and billing systems. Timeouts leave the team checking the result manually." /></WdsField>
             <p id="consult-summary-help" className="preview-form-help">Use a non-confidential summary. Do not include credentials, personal customer records, payment details, private source code, or sensitive incident evidence. Agree a secure exchange separately.</p>
             <label className="preview-honeypot" aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-            <button className="preview-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send request"} <span aria-hidden="true">→</span></button>
+            <WdsAction className="preview-button" type="submit" busy={status === "sending"}>{status === "sending" ? "Sending…" : "Send request"} <span aria-hidden="true">→</span></WdsAction>
             <p className="preview-form-help">Your request goes to sales@jceelabs.com. We use these details only to reply to you.</p>
             {status === "sent" && <p className="preview-copy-status" role="status"><strong>Request sent.</strong> We’ll reply from sales@jceelabs.com to agree a time. This does not confirm an appointment.</p>}
             <a className="preview-text-link" href="/privacy">Privacy information ↗</a>
@@ -148,5 +152,9 @@ function ConsultationEntry() {
 }
 
 export default function ConsultationPreview() {
-  return <ConsultationEntry />;
+  const search = useSearch();
+  const demoRequest = new URLSearchParams(search).get("interest") === "evidence-engine";
+  // Re-entering with a different intent resets the form and any prepared draft.
+  // Unrelated tracking parameters must not discard a visitor's in-progress input.
+  return <ConsultationEntry key={demoRequest ? "demo" : "workflow"} demoRequest={demoRequest} />;
 }
