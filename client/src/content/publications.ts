@@ -59,6 +59,7 @@ export const publications: Publication[] = [
       },
     ],
     related: [
+      { label: "Technical Note 001, October 6 edition and citation", href: "https://github.com/jonchadbourne21-rgb/jcee-labs-charter#technical-note-001" },
       { label: "Infrastructure gates and holds", href: "/technology#infrastructure-build" },
       { label: "What Happens After an AI Says ‘Done’?", href: "/blog/after-an-ai-says-done" },
       { label: "Public Registry", href: "/registry" },
