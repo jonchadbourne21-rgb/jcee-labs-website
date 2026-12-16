@@ -306,6 +306,21 @@ export function ResearchPublications() {
         reports, research briefs, and governance standards are labeled
         separately; none is presented as peer-reviewed certification.
       </p>
+      <article className="resource-card" id="molecular-templating-kinetics">
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}research/held-out-concentration-figure-1.png`}
+            style={{ width: "100%", height: "auto" }}
+            alt="At 3 nM the forecast tracks the measured fluorescence closely. At 5 nM the measurements rise above the forecast ceiling."
+          />
+          <figcaption>Figure 1. Frozen forecasts and measured fluorescence on one published plate.</figcaption>
+        </figure>
+        <p className="editorial-kicker">ChemRxiv preprint · December 15, 2026</p>
+        <h3><a href="https://doi.org/10.26434/chemrxiv.15014058/v1">A held-out concentration test of molecular-templating kinetics</a></h3>
+        <p>Jonathan Matthew Chadbourne fitted a kinetic model at 2 and 4 nM and froze its forecasts before scoring the measurements at 3 and 5 nM. On this plate, the 3 nM forecast tracked the signal closely. At 5 nM the final measured mean exceeded the model’s ceiling by 0.093 relative fluorescence units. The physical cause remains open.</p>
+        <p>This retrospective analysis used measurements and code shared by Merry Mitra, Rakesh Mukherjee, Križan Jurinović, and Thomas E. Ouldridge.</p>
+        <p><a href="https://doi.org/10.5281/zenodo.25043017">Forecasts, measurements, and scoring code</a> · <a href="https://doi.org/10.1021/jacs.6c03709">Original study</a></p>
+      </article>
       <BB84PublicPreprint />
       <div className="resource-grid">
         {publications
