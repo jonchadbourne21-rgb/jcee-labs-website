@@ -30,6 +30,7 @@ JCEE-INFRA P0 has a frozen contract, P1 and P2 have bounded test passes, and P3 
 
 ## Continue reading
 
+- [Technical Note 001, October 6 edition and citation](https://github.com/jonchadbourne21-rgb/jcee-labs-charter#technical-note-001)
 - [Infrastructure gates and holds](https://jceelabs.com/technology#infrastructure-build)
 - [What Happens After an AI Says ‘Done’?](https://jceelabs.com/blog/after-an-ai-says-done)
 - [Public Registry](https://jceelabs.com/registry)

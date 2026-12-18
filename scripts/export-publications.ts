@@ -19,7 +19,7 @@ for (const item of publications) {
     (item.related
       ? "\n## Continue reading\n\n" +
         item.related
-          .map(link => `- [${link.label}](https://jceelabs.com${link.href})`)
+          .map(link => `- [${link.label}](${new URL(link.href, "https://jceelabs.com").href})`)
           .join("\n") +
         "\n"
       : "");
