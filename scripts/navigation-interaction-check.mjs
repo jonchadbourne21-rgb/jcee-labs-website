@@ -26,6 +26,26 @@ try {
    await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
   }
  }
+ async function activateContentLink(selector) {
+  // RouteScrollManager restores the initial position on the second frame.
+  // Center the link afterwards so the mouse press cannot hit the previous scroll position.
+  const {result,exceptionDetails}=await send('Runtime.evaluate',{
+   awaitPromise:true,returnByValue:true,expression:`(async()=>{
+    const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+    await document.fonts.ready;
+    await frame();
+    await frame();
+    const link=document.querySelector(${JSON.stringify(selector)});
+    link.scrollIntoView({block:'center',behavior:'instant'});
+    await frame();
+    const r=link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   })()`
+  });
+  assert.ok(!exceptionDetails,exceptionDetails?.exception?.description);
+  assert.equal(result.value,true,`Link center is not clickable: ${selector}`);
+  await activate(selector);
+ }
  async function arrived(route) {
   // Up to 12s: a cold lazy route chunk on a loaded CI runner occasionally
   // exceeded the previous 6s budget (seen on unchanged main as well).
@@ -66,8 +86,7 @@ try {
  // briefly display the homepage while the destination lazy chunk resolves.
  await navigate(send,base,'/technology');
  await evaluate(send,"window.__worldlabNavigationDocumentToken='route-persistence-check'");
- await evaluate(send,`document.querySelector('.capability-details__related[href="/solutions#assessment"]').scrollIntoView({block:'center',behavior:'instant'})`);
- await activate('.capability-details__related[href="/solutions#assessment"]');
+ await activateContentLink('.capability-details__related[href="/solutions#assessment"]');
  await arrived('/solutions');
  for (let attempt=0;attempt<80;attempt++){
   if(await evaluate(send,"document.querySelector('h1')?.textContent?.includes('Make your systems work together')")) break;
@@ -85,8 +104,7 @@ try {
  cases.push({width:1440,href:'/solutions#assessment',input:'same-document navigation',pass:true});
  await navigate(send,base,'/solutions');
  await evaluate(send,"window.__worldlabNavigationDocumentToken='solutions-route-check'");
- await evaluate(send,`document.querySelector('.editorial-text-link[href="/technology/engineering-log#current-integration"]').scrollIntoView({block:'center',behavior:'instant'})`);
- await activate('.editorial-text-link[href="/technology/engineering-log#current-integration"]');
+ await activateContentLink('.editorial-text-link[href="/technology/engineering-log#current-integration"]');
  await arrived('/technology/engineering-log');
  assert.equal(await evaluate(send,"window.__worldlabNavigationDocumentToken"),'solutions-route-check','Solutions to the engineering log caused a document reload');
  cases.push({width:1440,href:'/technology/engineering-log#current-integration',input:'same-document fragment navigation',pass:true});

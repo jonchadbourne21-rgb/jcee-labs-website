@@ -214,7 +214,7 @@
   "titles": [
    "Authorization",
    "Consequence Control",
-   "Durable Recovery",
+   "Durable Recovery & Idempotency",
    "Evidence Verification",
    "Receipts & Audit",
    "Governed Knowledge",
@@ -472,7 +472,7 @@
   "titles": [
    "Authorization",
    "Consequence Control",
-   "Durable Recovery",
+   "Durable Recovery & Idempotency",
    "Evidence Verification",
    "Receipts & Audit",
    "Governed Knowledge",
@@ -730,7 +730,7 @@
   "titles": [
    "Authorization",
    "Consequence Control",
-   "Durable Recovery",
+   "Durable Recovery & Idempotency",
    "Evidence Verification",
    "Receipts & Audit",
    "Governed Knowledge",
