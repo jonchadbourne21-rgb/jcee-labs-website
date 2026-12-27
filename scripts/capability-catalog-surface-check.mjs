@@ -25,6 +25,60 @@ const VIEWPORTS = [
   ["iPhone", 390, 844, true],
 ];
 
+// Text can wrap without changing the outer grid. Check each row's controls
+// independently, including both sides of the three column breakpoints.
+const ROW_WIDTHS = [320, 375, 390, 412, 480, 481, 700, 701, 768, 1000, 1024, 1050, 1051, 1280, 1440];
+
+async function measureRows() {
+  await new Promise(requestAnimationFrame);
+  await document.fonts.ready;
+  const home = location.pathname === "/";
+  const selector = home ? ".capability-catalog__card" : ".capability-details__item";
+  const cards = [...document.querySelectorAll(selector)].map(card => {
+    const box = card.getBoundingClientRect();
+    const link = card.querySelector(home ? ".capability-catalog__link" : ".capability-details__related");
+    const title = card.querySelector(home ? "strong" : "h3");
+    return {
+      title: title.textContent.trim(),
+      top: box.top,
+      link: link.getBoundingClientRect().top,
+      disclosure: card.querySelector("summary")?.getBoundingClientRect().top,
+      fits: link.getBoundingClientRect().height > 0 && title.scrollWidth <= title.clientWidth + 1
+        && card.scrollWidth <= card.clientWidth + 1 && box.left >= -1 && box.right <= innerWidth + 1,
+    };
+  });
+  return { width: innerWidth, cards };
+}
+
+async function checkRows(send, route, titles, offsets) {
+  await navigate(send, base, route);
+  const home = route === "/";
+  for (const width of ROW_WIDTHS) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width <= 768 });
+    const label = `${route} at ${width}px`;
+    const { result, exceptionDetails } = await send("Runtime.evaluate", {
+      expression: `(${measureRows})()`, awaitPromise: true, returnByValue: true,
+    });
+    assert.ok(!exceptionDetails, `${label}: ${exceptionDetails?.exception?.description ?? exceptionDetails?.text}`);
+    const layout = result.value;
+    assert.equal(layout?.width, width, label);
+    assert.deepEqual(layout.cards.map(card => card.title), titles, label);
+    const columns = home ? (width <= 480 ? 1 : width <= 1050 ? 2 : 4) : (width <= 700 ? 1 : 2);
+    assert.equal(new Set(layout.cards.map(card => card.top)).size, titles.length / columns, `${label}: row count`);
+    for (let i = 0; i < titles.length; i += columns) {
+      const row = layout.cards.slice(i, i + columns);
+      for (const card of row) assert.ok(card.fits, `${label}: ${card.title} is clipped or missing its link`);
+      for (const key of home ? ["top", "link"] : ["top", "link", "disclosure"]) {
+        const positions = row.map(card => card[key]);
+        const spread = Math.max(...positions) - Math.min(...positions);
+        if (!Number.isFinite(spread) || spread > 1) {
+          offsets.push(`${label}, row ${i / columns + 1}: ${key} offset ${spread}px`);
+        }
+      }
+    }
+  }
+}
+
 // Every visual property the catalog depends on, per element role.
 const MEASURE = `(sectionSelector) => {
   const section = document.querySelector(sectionSelector);
@@ -135,8 +189,7 @@ try {
     }
     console.log("Capability catalog baseline recorded.");
   } else {
-    // Baseline: the catalog as it rendered on /technology at main cac64ea,
-    // measured in CI by this script's baseline mode before the move.
+    // Styles measured on /technology at cac64ea. Titles track approved copy.
     const baseline = JSON.parse(
       await readFile(new URL("./fixtures/capability-catalog-baseline.json", import.meta.url), "utf8")
     );
@@ -179,6 +232,12 @@ try {
     if (differences.length) annotate("warning", "capability-visual-differences", differences.slice(0, 60));
     assert.deepEqual(differences, [], "Homepage catalog differs from the /technology baseline");
 
+    const offsets = [];
+    await checkRows(send, "/", baseline.desktop.titles, offsets);
+    await checkRows(send, "/technology", baseline.desktop.titles, offsets);
+    assert.deepEqual(offsets, [], "Capability row controls must align within 1 CSS pixel");
+    console.log(`Capability row alignment passed at ${ROW_WIDTHS.length} widths on both pages.`);
+
     // /technology keeps every detail target and no longer repeats the grid.
     await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await navigate(send, base, "/technology");
@@ -187,6 +246,16 @@ try {
       details: [...document.querySelectorAll('.capability-details__item')].map(el => el.id)
     })`);
     assert.deepEqual(technology, { grid: 0, details: ids.map(id => `detail-${id}`) }, "Technology detail targets changed");
+    const qualification = await evaluate(send, `(() => {
+      const details = document.querySelector("#detail-durable-recovery details");
+      const summary = details.querySelector("summary");
+      summary.click();
+      const content = details.querySelector(".capability-details__expanded");
+      const visible = details.open && content.offsetHeight > 0 && content.innerText.includes("Qualification boundary.");
+      summary.click();
+      return visible && !details.open;
+    })()`);
+    assert.equal(qualification, true, "Durable recovery qualification must expand and collapse");
 
     // Every card click lands on its own detail entry, below the fixed header.
     const landed = [];

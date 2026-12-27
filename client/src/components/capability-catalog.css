@@ -26,6 +26,13 @@
 #root#root .editorial-page .capability-details__item summary{cursor:pointer;color:var(--catalog-accent);font-size:13px;font-weight:600;line-height:1.5;min-height:30px}
 #root#root .editorial-page .capability-details__expanded{padding:4px 0 0}
 #root#root .editorial-page .capability-details__related{display:inline-flex;align-items:center;gap:12px;color:var(--catalog-accent);font-size:12px;font-weight:600;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+/* Align each pair of disclosures and reserve space for a two-line related link. */
+@media (min-width:701px) {
+  #root#root .editorial-page .capability-details__item {display:flex;flex-direction:column}
+  #root#root .editorial-page .capability-details__item > p {margin-top:0}
+  #root#root .editorial-page .capability-details__item > details {margin-top:auto}
+  #root#root .editorial-page .capability-details__related {align-self:flex-start;min-height:2lh;align-items:flex-start}
+}
 #root#root .editorial-page .capability-details__footer{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--catalog-line);padding-top:24px;margin-top:28px}
 #root#root .editorial-page .capability-details__footer p{max-width:66ch;margin:0;font-size:12px;line-height:1.65;color:var(--catalog-muted)}
 #root#root .editorial-page .capability-details__footer a{white-space:nowrap}
@@ -48,7 +55,7 @@
 #root#root#root .worldlab-home .capability-catalog__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #root#root#root .worldlab-home .capability-catalog__card{min-width:0;margin:0;padding:0;line-height:1.75;background:var(--catalog-bg);border:1px solid var(--catalog-line);border-radius:7px;transition:border-color .18s ease,background-color .18s ease}
 #root#root#root .worldlab-home .capability-catalog__card:hover,#root#root#root .worldlab-home .capability-catalog__card:focus-within{border-color:var(--catalog-accent);background:#142335}
-#root#root#root .worldlab-home .capability-catalog__card a{box-sizing:border-box;min-height:245px;padding:24px;display:flex;flex-direction:column;color:var(--catalog-ink)!important;text-decoration:none}
+#root#root#root .worldlab-home .capability-catalog__card a{box-sizing:border-box;height:100%;min-height:245px;padding:24px;display:flex;flex-direction:column;color:var(--catalog-ink)!important;text-decoration:none}
 #root#root#root .worldlab-home .capability-catalog__card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:29px;color:var(--catalog-accent)}
 #root#root#root .worldlab-home .capability-catalog__number{font-size:11px;font-weight:400;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--jcee-muted)}
 #root#root#root .worldlab-home .capability-catalog__card strong{display:block;font-size:clamp(18px,1.65vw,23px);font-weight:600;line-height:1.25;letter-spacing:-.025em;color:var(--catalog-ink)}
