@@ -68,7 +68,7 @@ async function waitForUrl(url, description) {
   throw new Error(`Timed out waiting for ${description}`);
 }
 
-async function connect(debugPort) {
+async function connect(debugPort, { ignoreRuntimeException } = {}) {
   const endpoint = `http://127.0.0.1:${debugPort}/json/list`;
   await waitForUrl(endpoint, "headless browser");
   const targets = await (await fetch(endpoint)).json();
@@ -100,7 +100,10 @@ async function connect(debugPort) {
       }
     }
     if (message.method === "Runtime.exceptionThrown") {
-      runtimeErrors.push(message.params.exceptionDetails.text);
+      const details = message.params.exceptionDetails;
+      if (!ignoreRuntimeException?.(details)) {
+        runtimeErrors.push(details.text);
+      }
     }
     const callback = pending.get(message.id);
     if (callback) {
