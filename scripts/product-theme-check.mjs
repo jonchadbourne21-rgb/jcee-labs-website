@@ -47,6 +47,27 @@ const baseUrl = `http://127.0.0.1:${port}`;
 const rows = [],
   scenarios = [];
 let client, failure;
+let storageBlockActive = false;
+const managedStorageExceptions = [];
+
+function ignoreManagedStorageException(details) {
+  const [storage, caller] = details.stackTrace?.callFrames ?? [];
+  if (
+    !storageBlockActive ||
+    details.exception?.description?.split("\n", 1)[0] !==
+      "Error: storage blocked for theme check" ||
+    storage?.functionName !== "Storage.getItem" ||
+    caller?.url !== "https://manus-analytics.com/umami"
+  ) {
+    return false;
+  }
+
+  managedStorageExceptions.push({
+    message: "Error: storage blocked for theme check",
+    url: caller.url,
+  });
+  return true;
+}
 const rgb = hex =>
   `rgb(${hex
     .slice(1)
@@ -147,7 +168,9 @@ async function pressKey(key, code, keyCode) {
 try {
   await mkdir(output, { recursive: true });
   await waitForUrl(baseUrl, "product theme production build");
-  client = await connect(debugPort);
+  client = await connect(debugPort, {
+    ignoreRuntimeException: ignoreManagedStorageException,
+  });
   await client.send("Emulation.setFocusEmulationEnabled", { enabled: true });
   await client.send("Page.bringToFront");
   await navigate(client.send, baseUrl, route);
@@ -427,10 +450,12 @@ try {
     ),
     "dark"
   );
+  // Ignore the known Umami exception only while the storage fault is injected.
   const blocked = await client.send("Page.addScriptToEvaluateOnNewDocument", {
     source:
       "Storage.prototype.getItem = function(){throw new Error('storage blocked for theme check')}; Storage.prototype.setItem = function(){throw new Error('storage blocked for theme check')};",
   });
+  storageBlockActive = true;
   await navigate(client.send, baseUrl, route);
   assert.equal(
     await evaluate(
@@ -454,6 +479,7 @@ try {
     identifier: blocked.identifier,
   });
   await navigate(client.send, baseUrl, route);
+  storageBlockActive = false;
   scenarios.push(
     "invalid saved preference and blocked storage fall back safely; in-memory toggle works"
   );
@@ -542,6 +568,7 @@ try {
         rows,
         scenarios,
         runtimeErrors: client?.runtimeErrors,
+        managedStorageExceptions,
         networkFailures: client?.networkFailures,
       },
       null,
