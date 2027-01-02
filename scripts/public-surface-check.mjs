@@ -301,7 +301,7 @@ try {
     const stage = document.querySelector('#workspace');
     const photo = stage?.querySelector('img');
     const story = document.querySelector('#story');
-    const nav = [...document.querySelectorAll('.desktop-nav a')].map(a => [
+    const nav = [...document.querySelectorAll('.landing-desktop-nav a')].map(a => [
       a.textContent.trim(), a.getAttribute('href')?.replace(/^\\/jcee-labs-website(?=\\/)/, '')
     ]);
     return {
@@ -326,10 +326,10 @@ try {
     !home.contact || !home.registry || !home.links || JSON.stringify(home.nav) !== JSON.stringify(expectedNav)
   ) failures.push("Vydrall homepage contract failed: " + JSON.stringify(home));
 
-  const navBefore = await evaluate(page.send, "document.querySelector('.desktop-nav a')?.textContent");
-  await evaluate(page.send, "document.querySelector('.desktop-nav a')?.dispatchEvent(new MouseEvent('mouseover', {bubbles:true}))");
+  const navBefore = await evaluate(page.send, "document.querySelector('.landing-desktop-nav a')?.textContent");
+  await evaluate(page.send, "document.querySelector('.landing-desktop-nav a')?.dispatchEvent(new MouseEvent('mouseover', {bubbles:true}))");
   await sleep(120);
-  const navAfter = await evaluate(page.send, "document.querySelector('.desktop-nav a')?.textContent");
+  const navAfter = await evaluate(page.send, "document.querySelector('.landing-desktop-nav a')?.textContent");
   if (navBefore !== navAfter) failures.push("Navigation words changed during hover");
   await navigate(page.send, baseUrl, "/solutions");
   const footer = await evaluate(
@@ -488,7 +488,7 @@ try {
 
   await navigate(page.send, baseUrl, "/experiences/evidence-engine");
   const evidenceReady = await evaluate(page.send, `({
-    heading: document.querySelector('h1')?.textContent,
+    heading: document.querySelector('.je-title-row h2')?.textContent,
     records: document.querySelectorAll('.je-record-row').length,
     initialStatus: document.querySelector('.je-record-row.selected .je-status')?.textContent,
     boundary: document.querySelector('.experience-gateway')?.textContent
@@ -827,16 +827,16 @@ try {
   const waitForIntent = async demo => {
     for (let attempt = 0; attempt < 30; attempt += 1) {
       const state = await readConsultation();
-      if (state.title.includes(demo ? 'See Evidence Engine.' : 'A real problem.')) return state;
+      if (state.title.includes(demo ? 'See Evidence Engine.' : 'Bring us one workflow.')) return state;
       await sleep(100);
     }
     return readConsultation();
   };
   const checkFreshIntent = async (demo, label) => {
     const state = await waitForIntent(demo);
-    if (!state.title.includes(demo ? 'See Evidence Engine.' : 'A real problem.') ||
+    if (!state.title.includes(demo ? 'See Evidence Engine.' : 'Bring us one workflow.') ||
         state.service !== (demo ? 'Evidence Engine demo' : '') || state.name || state.summary || state.draft ||
-        state.headerHref !== `${prefix}/consultation?interest=evidence-engine`) {
+        state.headerHref !== `${prefix}/consultation`) {
       failures.push(`${label}: wrong intent or stale consultation fields: ${JSON.stringify(state)}`);
     }
   };
@@ -1056,7 +1056,7 @@ try {
   // Signature visual: every masthead shows the hex-wave field (not a 3D render)
   // and it actually paints; every footer opens with the same field.
   const signatureFailures = [];
-  for (const route of ["/solutions", "/technology", "/company", "/vow", "/capabilities/assurance"]) {
+  for (const route of ["/technology", "/vow", "/capabilities/assurance"]) {
     await navigate(page.send, baseUrl, route);
     await sleep(700);
     const signature = await evaluate(page.send, `(() => {
@@ -1082,9 +1082,23 @@ try {
   }
   if (signatureFailures.length) failures.push("Signature hex-wave panel failed: " + signatureFailures.join("; "));
 
+  // The buyer pages carry their own photography; research retains its signature panels.
+  const buyerPhotos = [];
+  for (const route of ["/solutions", "/products", "/work", "/company", "/consultation"]) {
+    await navigate(page.send, baseUrl, route);
+    const picture = await evaluate(page.send, `(async () => {
+      const image = document.querySelector('.workplace-photo img');
+      await image?.decode().catch(() => {});
+      return { url: image?.src || '', width: image?.naturalWidth || 0 };
+    })()`);
+    if (!picture.width) failures.push(`${route}: workplace photo did not load`);
+    buyerPhotos.push(picture.url);
+  }
+  if (new Set(buyerPhotos).size !== 5) failures.push("Buyer page photography is duplicated");
+
   // Phones: the masthead panel collapses to a thin band so content comes first.
   await page.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  for (const route of ["/solutions", "/resources", "/capabilities/assurance"]) {
+  for (const route of ["/resources", "/capabilities/assurance"]) {
     await navigate(page.send, baseUrl, route);
     await sleep(800);
     const band = await evaluate(page.send, `(() => {
