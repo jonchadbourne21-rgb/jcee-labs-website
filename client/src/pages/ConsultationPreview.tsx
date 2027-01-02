@@ -1,3 +1,4 @@
+import usePageSeo from "@/components/usePageSeo";
 import WorkplacePhoto from "@/components/WorkplacePhoto";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSearch } from "wouter";
@@ -15,6 +16,7 @@ const serviceGroups = [
 ] as const;
 
 function ConsultationEntry({ demoRequest }: { demoRequest: boolean }) {
+  usePageSeo("/consultation");
   const [draft, setDraft] = useState<ReturnType<typeof buildConsultationDraft> | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [copyStatus, setCopyStatus] = useState("");
@@ -87,7 +89,7 @@ function ConsultationEntry({ demoRequest }: { demoRequest: boolean }) {
   };
 
   return (
-    <main id="top" className="jcee-preview preview-consultation-page customer-inquiry">
+    <main id="top" data-workplace-page="contact" className="jcee-preview preview-consultation-page customer-inquiry">
       <CoreHeader current="contact" />
       <section id="page-content" tabIndex={-1} className="preview-section preview-consultation-entry" aria-labelledby="consult-title">
         <div className="preview-consult-copy">

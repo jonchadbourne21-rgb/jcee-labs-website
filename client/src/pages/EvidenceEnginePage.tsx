@@ -10,7 +10,7 @@ import "./worldlab-experiences.css";
 export default function EvidenceEnginePage() {
   usePageSeo("/experiences/evidence-engine");
   return (
-    <div id="top" className="evidence-demo-frame" data-worldlab-section="products">
+    <div id="top" data-workplace-page="evidence" className="evidence-demo-frame" data-worldlab-section="products">
       <CoreHeader current="products" />
       <div id="page-content" tabIndex={-1}>
         <div className="editorial-page buyer-editorial-page">

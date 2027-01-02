@@ -83,6 +83,6 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
     expect(footerVisual).toContain("href === '/research#builds-and-experiments'");
     expect(footerVisual).toContain("href === '/experiences/signal-forge').length,0");
     expect(footerVisual).toContain("href === '/experiences/evidence-engine'");
-    expect(footerVisual).toContain("brand must span the navigation grid");
+    expect(footerVisual).toContain("brand must fit within the navigation grid");
   });
 });

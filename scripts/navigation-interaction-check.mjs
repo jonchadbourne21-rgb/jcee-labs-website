@@ -19,7 +19,7 @@ try {
    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,radiusX:2,radiusY:2,force:1,id:1}]});
    // A touch browser can focus the document between pointerdown and activation.
    // The old onBlur handler removed the link at this point, before touchend/click.
-   if(blur){await evaluate(send,'document.activeElement?.blur()');assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle').getAttribute('aria-expanded')"),'true','Touch focus loss must not remove the link');}
+   if(blur){await evaluate(send,'document.activeElement?.blur()');assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')"),'true','Touch focus loss must not remove the link');}
    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   } else {
    await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
@@ -30,7 +30,7 @@ try {
   // Up to 12s: a cold lazy route chunk on a loaded CI runner occasionally
   // exceeded the previous 6s budget (seen on unchanged main as well).
   for(let i=0;i<160;i++){
-   if(await evaluate(send,`location.pathname===${JSON.stringify(route)}&&document.querySelector('#root')?.dataset.clientReady==='true'&&!!document.querySelector('h1')`))return;
+   if(await evaluate(send,`location.pathname===${JSON.stringify(route)}&&document.querySelector('#root')?.dataset.clientReady==='true'&&!!document.querySelector('h1')&&document.querySelector('link[rel=canonical]')?.href===${JSON.stringify('https://jceelabs.com'+route)}`))return;
    await sleep(75);
   }
   assert.fail(`Link did not reach ${route}`);
@@ -41,13 +41,13 @@ try {
   for(const href of links){
    await navigate(send,base,'/company');await activate('.mobile-menu-toggle',true);
    await activate(`.mobile-nav a[href="${href}"]`,true,true);await arrived(href);
-   assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle').getAttribute('aria-expanded')"),'false');
+   assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')"),'false');
    assert(await evaluate(send,'document.documentElement.scrollWidth<=innerWidth+1'));
    cases.push({width,href,input:'touch with null-related-target blur',pass:true});
   }
   await navigate(send,base,'/company');await activate('.mobile-menu-toggle',true);
   await evaluate(send,"document.querySelector('.header-contact').focus()");
-  assert(await evaluate(send,"document.activeElement.matches('.header-contact')&&document.querySelector('.mobile-menu-toggle').getAttribute('aria-expanded')==='false'"),'Keyboard focus outside closes the disclosure without stealing focus');
+  assert(await evaluate(send,"document.activeElement.matches('.header-contact')&&document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')==='false'"),'Keyboard focus outside closes the disclosure without stealing focus');
   await activate('.mobile-menu-toggle',true);
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   assert(await evaluate(send,"document.activeElement.matches('.mobile-menu-toggle')&&document.activeElement.getAttribute('aria-expanded')==='false'"));

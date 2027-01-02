@@ -1,3 +1,4 @@
+import usePageSeo from "@/components/usePageSeo";
 import { useEffect, useRef, useState } from "react";
 import CoreHeader from "@/components/CoreHeader";
 import WorkflowInbox, { type WorkflowInboxStage } from "@/components/WorkflowInbox";
@@ -13,6 +14,7 @@ const chapters = [
 
 /** Faithful React implementation of the approved Website-Preview-v1_3.html. */
 export default function Home() {
+  usePageSeo("/");
   const rootRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<WorkflowInboxStage>(0);
 

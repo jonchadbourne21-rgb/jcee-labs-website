@@ -61,7 +61,7 @@ export default function EditorialLayout({
       ?.setAttribute("content", canonical);
   }, [title, description, location]);
   return (
-    <main className={buyerPage ? "editorial-page buyer-editorial-page" : "editorial-page"} data-worldlab-section={current} id="top">
+    <main className={buyerPage ? "editorial-page buyer-editorial-page" : "editorial-page"} data-worldlab-section={current} data-workplace-page={workplaceScene} id="top">
       <CoreHeader current={current} />
       <div id="page-content" tabIndex={-1}>
         <header className={workplaceScene ? "editorial-masthead workplace-masthead" : "editorial-masthead"} data-long-title={title.length > 80 || undefined} data-workplace-scene={workplaceScene}>

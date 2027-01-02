@@ -219,3 +219,53 @@
   .landing-workspace-backplate { top: calc(clamp(118px, 26vw, 170px) - 8px); width: calc(100% - 8px); border-radius: 16px; }
   .workplace-masthead[data-workplace-scene] .editorial-hero-copy::before { margin-bottom: 14px; }
 }
+
+/* Use the buyer palette on the pages with photography. Research and
+   standalone application interfaces keep their own color tokens. */
+#root#root#root [data-workplace-page] {
+  --wl-bg: #fff;
+  --wl-ink: #172334;
+  --wl-muted: #44566b;
+  --wl-line: #dce5eb;
+  --worldlab-surface: #f1f5f8;
+  --worldlab-bronze: #305d83;
+  --wl-green: #b9d8f2;
+  --jcee-paper: var(--wl-bg);
+  --jcee-ink: var(--wl-ink);
+  --jcee-muted: var(--wl-muted);
+  --jcee-line: var(--wl-line);
+  --jcee-blue: var(--worldlab-bronze);
+  --jcee-navy: var(--worldlab-bronze);
+  --pv-bg: var(--wl-bg);
+  --pv-surface: var(--worldlab-surface);
+  --pv-panel: var(--worldlab-surface);
+  --pv-line: var(--wl-line);
+  --pv-text: var(--wl-ink);
+  --pv-muted: var(--wl-muted);
+  --pv-link: var(--worldlab-bronze);
+  background: var(--wl-bg) !important;
+  color: var(--wl-ink);
+  color-scheme: light;
+}
+
+#root#root#root [data-workplace-page] :is(.site-header,.brand-footer) {
+  background: var(--wl-bg) !important;
+  color: var(--wl-ink);
+}
+
+#root#root#root [data-workplace-page] :is(.editorial-masthead,.preview-consultation-entry) {
+  color-scheme: light;
+}
+
+#root#root#root [data-workplace-page] .site-header .mobile-nav a:hover {
+  color: var(--wl-ink) !important;
+  background: var(--worldlab-surface);
+}
+
+#root#root#root [data-workplace-page] :is(.preview-consult-intro,.preview-consult-form) :is(.preview-deck,.preview-form-note,.preview-panel-top) {
+  color: var(--wl-muted);
+}
+
+#root#root#root#root .demo-workbench-orders .oi-replay :is(h2,h3) {
+  color: var(--wds-color-text-primary) !important;
+}

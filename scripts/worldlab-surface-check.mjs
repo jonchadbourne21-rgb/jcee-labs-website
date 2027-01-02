@@ -34,26 +34,29 @@ try {
           }));
           const visible = e => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().height > 0;
           const headings = [...document.querySelectorAll('h1')].filter(visible);
-          const expectedFont = getComputedStyle(document.querySelector('.site-header .wordmark')).fontFamily;
+          const header = document.querySelector('.site-header,.landing-header');
+          const marketing = document.querySelector('.landing-home,[data-workplace-page]');
+          const expectedFont = getComputedStyle(header.querySelector('.wordmark,.landing-wordmark')).fontFamily;
           const fontMismatches = [...document.querySelectorAll('#root h1,#root h2,#root h3,#root p,#root li,#root label,#root button,#root input,#root textarea,#root select,#root em,#root strong')]
-            .filter(e => visible(e) && !e.closest('pre,code,svg,math,.katex') && getComputedStyle(e).fontFamily !== (e.closest('h1,h2,h3') ? getComputedStyle(document.querySelector('h1')).fontFamily : expectedFont))
+            .filter(e => visible(e) && !e.closest('pre,code,svg,math,.katex,.landing-home,.je-app') && getComputedStyle(e).fontFamily !== (e.closest('h1,h2,h3') ? getComputedStyle(document.querySelector('h1')).fontFamily : expectedFont))
             .map(e => ({tag:e.tagName,text:e.textContent.slice(0,60),font:getComputedStyle(e).fontFamily}));
           return {
             theme: {
-              surface: getComputedStyle(document.querySelector('.site-header').parentElement).backgroundColor,
-              header: getComputedStyle(document.querySelector('.site-header')).backgroundColor,
+              surface: getComputedStyle(marketing ?? header.parentElement).backgroundColor,
+              header: getComputedStyle(header).backgroundColor,
+              marketing: !!marketing,
               displayFont: getComputedStyle(document.querySelector('h1')).fontFamily,
               bodyFont: expectedFont,
             },
             width:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
-            headings:headings.length,header:document.querySelectorAll('.site-header').length,footer:document.querySelectorAll('.brand-footer').length,
+            headings:headings.length,header:document.querySelectorAll('.site-header,.landing-header').length,footer:document.querySelectorAll('.brand-footer,.landing-footer').length,
             brokenImages:[...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
             fontMismatches,
             mobileHero: location.pathname === '/' && innerWidth <= 700 ? (() => {
               const rect = s => document.querySelector(s)?.getBoundingClientRect();
-              const primary=rect('#product-overview .wl-product-primary');
-              const secondary=rect('#product-overview .wl-product-secondary');
-              const product=rect('#product-overview');
+              const primary=rect('.landing-hero .landing-actions .landing-button');
+              const secondary=rect('.landing-hero .landing-actions .landing-text-link');
+              const product=rect('.landing-hero');
               const nodes = [primary, secondary, product];
               if (nodes.some(v => !v)) return {missingLayoutNode:true};
               return {
@@ -79,8 +82,8 @@ try {
       if (value.headings !== 1 || value.header !== 1 || value.footer !== 1) issues.push("missing/duplicated page structure");
       if (value.brokenImages.length) issues.push("broken images");
       if (value.fontMismatches.length) issues.push("inconsistent typography");
-      if (value.theme.surface !== "rgb(8, 11, 18)") issues.push("public surface does not match orbital-blue dark background");
-      if (!value.theme.displayFont.includes("Space Grotesk") || !value.theme.bodyFont.includes("DM Sans")) issues.push("homepage type system missing");
+      if (value.theme.surface !== (value.theme.marketing ? "rgb(255, 255, 255)" : "rgb(8, 11, 18)")) issues.push("unexpected public page background");
+      if (route === "/" ? !value.theme.bodyFont.includes("Inter") : !value.theme.displayFont.includes("Space Grotesk") || !value.theme.bodyFont.includes("DM Sans")) issues.push("homepage type system missing");
       if (value.mobileHero) {
         const h=value.mobileHero;
         if (h.missingLayoutNode) {
