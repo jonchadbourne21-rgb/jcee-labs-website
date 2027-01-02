@@ -297,9 +297,21 @@ try {
     failures.push("Homepage founder or retired-product link contract failed");
   }
 
+  async function loadedWorkplacePhoto() {
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const image = await evaluate(page.send, `(() => {
+        const photo = document.querySelector('.workplace-photo img');
+        return { url: photo?.currentSrc || '', width: photo?.naturalWidth || 0 };
+      })()`);
+      if (image.width) return image;
+      await sleep(100);
+    }
+    return { url: "", width: 0 };
+  }
+
+  const homePhoto = await loadedWorkplacePhoto();
   const home = await evaluate(page.send, `(() => {
     const stage = document.querySelector('#workspace');
-    const photo = stage?.querySelector('img');
     const story = document.querySelector('#story');
     const nav = [...document.querySelectorAll('.landing-desktop-nav a')].map(a => [
       a.textContent.trim(), a.getAttribute('href')?.replace(/^\\/jcee-labs-website(?=\\/)/, '')
@@ -307,7 +319,6 @@ try {
     return {
       title: document.querySelector('h1')?.innerText?.replace(/\\s+/g, ' '),
       stageBeforeStory: !!(stage && story && stage.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING),
-      realPhoto: !!photo?.naturalWidth,
       perspective: getComputedStyle(stage.querySelector('.landing-hero-product')).perspective,
       demo: stage?.textContent?.includes('Illustration · fictional data'),
       booking: stage?.textContent?.includes('BK-4471'),
@@ -322,7 +333,7 @@ try {
   ];
   if (
     home.title !== "Keep work moving. Know what happened." || !home.stageBeforeStory ||
-    !home.realPhoto || home.perspective === "none" || !home.demo || !home.booking ||
+    !homePhoto.width || home.perspective === "none" || !home.demo || !home.booking ||
     !home.contact || !home.registry || !home.links || JSON.stringify(home.nav) !== JSON.stringify(expectedNav)
   ) failures.push("Vydrall homepage contract failed: " + JSON.stringify(home));
 
@@ -1086,11 +1097,7 @@ try {
   const buyerPhotos = [];
   for (const route of ["/solutions", "/products", "/work", "/company", "/consultation"]) {
     await navigate(page.send, baseUrl, route);
-    const picture = await evaluate(page.send, `(async () => {
-      const image = document.querySelector('.workplace-photo img');
-      await image?.decode().catch(() => {});
-      return { url: image?.src || '', width: image?.naturalWidth || 0 };
-    })()`);
+    const picture = await loadedWorkplacePhoto();
     if (!picture.width) failures.push(`${route}: workplace photo did not load`);
     buyerPhotos.push(picture.url);
   }

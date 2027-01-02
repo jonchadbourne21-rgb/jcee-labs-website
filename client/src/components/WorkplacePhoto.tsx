@@ -17,7 +17,7 @@ export default function WorkplacePhoto({ scene }: { scene: WorkplaceScene }) {
   return (
     <div className="workplace-photo" data-scene={scene} aria-hidden="true">
       <img
-        src={`/brand/workplace/${photos[scene]}.webp`}
+        src={`${import.meta.env.BASE_URL}brand/workplace/${photos[scene]}.webp`}
         alt=""
         width={1800}
         height={scene === "work" ? 1200 : 1013}

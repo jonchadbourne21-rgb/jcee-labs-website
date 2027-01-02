@@ -143,7 +143,7 @@ export default function Home() {
           <div className="landing-offers">
             {featuredBuyerSolutions.map(solution => (
               <article className="landing-offer" key={solution.id} data-reveal>
-                <h3><a href={`/solutions#${solution.id}`}>{solution.title}</a></h3>
+                <h3><a href={`${import.meta.env.BASE_URL}solutions#${solution.id}`}>{solution.title}</a></h3>
                 <p>{solution.description}</p>
               </article>
             ))}
