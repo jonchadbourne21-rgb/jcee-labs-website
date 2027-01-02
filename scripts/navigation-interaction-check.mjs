@@ -9,7 +9,7 @@ const base=`http://127.0.0.1:${port}`;
 const profile=path.join(os.tmpdir(),`worldlab-navigation-${process.pid}`);
 const server=start(process.execPath,['dist/index.js'],{env:{...process.env,PORT:String(port),NODE_ENV:'production'}});
 const browser=start(process.env.CHROMIUM_BIN||'chromium',['--headless=new','--no-sandbox','--disable-gpu',`--remote-debugging-port=${debug}`,`--user-data-dir=${profile}`,'about:blank']);
-const links=['/products','/solutions','/services','/work','/research','/company'];
+const links=['/','/solutions','/products','/work','/company'];
 let client;const cases=[];
 try {
  await waitForUrl(base,'navigation test server');client=await connect(debug);const {send}=client;
@@ -39,7 +39,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   for(const href of links){
-   await navigate(send,base,'/');await activate('.mobile-menu-toggle',true);
+   await navigate(send,base,'/company');await activate('.mobile-menu-toggle',true);
    await activate(`.mobile-nav a[href="${href}"]`,true,true);await arrived(href);
    assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle').getAttribute('aria-expanded')"),'false');
    assert(await evaluate(send,'document.documentElement.scrollWidth<=innerWidth+1'));
@@ -70,23 +70,23 @@ try {
  await activate('.capability-details__related[href="/solutions#assessment"]');
  await arrived('/solutions');
  for (let attempt=0;attempt<80;attempt++){
-  if(await evaluate(send,"document.querySelector('h1')?.textContent?.includes('Make your systems work together')")) break;
+  if(await evaluate(send,"document.querySelector('h1')?.textContent?.includes('Make the handoff easier to trust')")) break;
   await sleep(75);
  }
  const transition=await evaluate(send,`({
    documentPreserved:window.__worldlabNavigationDocumentToken==='route-persistence-check',
-   correctHeading:document.querySelector('h1')?.textContent?.includes('Make your systems work together'),
-   homepageVisible:!!document.querySelector('.unified-home'),
+   correctHeading:document.querySelector('h1')?.textContent?.includes('Make the handoff easier to trust'),
+   homepageVisible:!!document.querySelector('.landing-home'),
    location:location.pathname
  })`);
  assert.equal(transition.documentPreserved,true,'Internal navigation unexpectedly reloaded the document');
  assert.equal(transition.homepageVisible,false,'Homepage appeared during destination route');
  assert.equal(transition.correctHeading,true,'Solutions destination heading missing');
  cases.push({width:1440,href:'/solutions#assessment',input:'same-document navigation',pass:true});
- await navigate(send,base,'/solutions');
+ await navigate(send,base,'/work');
  await evaluate(send,"window.__worldlabNavigationDocumentToken='solutions-route-check'");
- await evaluate(send,`document.querySelector('.editorial-text-link[href="/technology/engineering-log#current-integration"]').scrollIntoView({block:'center',behavior:'instant'})`);
- await activate('.editorial-text-link[href="/technology/engineering-log#current-integration"]');
+ await evaluate(send,`document.querySelector('.brand-footer a[href="/technology/engineering-log"]').scrollIntoView({block:'center',behavior:'instant'})`);
+ await activate('.brand-footer a[href="/technology/engineering-log"]');
  await arrived('/technology/engineering-log');
  assert.equal(await evaluate(send,"window.__worldlabNavigationDocumentToken"),'solutions-route-check','Solutions to the engineering log caused a document reload');
  cases.push({width:1440,href:'/technology/engineering-log#current-integration',input:'same-document fragment navigation',pass:true});

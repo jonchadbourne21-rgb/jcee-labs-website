@@ -6,8 +6,8 @@
     "publishedTime": "2026-10-01"
   },
   "/": {
-    "title": "JCEE WorldLab — Intelligence That Leaves Receipts.",
-    "description": "Custom software and connected workflows with clear permissions and reviewable outcomes. Explore Evidence Engine and request a demo for your business."
+    "title": "Vydrall — Intelligence That Leaves Receipts | Jcee WorldLab",
+    "description": "Vydrall helps teams track what people, apps, and AI approved, what went through, and what still needs checking when work passes between connected systems."
   },
   "/solutions/distribution": {
     "title": "JCEE Distribution: Order Review & Evidence | JCEE WorldLab",
@@ -38,8 +38,8 @@
     "description": "Read JCEE WorldLab notes on connected software, backup restoration, evidence testing, current permission, and recovery, with dated results and limits."
   },
   "/company": {
-    "title": "About JCEE WorldLab: Accountable AI Research & Software",
-    "description": "Meet JCEE WorldLab in Dallas, Texas. Learn why we develop methods and software for AI-assisted operations grounded in permission, evidence, and human control."
+    "title": "About Vydrall: Accountable AI Research & Software",
+    "description": "Meet Vydrall in Dallas, Texas. Learn why we develop methods and software for AI-assisted operations grounded in permission, evidence, and human control."
   },
   "/registry": {
     "title": "JCEE WorldLab Public Registry: Build & Research Evidence",
@@ -58,7 +58,7 @@
     "description": "Meet Jonathan Matthew Chadbourne, independent researcher and founder of JCEE WorldLab in Dallas. Read about his background, current software work, and approach."
   },
   "/consultation": {
-    "title": "Request a Demo or Technical Consultation | JCEE WorldLab",
+    "title": "Request a Demo or Technical Consultation | Vydrall",
     "description": "Request a free Evidence Engine walkthrough or technical consultation. Discuss your workflow, custom software, integrations, testing and verification with us."
   },
   "/research/publications": {
@@ -102,8 +102,8 @@
     "description": "Meet ARTLE, ALCO, VELA and ALVI, then replay one recorded simulated transfer and see why a release command alone does not verify where the object landed."
   },
   "/experiences/evidence-engine": {
-    "title": "Evidence Engine — Interactive Study | JCEE WorldLab",
-    "description": "A fictional JCEE WorldLab evidence-review workspace with local sample records, review queue, and record inspector. No real agent execution or telemetry."
+    "title": "Evidence Engine — Interactive Study | Vydrall",
+    "description": "A fictional Vydrall evidence-review workspace with local sample records, review queue, and record inspector. No real agent execution or telemetry."
   },
   "/portfolio": {
     "title": "Engineering Portfolio: Jonathan Chadbourne | JCEE WorldLab",
@@ -150,23 +150,23 @@
     "description": "Read the JCEE WorldLab terms covering acceptable use, intellectual property, services, responsibilities and the conditions that apply when using this site."
   },
   "/solutions": {
-    "title": "Software, Integration & Partnerships | JCEE WorldLab",
+    "title": "Software, Integration & Partnerships | Vydrall",
     "description": "Build custom business software and connect your systems with clear controls. Explore workflow assessments, implementation, and design partnerships."
   },
   "/products": {
-    "title": "Products and Engineering Technology | JCEE WorldLab",
-    "description": "Explore Evidence Engine, our synthetic Order Intelligence prototype, execution technology, and the engineering infrastructure behind WorldLab's software."
+    "title": "Products and Engineering Technology | Vydrall",
+    "description": "Explore Evidence Engine, our synthetic Order Intelligence prototype, execution technology, and the engineering infrastructure behind Vydrall’s software."
   },
   "/services": {
     "title": "Custom Software & Engineering Services | JCEE WorldLab",
     "description": "Define, build and test business software, systems integrations and reviewable automation. Explore engineering assessments, implementation and partnerships."
   },
   "/work": {
-    "title": "Our Work: Software and Tested Prototypes | JCEE WorldLab",
+    "title": "Our Work: Software and Tested Prototypes | Vydrall",
     "description": "Explore working synthetic prototypes, interactive interface studies and dated engineering results, with clear descriptions of what each test establishes."
   },
   "/experiences/order-intelligence": {
-    "title": "Order Intelligence: Sample Workflow | JCEE WorldLab",
+    "title": "Order Intelligence: Sample Workflow | Vydrall",
     "description": "Replay nine synthetic order-workflow outcomes from the tested Order Intelligence prototype. Review mock permissions and results without live ERP access."
   },
   "/blog/recovery-with-current-permission": {

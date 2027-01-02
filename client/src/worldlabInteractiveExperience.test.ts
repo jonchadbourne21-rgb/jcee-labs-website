@@ -40,11 +40,11 @@ describe("JCEE WorldLab pre-publication interactive visual candidate", () => {
 
   it("keeps raw receipt experiments out of the homepage", () => {
     expect(home).not.toContain("ReceiptSimulator");
-    expect(home).toContain("<ProductOverview />");
+    expect(home).toContain("<WorkflowInbox stage={1} />");
   });
 
-  it("renders a constrained asymmetrical bento and spotlight tracking without per-tile status chrome", () => {
-    expect(home).toContain("<TechnicalBento />");
+  it("retains the earlier bento and spotlight without mounting them on the buyer homepage", () => {
+    expect(home).not.toContain("<TechnicalBento />");
     expect(bento).toContain("Industrial Distribution");
     expect(bento).toContain("Software Operations");
     expect(bento).toContain("Business Operations");

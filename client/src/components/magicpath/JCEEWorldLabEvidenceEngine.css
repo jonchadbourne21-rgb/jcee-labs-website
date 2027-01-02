@@ -317,7 +317,7 @@
   border-radius: 50%;
   background: var(--je-blue);
 }
-.je-title-row h1 {
+.je-title-row h2 {
   font-size: 39px;
   line-height: 1.2;
   letter-spacing: -1.7px;
@@ -1119,7 +1119,7 @@
   .je-main {
     padding-top: 42px;
   }
-  .je-title-row h1 {
+  .je-title-row h2 {
     font-size: 46px;
   }
   .je-feature-copy {
@@ -1266,7 +1266,7 @@
     padding: 10px;
     gap: 9px;
   }
-  .je-title-row h1 {
+  .je-title-row h2 {
     font-size: 32px;
   }
   .je-workbench {
@@ -1428,7 +1428,7 @@
     align-items: flex-start;
     gap: var(--wds-space-3);
   }
-  .je-title-row h1 {
+  .je-title-row h2 {
     font-size: 34px;
   }
   .je-title-row .je-eyebrow {
@@ -1693,7 +1693,7 @@
   font-size: var(--wds-type-body-default-size);
   line-height: var(--wds-type-body-default-line-height);
 }
-.je-title-row h1 {
+.je-title-row h2 {
   font-size: var(--wds-type-heading-page-size);
   line-height: var(--wds-type-heading-page-line-height);
   letter-spacing: var(--wds-type-heading-page-tracking);
@@ -1855,7 +1855,7 @@
     font-size: var(--wds-type-body-small-size);
     letter-spacing: 0.5px;
   }
-  .je-title-row h1 {
+  .je-title-row h2 {
     font-size: 32px;
     line-height: 1.2;
   }

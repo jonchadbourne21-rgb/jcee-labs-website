@@ -523,15 +523,17 @@ try {
   );
 
   await navigate(client.send, baseUrl, "/");
-  const marketing = await evaluate(
-    client.send,
-    "({surface:getComputedStyle(document.querySelector('.worldlab-home')).backgroundColor,heading:getComputedStyle(document.querySelector('#product-overview-title')).fontSize})"
-  );
-  assert.equal(marketing.surface, "rgb(8, 11, 18)");
-  assert.equal(marketing.heading, "48px");
-  scenarios.push(
-    "stored Light product preference leaves narrow marketing surface and hero size unchanged"
-  );
+  const readMarketing = () => evaluate(client.send, `({
+    surface: getComputedStyle(document.querySelector('.landing-home')).backgroundColor,
+    headingSize: getComputedStyle(document.querySelector('#landing-title')).fontSize,
+    layout: document.querySelector('.landing-home').dataset.wdsMode
+  })`);
+  const marketingLight = await readMarketing();
+  await evaluate(client.send, "localStorage.setItem('jcee-product-theme', 'dark')");
+  await navigate(client.send, baseUrl, "/");
+  assert.deepEqual(await readMarketing(), marketingLight);
+  assert.equal(marketingLight.layout, "Light");
+  scenarios.push("stored product theme leaves the narrow marketing page unchanged");
   assert.deepEqual(client.runtimeErrors, []);
   assert.deepEqual(client.networkFailures, []);
   console.log(

@@ -3,9 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const root = path.resolve(import.meta.dirname);
-const surfaceCheck = readFileSync(path.join(root, "../../scripts/worldlab-surface-check.mjs"), "utf8");
 const home = readFileSync(path.join(root, "pages/Home.tsx"), "utf8");
-const deferredOrbit = readFileSync(path.join(root, "components/DeferredEvidenceCore.tsx"), "utf8");
 const section = readFileSync(path.join(root, "components/ProductOverview.tsx"), "utf8");
 const replay = readFileSync(path.join(root, "components/ReceiptReplay.tsx"), "utf8");
 const css = readFileSync(path.join(root, "components/worldlab-product-overview.css"), "utf8");
@@ -13,41 +11,21 @@ const waves = readFileSync(path.join(root, "components/HexWaveField.tsx"), "utf8
 const rustSource = readFileSync(path.join(root, "../../visuals/worldlab/src/main.rs"), "utf8");
 const rustPacket = JSON.parse(readFileSync(path.join(root, "generated/worldlab-hex-wave.json"), "utf8"));
 
-describe("homepage binary-first landing", () => {
-  it("leads with one hero, then capabilities, how it works, who it is for, and one call to action", () => {
-    expect(home).toContain("<ProductOverview />");
-    expect(home).not.toContain('id="orbital-study"');
-    expect(home).not.toContain("<DeferredEvidenceCore />");
-    const order = ["<ProductOverview />", "<CapabilityCatalog />", 'id="story"', 'id="fit"', 'id="consultation"'].map(token => home.indexOf(token));
+describe("Vydrall homepage", () => {
+  it("places the booking workspace before Solutions and the founder introduction", () => {
+    const order = ['id="workspace"', 'id="story"', 'id="solutions"', 'id="about"', 'id="contact"'].map(token => home.indexOf(token));
     for (const position of order) expect(position).toBeGreaterThan(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(section).toContain('<h1 id="product-overview-title">');
-    expect(section).toContain('id="page-content" tabIndex={-1}');
-    expect(section).toContain("Intelligence that leaves receipts.");
-    expect(section).toContain('id="services"');
-    expect(deferredOrbit).toContain('loading="lazy"');
-    expect(surfaceCheck).toContain("#product-overview .wl-product-primary");
+    expect(home).toContain('id="page-content" tabIndex={-1}');
+    expect(home).toContain('href="#workspace"');
+    expect(home).toContain('href="/consultation"');
+    expect(home).toContain('<WorkflowInbox stage={1} />');
+    expect(home).toContain("fictional booking request");
+    expect(home).toContain("Integrations require testing for the agreed workflow before production use.");
   });
+});
 
-  it("restores the customer-led wording with real conversion paths", () => {
-    expect(section).toContain("Put AI to work.");
-    expect(section).toContain("Stay in control.");
-    expect(section).toContain("We build custom software and connect the systems your business");
-    expect(section).toContain('href="/consultation?interest=evidence-engine"');
-    expect(section).toContain('href="#story"');
-    expect(section).toContain('href="/solutions#assessment"');
-    expect(section).toContain('href="/solutions#build"');
-  });
-
-  it("offers assessment, implementation and partnership with workflow-specific qualification", () => {
-    expect(section).toContain("Workflow Assurance assessment");
-    expect(section).toContain("SCOPED SERVICE ENGAGEMENT");
-    expect(section).toContain("Build around your business");
-    expect(section).toContain("DESIGN PARTNERSHIPS");
-    expect(home).toContain("Integrations are tested for your workflow before production use.");
-    expect(section).not.toMatch(/production[- ]ready|bank[- ]grade|guaranteed|zero[- ]risk/i);
-  });
-
+describe("retained product overview and visual assets", () => {
   it("matches the orbital-blue palette rather than adding an ivory second site", () => {
     expect(css).toContain("background-color: #080B12 !important");
     expect(css).toContain("color: #F0F5FB !important");

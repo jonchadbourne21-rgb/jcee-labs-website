@@ -1,8 +1,11 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import "@/worldlab-interactions.css";
+import "./vydrall-wordmark.css";
 import { useEffect, useRef, useState } from "react";
 
 export type CoreHeaderCurrent =
+  | "home"
+  | "contact"
   | "products"
   | "services"
   | "work"
@@ -25,17 +28,18 @@ type CoreHeaderProps = {
   integrated?: boolean;
   contactLabel?: string;
   contactHref?: string;
+  variant?: "default" | "landing";
 };
 
-/** The six commercial sections, in the founder-approved WDS direction. */
 export const publicNavigationLinks = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "solutions", label: "Solutions", href: "/solutions" },
   { id: "products", label: "Products", href: "/products" },
-  { id: "solutions", label: "Industry Solutions", href: "/solutions" },
-  { id: "services", label: "Engineering Services", href: "/services" },
   { id: "work", label: "Our Work", href: "/work" },
-  { id: "research", label: "Research", href: "/research" },
-  { id: "company", label: "Company", href: "/company" },
+  { id: "company", label: "About", href: "/company" },
 ] as const;
+
+export const contactNavigationLink = { id: "contact", label: "Contact", href: "/consultation" } as const;
 
 export const getMobileMenuLabel = (menuOpen: boolean) =>
   menuOpen ? "Close navigation menu" : "Open navigation menu";
@@ -46,9 +50,11 @@ export const getMobileMenuState = (menuOpen: boolean) =>
 export default function CoreHeader({
   current,
   integrated = false,
-  contactLabel = "Request a demo",
-  contactHref = `${import.meta.env.BASE_URL}consultation?interest=evidence-engine`,
+  contactLabel = contactNavigationLink.label,
+  contactHref = contactNavigationLink.href,
+  variant = "default",
 }: CoreHeaderProps) {
+  const landing = variant === "landing";
   const compactContactLabel = contactLabel === "Request a demo"
     ? "Demo"
     : contactLabel === "Discuss your workflow" ? "Let’s talk" : undefined;
@@ -70,11 +76,11 @@ export default function CoreHeader({
 
   const mobileMenuLabel = getMobileMenuLabel(menuOpen);
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1101px)");
+    const desktop = window.matchMedia(landing ? "(min-width: 761px)" : "(min-width: 1101px)");
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, []);
+  }, [landing]);
 
   const closeMobileMenu = (restoreFocus = false) => {
     setMenuOpen(false);
@@ -129,12 +135,29 @@ export default function CoreHeader({
       </a>
     ));
 
+  if (landing) return (
+    <header className={`landing-header${scrolled ? " is-scrolled" : ""}`}>
+      <a className="landing-skip-link" href="#page-content">Skip to content</a>
+      <div className="landing-shell landing-header-inner">
+        <a className="landing-wordmark" href="/" aria-label="Vydrall home"><img className="vydrall-receipt-mark" src="/brand/vydrall-receipt-profile.png" width="40" height="40" alt="" /><span>Vydrall</span></a>
+        <nav className="landing-desktop-nav" aria-label="Main navigation">{renderLinks()}</nav>
+        <a className="landing-header-contact" href={contactHref} aria-current={current === "contact" ? "page" : undefined}>{contactLabel}</a>
+        <div className="landing-mobile-menu" ref={mobileMenuRef} onBlur={event => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}>
+          <button ref={mobileMenuToggleRef} className="landing-mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={mobileMenuLabel} onClick={() => setMenuOpen(open => !open)}>Menu <span aria-hidden="true">{menuOpen ? "−" : "+"}</span></button>
+          <nav id="mobile-navigation" className={`landing-mobile-nav ${getMobileMenuState(menuOpen)}`} aria-hidden={!menuOpen} aria-label="Mobile navigation">{renderLinks(true)}</nav>
+        </div>
+      </div>
+    </header>
+  );
+
   return (
     <header className={`site-header wds-commercial-header${integrated ? " integrated-header" : ""}${scrolled ? " is-scrolled" : ""}`}>
       <a className="skip-link" href="#page-content">
         Skip to content
       </a>
-      <a className="wordmark" href="/" aria-label="Jcee WorldLab home" />
+      <a className="wordmark vydrall-wordmark" href="/" aria-label="Vydrall home"><img className="vydrall-receipt-mark" src="/brand/vydrall-receipt-profile.png" width="40" height="40" alt="" /><span>Vydrall</span></a>
 
       <nav className="desktop-nav" aria-label="Main navigation">
         {renderLinks()}
@@ -173,7 +196,7 @@ export default function CoreHeader({
           </nav>
         </div>
 
-        <a className="header-contact" href={contactHref} aria-label={contactLabel}>
+        <a className="header-contact" href={contactHref} aria-label={contactLabel} aria-current={current === "contact" ? "page" : undefined}>
           <span className={compactContactLabel ? "contact-label-full" : undefined}>{contactLabel}</span>
           {compactContactLabel && <span className="contact-label-short">{compactContactLabel}</span>}
           <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.8} />

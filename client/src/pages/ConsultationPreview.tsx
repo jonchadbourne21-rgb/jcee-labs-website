@@ -1,3 +1,4 @@
+import WorkplacePhoto from "@/components/WorkplacePhoto";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSearch } from "wouter";
 import CoreHeader from "@/components/CoreHeader";
@@ -87,17 +88,18 @@ function ConsultationEntry({ demoRequest }: { demoRequest: boolean }) {
 
   return (
     <main id="top" className="jcee-preview preview-consultation-page customer-inquiry">
-      <CoreHeader />
+      <CoreHeader current="contact" />
       <section id="page-content" tabIndex={-1} className="preview-section preview-consultation-entry" aria-labelledby="consult-title">
         <div className="preview-consult-copy">
           <div className="preview-consult-intro">
-          <a href="/" className="preview-back-link">← Back to JCEE WorldLab</a>
-          <p className="preview-kicker">JCEE WORLDLAB / BUILD WITH US</p>
-          <h1 id="consult-title">{demoRequest ? "See Evidence Engine." : "A real problem."}<br /><em>{demoRequest ? "Bring your workflow." : "A clear first step."}</em></h1>
+          <a href="/" className="preview-back-link">← Back to Vydrall</a>
+          <p className="preview-kicker">VYDRALL / BUILD WITH US</p>
+          <h1 id="consult-title">{demoRequest ? "See Evidence Engine." : "Bring us one workflow."}<br /><em>{demoRequest ? "Bring your workflow." : "Let’s work through it."}</em></h1>
           <p className="preview-deck">{demoRequest
             ? "Request a free 10–30-minute walkthrough of Evidence Engine using sample records. Tell us which systems you use and what your team needs to review. We’ll discuss how a scoped integration could fit your workflow."
-            : "Start with a free 10–30-minute consultation. For operations, distribution, IT, and engineering teams: tell us what you want to build, which systems need to work together, or where automation needs better control. We will discuss the problem and whether a scoped next step makes sense."}</p>
+            : "Tell us where the work stalls or what your team has to check by hand. We’ll use the first conversation to understand the workflow and see whether a focused assessment or build makes sense."}</p>
           <div className="preview-call-facts"><span>10–30 minutes</span><span>Free first call</span><span>No paid work before agreed scope</span></div>
+          <WorkplacePhoto scene="contact" />
           </div>
           <ol className="preview-call-process">
             <li><span>01</span><div><h3>Describe the problem.</h3><p>A non-confidential summary is enough. Bring the question, not your credentials or customer records.</p></div></li>
@@ -141,7 +143,7 @@ function ConsultationEntry({ demoRequest }: { demoRequest: boolean }) {
       </section>
       <section className="preview-section preview-services" aria-labelledby="services-title">
         <div className="preview-section-label"><span>TECHNICAL SERVICES</span><span>AVAILABLE TO DISCUSS AND SCOPE</span></div>
-        <div className="preview-section-heading"><h2 id="services-title">From first question<br /><em>to auditable system.</em></h2><p>JCEE WorldLab provides end-to-end technical services through discovery, architecture, prototyping, implementation, evidence-backed testing, technical documentation, and research-driven problem solving.</p></div>
+        <div className="preview-section-heading"><h2 id="services-title">From first question<br /><em>to auditable system.</em></h2><p>Vydrall provides end-to-end technical services through discovery, architecture, prototyping, implementation, evidence-backed testing, technical documentation, and research-driven problem solving.</p></div>
         <div className="preview-services-grid">{serviceGroups.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
         <p className="preview-boundary-note">The first call is free. Assessments, builds, and production changes are scoped and agreed in writing first.</p>
       </section>

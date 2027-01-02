@@ -1,0 +1,21 @@
+#root .buyer-editorial-page .editorial-masthead {
+  display: block;
+  max-width: none;
+  text-align: center;
+  padding-block: clamp(64px, 8vw, 124px);
+  background: radial-gradient(ellipse at 50% 100%, #edf3ff 0, #fff 58%);
+}
+
+#root .buyer-editorial-page .editorial-masthead h1 {
+  max-width: 19ch;
+  margin-inline: auto;
+  color: #172334;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  letter-spacing: -.05em;
+}
+
+#root .buyer-editorial-page .editorial-masthead .editorial-deck {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: #536174;
+}

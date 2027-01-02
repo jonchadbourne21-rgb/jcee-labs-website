@@ -60,7 +60,7 @@ describe("free consultation preview", () => {
       path.join(import.meta.dirname, "pages/ConsultationPreview.tsx"),
       "utf8"
     );
-    expect(home).toContain('href="/consultation?interest=evidence-engine"');
+    expect(home).toContain('href="/consultation"');
     expect(inquiry).toContain("Send request");
     expect(inquiry).toContain("api/consultation");
     expect(inquiry).toContain("sales@jceelabs.com");

@@ -335,8 +335,8 @@ async function evaluateProfile(send, profileName, profile, baseUrl) {
   const failures = [];
   if (!profile.desktop && (homepageDemo.width < 44 || homepageDemo.height < 44 ||
       homepageDemo.left < 0 || homepageDemo.right > profile.width || homepageDemo.overlap || !homepageDemo.hit ||
-      homepageDemo.label !== 'Request a demo' || homepageDemo.href !== '/consultation?interest=evidence-engine')) {
-    failures.push(`homepage demo control is clipped, obscured, too small, or misdirected: ${JSON.stringify(homepageDemo)}`);
+      homepageDemo.label !== 'Contact' || homepageDemo.href !== '/consultation')) {
+    failures.push(`homepage contact control is clipped, obscured, too small, or misdirected: ${JSON.stringify(homepageDemo)}`);
   }
   for (const [surface, checks] of [
     ["homepage", homepage],
@@ -537,7 +537,7 @@ try {
         `${report.homepage.scrollWidth}px homepage width, ` +
         `${report.registry.scrollWidth}px registry width, ` +
         `${report.homepage.element?.width ?? 0}×${report.homepage.element?.height ?? 0}px menu; ` +
-        `${Math.round(report.homepageDemo.width)}×${Math.round(report.homepageDemo.height)}px demo control`
+        `${Math.round(report.homepageDemo.width)}×${Math.round(report.homepageDemo.height)}px contact control`
     );
   });
 

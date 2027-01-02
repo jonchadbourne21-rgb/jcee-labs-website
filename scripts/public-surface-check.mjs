@@ -293,171 +293,45 @@ try {
 
   await navigate(page.send, baseUrl, "/");
   const homepageText = await readBody(page.send);
-  if (!homepageText.includes("JCEE Assurance")) {
-    failures.push("homepage is missing the JCEE Assurance section");
-  }
-  if (!/public registry/i.test(homepageText)) {
-    failures.push("homepage is missing the Public Registry section");
-  }
-  if (!homepageText.includes("Jonathan Matthew Chadbourne")) {
-    failures.push("homepage is missing the named founder introduction");
-  }
-  if (homepageText.includes("MIRRORED")) {
-    failures.push("homepage still exposes Mirrored");
+  if (!homepageText.includes("Jonathan Chadbourne") || homepageText.includes("MIRRORED")) {
+    failures.push("Homepage founder or retired-product link contract failed");
   }
 
-  const commercial = await evaluate(page.send, `({
-    title: document.querySelector('h1')?.textContent,
-    distributionLink: !!document.querySelector('.site-header a[href="${prefix}/solutions/distribution"]'),
-    story: !!document.querySelector('#story'),
-    inquiry: !!document.querySelector('a.customer-button[href="${prefix}/consultation?interest=evidence-engine"]')
-  })`);
-  if (!/Put AI to work\.\s*Stay in control\./.test(commercial.title ?? "") || commercial.distributionLink || !commercial.story || !commercial.inquiry)
-    failures.push("Customer-led homepage contract failed: " + JSON.stringify(commercial));
-  // The product second act must share the orbital-blue canvas and show
-  // plainly illustrative authority/effect/evidence receipt content.
-  const productOverview = await evaluate(page.send, `(() => {
-    const panel = document.querySelector('#product-overview');
-    const heading = document.querySelector('#product-overview-title');
+  const home = await evaluate(page.send, `(() => {
+    const stage = document.querySelector('#workspace');
+    const photo = stage?.querySelector('img');
     const story = document.querySelector('#story');
-    const primary = panel?.querySelector('a.wl-product-primary');
-    const offers = [...(panel?.querySelectorAll('.wl-product-offer') ?? [])];
-    const receipt = panel?.querySelector('.wl-receipt');
-    const waveCanvas = panel?.querySelector('canvas.wl-full-hex-field');
-    // One hero: the product section leads and the story follows; no second orbital hero.
-    const flow = panel && story
-      ? !!(panel.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING)
-        && !document.querySelector('#orbital-study')
-      : false;
+    const nav = [...document.querySelectorAll('.desktop-nav a')].map(a => [
+      a.textContent.trim(), a.getAttribute('href')?.replace(/^\\/jcee-labs-website(?=\\/)/, '')
+    ]);
     return {
-      flow,
-      isLandingHeading: document.querySelector(".worldlab-home h1") === heading,
-      skipTargetInProduct: panel?.contains(document.querySelector("#page-content")),
-      heading: heading?.textContent?.replace(/\\s+/g, ' ').trim(),
-      panelBackground: panel ? getComputedStyle(panel).backgroundColor : null,
-      headingColor: heading ? getComputedStyle(heading).color : null,
-      primaryBackground: primary ? getComputedStyle(primary).backgroundColor : null,
-      primaryHref: primary?.getAttribute('href'),
-      offers: offers.map(item => item.querySelector('h3')?.textContent),
-      offerHeadingColors: offers.map(item => getComputedStyle(item.querySelector('h3')).color),
-      receiptBackground: receipt ? getComputedStyle(receipt).backgroundColor : null,
-      receiptPerspective: receipt ? getComputedStyle(receipt).transform : null,
-      waveCanvasWidth: waveCanvas?.width ?? 0,
-      waveCanvasHeight: waveCanvas?.height ?? 0,
-      waveCanvasCover: waveCanvas && panel
-        ? Math.abs(waveCanvas.getBoundingClientRect().width - panel.getBoundingClientRect().width) <= 4
-          && Math.abs(waveCanvas.getBoundingClientRect().height - panel.getBoundingClientRect().height) <= 4
-        : false,
-      waveCanvasPointerEvents: waveCanvas ? getComputedStyle(waveCanvas).pointerEvents : null,
-      waveCanvasOpacity: waveCanvas ? Number(getComputedStyle(waveCanvas).opacity) : 0,
-      waveCanvasDisplay: waveCanvas ? getComputedStyle(waveCanvas).display : null,
-      staticBinaryCount: panel?.querySelectorAll('.wl-binary-wave, .wl-binary-strings').length ?? -1,
-      legacyOrbitalCount: panel?.querySelectorAll('.wl-product-orbit, .wl-product-node').length ?? -1,
-      founderCopy: panel?.textContent?.includes('Assess a workflow. Build a solution. Partner on what comes next.')
-        && !panel?.textContent?.includes("One platform we're building."),
-      receiptTitle: receipt?.querySelector('.wl-receipt-top')?.textContent,
-      receiptState: receipt?.querySelector('.rr-lanes')?.textContent?.replace(/\\s+/g, ' ').trim(),
-      receiptExample: receipt?.getAttribute('data-demo') === 'illustrative'
-        && receipt.textContent?.includes('NOT A LIVE RECEIPT'),
-      scopeDisclosure: !!document.querySelector('#evidence')?.textContent?.includes('Integrations are tested for your workflow before production use.')
-        && !!document.querySelector('#evidence a[href$="/registry"]')
+      title: document.querySelector('h1')?.innerText?.replace(/\\s+/g, ' '),
+      stageBeforeStory: !!(stage && story && stage.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING),
+      realPhoto: !!photo?.naturalWidth,
+      perspective: getComputedStyle(stage.querySelector('.landing-hero-product')).perspective,
+      demo: stage?.textContent?.includes('Illustration · fictional data'),
+      booking: stage?.textContent?.includes('BK-4471'),
+      contact: !!document.querySelector('.landing-hero a[href="${prefix}/consultation"]'),
+      registry: !!document.querySelector('.landing-work-links a[href="${prefix}/registry"]'),
+      links: ['privacy', 'terms', 'founder'].every(path => document.querySelector('.landing-footer a[href="${prefix}/' + path + '"]')),
+      nav
     };
   })()`);
+  const expectedNav = [
+    ["Home", "/"], ["Solutions", "/solutions"], ["Products", "/products"], ["Our Work", "/work"], ["About", "/company"]
+  ];
   if (
-    !productOverview.flow ||
-    !productOverview.isLandingHeading ||
-    !productOverview.skipTargetInProduct ||
-    !/Put AI to work\.\s*Stay in control\./.test(productOverview.heading ?? "") ||
-    productOverview.panelBackground !== "rgb(8, 11, 18)" ||
-    productOverview.headingColor !== "rgb(240, 245, 251)" ||
-    productOverview.primaryBackground !== "rgb(106, 184, 255)" ||
-    productOverview.primaryHref !== `${prefix}/consultation?interest=evidence-engine` ||
-    !productOverview.offers?.includes("Workflow Assurance assessment") ||
-    !productOverview.offers?.includes("Build around your business") ||
-    !productOverview.offers?.includes("Build the next step together") ||
-    !productOverview.offerHeadingColors?.every(color => color === "rgb(240, 245, 251)") ||
-    !productOverview.receiptTitle?.includes("AI ACTION RECEIPT") ||
-    productOverview.waveCanvasWidth < 100 ||
-    productOverview.waveCanvasHeight < 200 ||
-    !productOverview.waveCanvasCover ||
-    productOverview.waveCanvasPointerEvents !== "none" ||
-    productOverview.waveCanvasOpacity < 0.75 ||
-    productOverview.waveCanvasDisplay !== "block" ||
-    productOverview.staticBinaryCount !== 0 ||
-    productOverview.legacyOrbitalCount !== 0 ||
-    !productOverview.founderCopy ||
-    !productOverview.receiptState?.includes("Two orders in the ERP") ||
-    !productOverview.receiptState?.includes("One order, confirmed") ||
-    !productOverview.receiptExample ||
-    !productOverview.scopeDisclosure
-  ) failures.push("Homepage product section failed: " + JSON.stringify(productOverview));
-
-  // Verify that the August 18-style glyph field actually changes pixels at runtime.
-  // A reduced-motion browser should render a stable still instead.
-  await evaluate(page.send, "document.querySelector('#product-overview').scrollIntoView({block:'center'})");
-  await sleep(260);
-  const waveSignature = async () => evaluate(page.send, `(() => {
-    const canvas = document.querySelector('canvas.wl-full-hex-field');
-    if (!canvas || canvas.width < 100 || canvas.height < 200) return null;
-    const ctx = canvas.getContext('2d');
-    const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    let checksum = 2166136261, active = 0;
-    for (let i = 0; i < rgba.length; i += 32) {
-      const alpha = rgba[i + 3] ?? 0;
-      active += alpha > 0 ? 1 : 0;
-      checksum = Math.imul(checksum ^ alpha, 16777619) >>> 0;
-    }
-    return { checksum, active };
-  })()`);
-  const waveStart = await waveSignature();
-  await sleep(580);
-  const waveEnd = await waveSignature();
-  const reducedMotion = await evaluate(page.send, "matchMedia('(prefers-reduced-motion: reduce)').matches");
-  const waveMeta = await evaluate(page.send, `(() => {
-    const section = document.querySelector("#product-overview");
-    const canvas = section?.querySelector("canvas.wl-full-hex-field");
-    const wrapper = section?.querySelector(".wl-hex-background");
-    const rect = node => { const r = node?.getBoundingClientRect(); return r ? { width: r.width, height: r.height, top: r.top, bottom: r.bottom } : null; };
-    return { visibility: document.visibilityState, focus: document.hasFocus(),
-      section: rect(section), wrapper: rect(wrapper), canvas: rect(canvas),
-      canvasDisplay: canvas ? getComputedStyle(canvas).display : null };
-  })()`);
-  if (!waveStart || !waveEnd || waveStart.active < 30 ||
-    (!reducedMotion && waveStart.checksum === waveEnd.checksum) ||
-    (reducedMotion && waveStart.checksum !== waveEnd.checksum)) {
-    failures.push("Animated hex-wave field playback/reduced-motion contract failed: " + JSON.stringify({ waveStart, waveEnd, reducedMotion, waveMeta }));
-  }
-
-  // Interactive upgrade browser contract: no simulated status is production telemetry.
-  const interactive = await evaluate(page.send, `(() => {
-    const lab = document.querySelector('.wl-receipt-lab');
-    const bento = [...document.querySelectorAll('#fit .wl-bento-tile')];
-    const story = document.querySelector('.wl-scroll-story');
-    return {
-      orbitalScene: !!document.querySelector('.wl-orbit-webgl, .wl-orbit-mount, #orbital-study'),
-      lab: !!lab,
-      labTrigger: !!lab?.querySelector('.wl-receipt-lab-controls button'),
-      bento: bento.length,
-      noBentoStatusChrome: bento.length === 3 && bento.every(tile => !tile.querySelector('.wl-bento-signal, .wl-bento-disclosure')),
-      scrollStory: !!story,
-      accessibleNav: JSON.stringify([...document.querySelectorAll('.desktop-nav a')].map(a => [a.textContent.trim(),a.getAttribute('href')?.replace(/^\\/jcee-labs-website(?=\\/)/,'')])) === JSON.stringify([['Products','/products'],['Industry Solutions','/solutions'],['Engineering Services','/services'],['Our Work','/work'],['Research','/research'],['Company','/company']])
-    };
-  })()`);
-  if (
-    interactive.orbitalScene ||
-    interactive.lab ||
-    interactive.labTrigger ||
-    interactive.bento !== 3 ||
-    !interactive.noBentoStatusChrome ||
-    interactive.scrollStory ||
-    !interactive.accessibleNav
-  ) failures.push("Interactive homepage upgrade contract failed: " + JSON.stringify(interactive));
+    home.title !== "Keep work moving. Know what happened." || !home.stageBeforeStory ||
+    !home.realPhoto || home.perspective === "none" || !home.demo || !home.booking ||
+    !home.contact || !home.registry || !home.links || JSON.stringify(home.nav) !== JSON.stringify(expectedNav)
+  ) failures.push("Vydrall homepage contract failed: " + JSON.stringify(home));
 
   const navBefore = await evaluate(page.send, "document.querySelector('.desktop-nav a')?.textContent");
   await evaluate(page.send, "document.querySelector('.desktop-nav a')?.dispatchEvent(new MouseEvent('mouseover', {bubbles:true}))");
   await sleep(120);
   const navAfter = await evaluate(page.send, "document.querySelector('.desktop-nav a')?.textContent");
   if (navBefore !== navAfter) failures.push("Navigation words changed during hover");
+  await navigate(page.send, baseUrl, "/solutions");
   const footer = await evaluate(
     page.send,
     `(() => {
@@ -476,11 +350,11 @@ try {
     ["/terms", "Terms"],
     ["/registry", "Public Registry"],
     ["/assurance", "JCEE Assurance"],
-    ["/partners", "Partner with JCEE WorldLab"],
+    ["/partners", "Partner with Vydrall"],
     ["/partners/enterprise", "Enterprise pathway"],
     ["/partners/research", "Research pathway"],
   ];
-  if (!footer.present) failures.push("shared footer is missing from homepage");
+  if (!footer.present) failures.push("shared footer is missing from Solutions");
   for (const [href, text] of requiredFooterLinks) {
     if (
       !footer.links.some(
@@ -748,7 +622,7 @@ try {
     ["/solutions/distribution", "JCEE Distribution: order review"],
     ["/technology", "Permission, action, and a record you can review"],
     ["/technology/engineering-log", "Engineering log"],
-    ["/solutions", "Make your systems work together."],
+    ["/solutions", "Make the handoff easier to trust."],
     ["/capabilities/infrastructure", "One workflow."],
     ["/research", "Explore what we’re building"],
     ["/research/publications", "Reports & publications"],
@@ -758,7 +632,7 @@ try {
     ["/research/evidence-standards", "Evidence standards"],
     ["/research/fields", "25 fields. One unifying research question"],
     ["/resources", "Articles and guides to accountable AI-assisted operations"],
-    ["/company", "Built for accountable operations."],
+    ["/company", "Built for the people who answer for the work."],
     ["/founder", "Jonathan Matthew Chadbourne"],
     ["/blog/start-with-the-workflow", "Start with the workflow"],
     ["/blog/distribution-first-dry-run", "the first order-integrity dry run"],

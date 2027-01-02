@@ -3,6 +3,7 @@ import {
   getMobileMenuLabel,
   getMobileMenuState,
   publicNavigationLinks,
+  contactNavigationLink,
 } from "./CoreHeader";
 
 describe("CoreHeader mobile navigation", () => {
@@ -22,38 +23,14 @@ describe("CoreHeader mobile navigation", () => {
 
 describe("CoreHeader public information architecture", () => {
   it("exposes all six approved commercial sections in order", () => {
-    expect(publicNavigationLinks.map(link => [link.id, link.label, link.href])).toEqual([
-  [
-    "products",
-    "Products",
-    "/products"
-  ],
-  [
-    "solutions",
-    "Industry Solutions",
-    "/solutions"
-  ],
-  [
-    "services",
-    "Engineering Services",
-    "/services"
-  ],
-  [
-    "work",
-    "Our Work",
-    "/work"
-  ],
-  [
-    "research",
-    "Research",
-    "/research"
-  ],
-  [
-    "company",
-    "Company",
-    "/company"
-  ]
-]);
+    expect([...publicNavigationLinks, contactNavigationLink].map(({ label, href }) => [label, href])).toEqual([
+      ["Home", "/"],
+      ["Solutions", "/solutions"],
+      ["Products", "/products"],
+      ["Our Work", "/work"],
+      ["About", "/company"],
+      ["Contact", "/consultation"],
+    ]);
   });
 
   it("does not present Mirrored as part of the JCEE public site", () => {
