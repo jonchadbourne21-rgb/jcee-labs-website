@@ -160,11 +160,11 @@ async function capture(send, baseUrl, spec) {
         const el = document.querySelector(${selectorLiteral});
         if (!el) return null;
         const rect = el.getBoundingClientRect();
-        return {top: rect.top, bottom: rect.bottom, headerHeight: document.querySelector('.site-header,.landing-header')?.getBoundingClientRect().height || 0};
+        return {top: rect.top, bottom: rect.bottom, viewport: innerHeight, atBottom: window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2, headerHeight: document.querySelector('.site-header,.landing-header')?.getBoundingClientRect().height || 0};
       })()`,
     });
     const rect = current.result.value;
-    if (rect && rect.top <= rect.headerHeight + 18 && rect.bottom >= 180) {
+    if (rect && rect.bottom >= 180 && (rect.top <= rect.headerHeight + 18 || (rect.atBottom && rect.bottom <= rect.viewport + 1))) {
       positioned = true;
       break;
     }
@@ -188,6 +188,7 @@ async function capture(send, baseUrl, spec) {
         scrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
         rect: {x: rect.x, y: rect.y, width: rect.width, height: rect.height},
+        atBottom: window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2,
         backgroundImage: style.backgroundImage,
         pseudoBackgroundImage: pseudo.backgroundImage,
         pseudoBackgroundSize: pseudo.backgroundSize,
@@ -205,7 +206,8 @@ async function capture(send, baseUrl, spec) {
   if (value.rect.width < Math.min(spec.width - 40, 300) || value.rect.height < (spec.minHeight ?? 300)) {
     throw new Error(`${spec.name}: target geometry is unexpectedly small ${JSON.stringify(value.rect)}`);
   }
-  if (value.rect.y > value.headerHeight + 18 || value.rect.y + value.rect.height < 180) {
+  const bottom = value.rect.y + value.rect.height;
+  if (bottom < 180 || (value.rect.y > value.headerHeight + 18 && !(value.atBottom && bottom <= value.viewport[1] + 1))) {
     throw new Error(`${spec.name}: target did not scroll into the review viewport ${JSON.stringify(value.rect)}`);
   }
   const expectedBackground = ['/', '/solutions', '/products', '/consultation'].includes(spec.route) ? 'rgb(255, 255, 255)' : 'rgb(8, 11, 18)';

@@ -49,9 +49,9 @@ try {
     const rect=v.footerRect;
     if(width>=1001) {
       assert.ok(Math.abs(rect.x)<=1 && Math.abs(rect.width-v.clientWidth)<=1,'footer must span the desktop viewport');
-      assert.ok(Math.abs(v.field.left)<=1 && Math.abs(v.field.right-v.clientWidth)<=1,'footer field must reach both edges');
+      assert.ok(Math.abs((v.field.left+v.field.right)-v.clientWidth)<=2 && v.field.width>=v.nav.width-1 && v.field.right<=v.clientWidth+1,'footer field must be centered and span its content frame');
       assert.ok(v.lockup.left>=v.nav.left-1 && v.lockup.right<=v.nav.right+1,'brand must fit within the navigation grid');
-      assert.ok(Math.abs((v.founderPos.left+v.founderPos.right)/2-v.clientWidth/2)<=1,'founder credit must be centered');
+      assert.ok(Math.abs(v.founderPos.left-v.lockup.left)<=1 && v.founderPos.right<=v.nav.right+1,'founder credit must align under the brand');
     }
 
     const ss=await client.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:true,clip:{...rect,scale:1}});

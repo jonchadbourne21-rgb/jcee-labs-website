@@ -15,22 +15,27 @@ try {
  await waitForUrl(base,'navigation test server');client=await connect(debug);const {send}=client;
  async function activate(selector,touch=false,blur=false) {
   const point=await evaluate(send,`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing control');const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
-  if(touch){
-   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,radiusX:2,radiusY:2,force:1,id:1}]});
-   // A touch browser can focus the document between pointerdown and activation.
-   // The old onBlur handler removed the link at this point, before touchend/click.
-   if(blur){await evaluate(send,'document.activeElement?.blur()');assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')"),'true','Touch focus loss must not remove the link');}
-   await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  } else {
-   await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
-   await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
+  assert(Number.isFinite(point?.x) && Number.isFinite(point?.y), `No layout coordinate for ${selector}`);
+  try {
+   if(touch){
+    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,radiusX:2,radiusY:2,force:1,id:1}]});
+    // A touch browser can focus the document between pointerdown and activation.
+    // The old onBlur handler removed the link at this point, before touchend/click.
+    if(blur){await evaluate(send,'document.activeElement?.blur()');assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')"),'true','Touch focus loss must not remove the link');}
+    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   } else {
+    await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+    await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
+   }
+  } catch (error) {
+   throw new Error(`Activation failed for ${selector} at ${JSON.stringify(point)}: ${error.message}`);
   }
  }
  async function arrived(route) {
   // Up to 12s: a cold lazy route chunk on a loaded CI runner occasionally
   // exceeded the previous 6s budget (seen on unchanged main as well).
   for(let i=0;i<160;i++){
-   if(await evaluate(send,`location.pathname===${JSON.stringify(route)}&&document.querySelector('#root')?.dataset.clientReady==='true'&&!!document.querySelector('h1')&&document.querySelector('link[rel=canonical]')?.href===${JSON.stringify('https://jceelabs.com'+route)}`))return;
+   if(await evaluate(send,`location.pathname===${JSON.stringify(route)}&&document.querySelector('#root')?.dataset.clientReady==='true'&&!!document.querySelector('h1')&&document.querySelector('link[rel=canonical]')?.href===${JSON.stringify('https://jceelabs.com'+route)}&&document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')==='false'`))return;
    await sleep(75);
   }
   assert.fail(`Link did not reach ${route}`);
@@ -41,7 +46,6 @@ try {
   for(const href of links){
    await navigate(send,base,'/company');await activate('.mobile-menu-toggle',true);
    await activate(`.mobile-nav a[href="${href}"]`,true,true);await arrived(href);
-   assert.equal(await evaluate(send,"document.querySelector('.mobile-menu-toggle,.landing-mobile-menu-toggle')?.getAttribute('aria-expanded')"),'false');
    assert(await evaluate(send,'document.documentElement.scrollWidth<=innerWidth+1'));
    cases.push({width,href,input:'touch with null-related-target blur',pass:true});
   }
@@ -61,7 +65,7 @@ try {
   await activate(`.landing-desktop-nav a[href="${href}"]`);await arrived(href);cases.push({width:1440,href,input:'mouse',pass:true});
  }
  await navigate(send,base,'/technology');await activate('.wordmark');await arrived('/');
- await activate('.header-contact');await arrived('/consultation');
+ await activate('.landing-header-contact');await arrived('/consultation');
  // Regression: public route transitions must not reload the document or
  // briefly display the homepage while the destination lazy chunk resolves.
  await navigate(send,base,'/technology');
