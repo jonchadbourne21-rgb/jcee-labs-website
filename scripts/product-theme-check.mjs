@@ -116,7 +116,7 @@ const inspect = `(() => {
     colorScheme: getComputedStyle(app).colorScheme,
     canvas: getComputedStyle(app).backgroundColor,
     panel: style('.je-records-panel').backgroundColor,
-    primaryText: style('h1').color,
+    primaryText: style('.je-title-row h2').color,
     sectionText: style('.je-feature-copy h2 > span').color,
     modePressed: app.querySelector('.je-theme-toggle').getAttribute('aria-pressed'),
     globalTheme: document.documentElement.className,
@@ -131,7 +131,7 @@ const inspect = `(() => {
     toggle: rect(app.querySelector('.je-theme-toggle')),
     dataFont: style('.je-record-id').fontFamily,
     bodyFont: style('.je-subtitle').fontFamily,
-    headingFont: style('h1').fontFamily,
+    headingFont: style('.je-title-row h2').fontFamily,
     labels: app.textContent,
   };
 })()`;
