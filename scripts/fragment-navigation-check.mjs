@@ -141,7 +141,12 @@ try {
         const clicked = await evaluate(
           send,
           `(() => {
-          const link = [...document.querySelectorAll('a')].find(a => a.getAttribute('href') === ${JSON.stringify(href)} || (location.pathname === ${JSON.stringify(prefix + route)} && a.getAttribute('href') === ${JSON.stringify("#" + id)}));
+          const link = [...document.querySelectorAll('a[href]')].find(a => {
+            const target = new URL(a.href, location.href);
+            return target.origin === location.origin
+              && target.pathname.replace(/\\/+$/, '') === ${JSON.stringify(prefix + route)}
+              && target.hash === ${JSON.stringify("#" + id)};
+          });
           link?.click(); return !!link;
         })()`
         );

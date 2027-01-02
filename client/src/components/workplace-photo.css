@@ -184,7 +184,7 @@
 #root .buyer-editorial-page [data-page-section="about-principles"] { background: #eff5f1; }
 #root .preview-consultation-entry .preview-call-process { border-inline-start: 3px solid #adc2ce; padding-inline-start: 18px; }
 
-#root .buyer-editorial-page .demo-workbench {
+#root :is(.buyer-editorial-page, .evidence-demo-frame) .demo-workbench {
   max-width: none;
   background: var(--workbench-wash);
   padding-inline: max(clamp(12px, 2.5vw, 36px), calc((100% - 1440px) / 2));

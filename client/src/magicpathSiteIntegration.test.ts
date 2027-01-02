@@ -38,15 +38,15 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
     expect(sitemap).toContain('/experiences/evidence-engine');
   });
   it("preserves correct website chrome and primary H1 within each prototype", () => {
-    const layout = read("components/EditorialLayout.tsx");
-    for (const page of [forgePage, layout]) {
+    for (const page of [forgePage, enginePage]) {
       expect(page).toContain("<CoreHeader");
       expect(page).toContain('id="page-content" tabIndex={-1}');
       expect(page).toContain("<BrandFooter");
     }
     expect(forgePage).toContain("usePageSeo");
-    expect(enginePage).toContain("<EditorialLayout");
-    expect(enginePage).toContain('workplaceScene="evidence"');
+    expect(enginePage).toContain("usePageSeo");
+    expect(enginePage).toContain('data-workplace-scene="evidence"');
+    expect(enginePage.indexOf("editorial-page buyer-editorial-page")).toBeLessThan(enginePage.indexOf("evidence-workspace"));
     expect(forge).toContain('id="sf-title"');
     expect(engine).toContain("Know what happened.");
   });
