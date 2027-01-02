@@ -278,16 +278,16 @@ async function evaluateProfile(send, profileName, profile, baseUrl) {
   });
 
   await navigate(send, `${baseUrl}/?mobile-layout-check=${profileName}`);
-  const homepage = await readLayout(send, ".mobile-menu-toggle");
+  const homepage = await readLayout(send, ".landing-mobile-menu-toggle");
   const headerResult = await send("Runtime.evaluate", {
     returnByValue: true,
     awaitPromise: true,
     expression: `(async () => {
       await document.fonts.ready;
-      const contact = document.querySelector('.site-header .header-contact');
+      const contact = document.querySelector('.landing-header-contact');
       const rect = contact?.getBoundingClientRect();
-      const brand = document.querySelector('.site-header .wordmark')?.getBoundingClientRect();
-      const menu = document.querySelector('.mobile-menu-toggle')?.getBoundingClientRect();
+      const brand = document.querySelector('.landing-wordmark')?.getBoundingClientRect();
+      const menu = document.querySelector('.landing-mobile-menu-toggle')?.getBoundingClientRect();
       const overlaps = other => rect && other && other.width > 0 && other.height > 0 &&
         Math.min(rect.right, other.right) > Math.max(rect.left, other.left) + 1 &&
         Math.min(rect.bottom, other.bottom) > Math.max(rect.top, other.top) + 1;
@@ -296,7 +296,7 @@ async function evaluateProfile(send, profileName, profile, baseUrl) {
         left: rect?.left, right: rect?.right,
         overlap: !!(overlaps(brand) || overlaps(menu)),
         hit: !!(rect && contact.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))),
-        label: contact?.getAttribute('aria-label'), href: contact?.getAttribute('href')
+        label: contact?.getAttribute('aria-label') || contact?.textContent?.trim(), href: contact?.getAttribute('href')
       };
     })()`,
   });
@@ -333,10 +333,10 @@ async function evaluateProfile(send, profileName, profile, baseUrl) {
   );
 
   const failures = [];
-  if (!profile.desktop && (homepageDemo.width < 44 || homepageDemo.height < 44 ||
+  if (profile.width < 761 && (homepageDemo.width < 44 || homepageDemo.height < 44 ||
       homepageDemo.left < 0 || homepageDemo.right > profile.width || homepageDemo.overlap || !homepageDemo.hit ||
-      homepageDemo.label !== 'Request a demo' || homepageDemo.href !== '/consultation?interest=evidence-engine')) {
-    failures.push(`homepage demo control is clipped, obscured, too small, or misdirected: ${JSON.stringify(homepageDemo)}`);
+      homepageDemo.label !== 'Contact' || homepageDemo.href !== '/consultation')) {
+    failures.push(`homepage contact control is clipped, obscured, too small, or misdirected: ${JSON.stringify(homepageDemo)}`);
   }
   for (const [surface, checks] of [
     ["homepage", homepage],
@@ -357,7 +357,7 @@ async function evaluateProfile(send, profileName, profile, baseUrl) {
   }
 
   if (
-    !profile.desktop &&
+    profile.width < 761 &&
     (!homepage.element ||
       homepage.element.width < 40 ||
       homepage.element.height < 40)
@@ -537,7 +537,7 @@ try {
         `${report.homepage.scrollWidth}px homepage width, ` +
         `${report.registry.scrollWidth}px registry width, ` +
         `${report.homepage.element?.width ?? 0}×${report.homepage.element?.height ?? 0}px menu; ` +
-        `${Math.round(report.homepageDemo.width)}×${Math.round(report.homepageDemo.height)}px demo control`
+        `${Math.round(report.homepageDemo.width)}×${Math.round(report.homepageDemo.height)}px contact control`
     );
   });
 

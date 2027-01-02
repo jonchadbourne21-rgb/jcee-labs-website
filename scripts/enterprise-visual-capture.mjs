@@ -148,7 +148,7 @@ async function capture(send, baseUrl, spec) {
         if (!el) throw new Error('Missing selector: ' + ${selectorLiteral});
         document.documentElement.style.scrollBehavior = 'auto';
         document.body.style.scrollBehavior = 'auto';
-        const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
+        const headerHeight = document.querySelector('.site-header,.landing-header')?.getBoundingClientRect().height || 0;
         const top = el.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
         window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
       })()`,
@@ -160,11 +160,11 @@ async function capture(send, baseUrl, spec) {
         const el = document.querySelector(${selectorLiteral});
         if (!el) return null;
         const rect = el.getBoundingClientRect();
-        return {top: rect.top, bottom: rect.bottom, headerHeight: document.querySelector('.site-header')?.getBoundingClientRect().height || 0};
+        return {top: rect.top, bottom: rect.bottom, viewport: innerHeight, atBottom: window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2, headerHeight: document.querySelector('.site-header,.landing-header')?.getBoundingClientRect().height || 0};
       })()`,
     });
     const rect = current.result.value;
-    if (rect && rect.top <= rect.headerHeight + 18 && rect.bottom >= 180) {
+    if (rect && rect.bottom >= 180 && (rect.top <= rect.headerHeight + 18 || (rect.atBottom && rect.bottom <= rect.viewport + 1))) {
       positioned = true;
       break;
     }
@@ -183,16 +183,17 @@ async function capture(send, baseUrl, spec) {
       return {
         viewport: [innerWidth, innerHeight],
         scrollY: window.scrollY,
-        headerHeight: document.querySelector('.site-header')?.getBoundingClientRect().height || 0,
+        headerHeight: document.querySelector('.site-header,.landing-header')?.getBoundingClientRect().height || 0,
         clientWidth: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
         bodyScrollWidth: document.body.scrollWidth,
         rect: {x: rect.x, y: rect.y, width: rect.width, height: rect.height},
+        atBottom: window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2,
         backgroundImage: style.backgroundImage,
         pseudoBackgroundImage: pseudo.backgroundImage,
         pseudoBackgroundSize: pseudo.backgroundSize,
         pseudoBackgroundPosition: pseudo.backgroundPosition,
-        pageBackground: getComputedStyle(document.querySelector('main')).backgroundColor,
+        pageBackground: getComputedStyle(document.querySelector('.landing-home,[data-workplace-page],main')).backgroundColor,
         imageSources: [...el.querySelectorAll('img')].map(image => image.currentSrc || image.src),
       };
     })()`,
@@ -205,10 +206,11 @@ async function capture(send, baseUrl, spec) {
   if (value.rect.width < Math.min(spec.width - 40, 300) || value.rect.height < (spec.minHeight ?? 300)) {
     throw new Error(`${spec.name}: target geometry is unexpectedly small ${JSON.stringify(value.rect)}`);
   }
-  if (value.rect.y > value.headerHeight + 18 || value.rect.y + value.rect.height < 180) {
+  const bottom = value.rect.y + value.rect.height;
+  if (bottom < 180 || (value.rect.y > value.headerHeight + 18 && !(value.atBottom && bottom <= value.viewport[1] + 1))) {
     throw new Error(`${spec.name}: target did not scroll into the review viewport ${JSON.stringify(value.rect)}`);
   }
-  const expectedBackground = 'rgb(8, 11, 18)';
+  const expectedBackground = ['/', '/solutions', '/products', '/consultation'].includes(spec.route) ? 'rgb(255, 255, 255)' : 'rgb(8, 11, 18)';
   if (value.pageBackground !== expectedBackground) {
     throw new Error(`${spec.name}: expected ${expectedBackground}, received ${value.pageBackground}`);
   }
@@ -249,16 +251,16 @@ try {
   const { send, close } = await connect(debugPort);
   const specs = [
     // Capture the approved customer journey and retain the engineering review surfaces.
-    { name: "Product showcase desktop", route: "/", selector: "#product-overview", width: 1440, height: 900, minHeight: 300, file: "product-showcase-desktop.png" },
-    { name: "Product showcase iPhone", route: "/", selector: "#product-overview", width: 390, height: 844, mobile: true, minHeight: 300, file: "product-showcase-iphone.png" },
-    { name: "Technical bento desktop", route: "/", selector: ".wl-technical-bento", width: 1440, height: 900, minHeight: 200, file: "technical-bento-desktop.png" },
-    { name: "Technical bento iPhone", route: "/", selector: ".wl-technical-bento", width: 390, height: 844, mobile: true, minHeight: 200, file: "technical-bento-iphone.png" },
+    { name: "Booking workspace desktop", route: "/", selector: "#workspace", width: 1440, height: 900, minHeight: 300, file: "booking-workspace-desktop.png" },
+    { name: "Booking workspace iPhone", route: "/", selector: "#workspace", width: 390, height: 844, mobile: true, minHeight: 300, file: "booking-workspace-iphone.png" },
+    { name: "Product demos desktop", route: "/products", selector: "#applications", width: 1440, height: 900, minHeight: 200, file: "product-demos-desktop.png" },
+    { name: "Product demos iPhone", route: "/products", selector: "#applications", width: 390, height: 844, mobile: true, minHeight: 200, file: "product-demos-iphone.png" },
     { name: "Customer story desktop", route: "/", selector: "#story", width: 1440, height: 900, minHeight: 100, file: "customer-story-desktop.png" },
     { name: "Assurance desktop", route: "/assurance", selector: ".assurance-program", width: 1440, height: 900, file: "assurance-desktop.png" },
     { name: "Customer story iPhone", route: "/", selector: "#story", width: 390, height: 844, mobile: true, minHeight: 100, file: "customer-story-iphone.png" },
     { name: "Assurance iPhone", route: "/assurance", selector: ".assurance-program", width: 390, height: 844, mobile: true, file: "assurance-iphone.png" },
-    { name: "Homepage capabilities desktop", route: "/", selector: "#capabilities", width: 1440, height: 900, minHeight: 300, file: "homepage-capabilities-desktop.png" },
-    { name: "Homepage capabilities iPhone", route: "/", selector: "#capabilities", width: 390, height: 844, mobile: true, minHeight: 300, file: "homepage-capabilities-iphone.png" },
+    { name: "Solutions index desktop", route: "/solutions", selector: "#workflows", width: 1440, height: 900, minHeight: 300, file: "solutions-index-desktop.png" },
+    { name: "Solutions index iPhone", route: "/solutions", selector: "#workflows", width: 390, height: 844, mobile: true, minHeight: 300, file: "solutions-index-iphone.png" },
     { name: "Founder page desktop", route: "/founder", selector: ".editorial-masthead", width: 1440, height: 900, file: "founder-page-desktop.png" },
     { name: "Founder page iPhone", route: "/founder", selector: ".editorial-masthead", width: 390, height: 844, mobile: true, file: "founder-page-iphone.png" },
     { name: "Founder introduction desktop", route: "/founder", selector: ".founder-introduction", width: 1440, height: 900, file: "founder-introduction-desktop.png" },
@@ -267,8 +269,8 @@ try {
     { name: "Builds and experiments iPhone", route: "/research", selector: "#builds-and-experiments", width: 390, height: 844, mobile: true, file: "builds-experiments-iphone.png" },
     { name: "Research directory desktop", route: "/research", selector: ".research-directory", width: 1440, height: 900, file: "research-directory-desktop.png" },
     { name: "Research directory iPhone", route: "/research", selector: ".research-directory", width: 390, height: 844, mobile: true, file: "research-directory-iphone.png" },
-    { name: "Homepage call to action desktop", route: "/", selector: "#consultation", width: 1440, height: 900, minHeight: 200, file: "homepage-close-desktop.png" },
-    { name: "Homepage call to action iPhone", route: "/", selector: "#consultation", width: 390, height: 844, mobile: true, minHeight: 200, file: "homepage-close-iphone.png" },
+    { name: "Homepage call to action desktop", route: "/", selector: "#contact", width: 1440, height: 900, minHeight: 200, file: "homepage-close-desktop.png" },
+    { name: "Homepage call to action iPhone", route: "/", selector: "#contact", width: 390, height: 844, mobile: true, minHeight: 200, file: "homepage-close-iphone.png" },
     { name: "Solutions desktop", route: "/solutions", selector: ".editorial-masthead", width: 1440, height: 900, file: "solutions-desktop.png" },
     { name: "Solutions iPhone", route: "/solutions", selector: ".editorial-masthead", width: 390, height: 844, mobile: true, file: "solutions-iphone.png" },
     { name: "Infrastructure service desktop", route: "/capabilities/infrastructure", selector: ".customer-hero", width: 1440, height: 900, file: "infrastructure-desktop.png" },

@@ -31,16 +31,17 @@ export default function ProductOverview() {
             </h1>
             <p className="wl-product-tagline">Intelligence that leaves receipts.</p>
             <p className="wl-product-lead">
-              We build custom software and connect the systems your business
-              runs on, with clear permissions and a record your team can check.
+              JCEE WorldLab helps you set rules for what AI can do, check whether
+              an action went through, and recover when something goes wrong.
+              Start with one workflow in the systems your team already uses.
             </p>
             <div className="wl-product-actions">
-              <a href="/consultation?interest=evidence-engine" className="wl-product-primary">
-                Request a demo
+              <a href="/consultation" className="wl-product-primary">
+                Discuss your workflow
                 <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
               </a>
-              <a href="#story" className="wl-product-secondary">
-                Explore Evidence Engine
+              <a href="/experiences/evidence-engine" className="wl-product-secondary">
+                Explore the Evidence Engine demo
                 <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>

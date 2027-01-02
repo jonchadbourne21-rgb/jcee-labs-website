@@ -3,11 +3,12 @@ export default function CompanyPage() {
   return (
     <EditorialLayout
       current="company"
-      eyebrow="JCEE WorldLab / Dallas, Texas"
-      title="Built for accountable operations."
-      description="JCEE WorldLab is based in Dallas, Texas, and founded by Jonathan Matthew Chadbourne. We build software for AI-assisted operations where permissions, evidence, and human responsibility matter."
+      workplaceScene="about"
+      eyebrow="Vydrall / Dallas, Texas"
+      title="Built for the people who answer for the work."
+      description="Vydrall is the software brand of JCEE WorldLab, founded by Jonathan Matthew Chadbourne in Dallas, Texas. We build software for AI-assisted operations where permissions, evidence, and human responsibility matter."
     >
-      <section className="editorial-section editorial-section-muted">
+      <section className="editorial-section editorial-section-muted" data-page-section="about-principles">
         <p className="editorial-kicker">FOUNDER</p>
         <h2>Jonathan Matthew Chadbourne</h2>
         <p className="editorial-intro">
@@ -79,7 +80,7 @@ export default function CompanyPage() {
         </a>
       </section>
       <section className="editorial-section editorial-section-dark">
-        <h2>Work with JCEE WorldLab.</h2>
+        <h2>Work with Vydrall.</h2>
         <p>
           Bring us one workflow you want to improve. The first conversation is
           free; paid work follows an agreed scope.

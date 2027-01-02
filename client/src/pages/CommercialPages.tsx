@@ -2,19 +2,19 @@ import EditorialLayout from "@/components/EditorialLayout";
 import { WdsShowcase, WdsShowcaseGrid, WdsMetric } from "@/components/WdsComponents";
 
 export function ProductsPage() {
-  return <EditorialLayout current="products" eyebrow="Products / Technology"
-    title="Inventing technology. Engineering solutions."
+  return <EditorialLayout current="products" workplaceScene="products" eyebrow="Products"
+    title="See the software in action."
     description="Explore the software behind reviewable automation and the practical applications we are building with it.">
-    <section className="editorial-section" id="applications">
+    <section className="editorial-section" id="applications" data-page-section="product-demos">
       <p className="editorial-kicker">APPLICATIONS / EXPLORE THE SOFTWARE</p>
-      <h2>See the work, not just the idea.</h2>
+      <h2>Two ways to see an outcome for yourself.</h2>
       <WdsShowcaseGrid>
-        <WdsShowcase kicker="FLAGSHIP / SYNTHETIC PROTOTYPE" title="WorldLab Industrial — Order Intelligence" description="Compare structured order records and review missing, duplicate or mismatched orders. Walk through mock permission and recovery." href="/experiences/order-intelligence" label="Try the sample walkthrough" />
+        <WdsShowcase kicker="FLAGSHIP / SYNTHETIC PROTOTYPE" title="Order Intelligence" description="Compare structured order records and review missing, duplicate or mismatched orders. Walk through mock permission and recovery." href="/experiences/order-intelligence" label="Try the sample walkthrough" />
         <WdsShowcase kicker="INTERFACE STUDY" title="Evidence Engine" description="Explore a local review workspace for requested actions, permission and recorded outcomes. Fictional records only." href="/experiences/evidence-engine" label="Explore the interface" />
         <WdsShowcase kicker="RESEARCH / ROBOTICS" title="ARTLE Minds" description="Explore the documented simulation and robotics research program." href="/research/artle-minds" label="See research" />
       </WdsShowcaseGrid>
     </section>
-    <section className="editorial-section editorial-section-muted" id="foundations">
+    <section className="editorial-section editorial-section-muted" id="foundations" data-page-section="product-foundations">
       <p className="editorial-kicker">TECHNOLOGY FOUNDATIONS</p><h2>Engineering the path from request to result.</h2>
       <WdsShowcaseGrid>
         <WdsShowcase kicker="EXECUTION LANGUAGE" title="VOW" description="Execution and recovery mechanisms with documented scope and limitations." href="/vow" label="Explore VOW" />
@@ -29,7 +29,7 @@ export function ProductsPage() {
 }
 
 export function EngineeringServicesPage() {
-  return <EditorialLayout current="services" eyebrow="Engineering services / Build with WorldLab"
+  return <EditorialLayout current="services" eyebrow="Engineering services / Build with Vydrall"
     title="From a business problem to software your team can use."
     description="Custom application engineering, systems integration and workflow assurance. Start with one defined process, agree what success means, then build and test it.">
     <section className="editorial-section">
@@ -53,10 +53,10 @@ export function EngineeringServicesPage() {
 }
 
 export function OurWorkPage() {
-  return <EditorialLayout current="work" eyebrow="Our work / Engineering portfolio"
-    title="Working software. Recorded results."
+  return <EditorialLayout current="work" workplaceScene="work" eyebrow="Our Work"
+    title="See what we built and how we tested it."
     description="Explore our application prototypes, interactive studies and engineering research. Each example distinguishes what was built, tested and still needs qualification.">
-    <section className="editorial-section" id="industrial-case">
+    <section className="editorial-section" id="industrial-case" data-page-section="work-case">
       <p className="editorial-kicker">FLAGSHIP / ORDER INTELLIGENCE / DECEMBER 11, 2026</p>
       <h2>Order review and recovery in a bounded synthetic application.</h2>
       <p>The prototype checks the original seven-field order contract, records a mock permission decision, simulates submission and reads the mock target before reporting the outcome. The website presents a replay of selected source-run results.</p>

@@ -116,7 +116,7 @@ const inspect = `(() => {
     colorScheme: getComputedStyle(app).colorScheme,
     canvas: getComputedStyle(app).backgroundColor,
     panel: style('.je-records-panel').backgroundColor,
-    primaryText: style('h1').color,
+    primaryText: style('.je-title-row h2').color,
     sectionText: style('.je-feature-copy h2 > span').color,
     modePressed: app.querySelector('.je-theme-toggle').getAttribute('aria-pressed'),
     globalTheme: document.documentElement.className,
@@ -131,7 +131,7 @@ const inspect = `(() => {
     toggle: rect(app.querySelector('.je-theme-toggle')),
     dataFont: style('.je-record-id').fontFamily,
     bodyFont: style('.je-subtitle').fontFamily,
-    headingFont: style('h1').fontFamily,
+    headingFont: style('.je-title-row h2').fontFamily,
     labels: app.textContent,
   };
 })()`;
@@ -523,15 +523,17 @@ try {
   );
 
   await navigate(client.send, baseUrl, "/");
-  const marketing = await evaluate(
-    client.send,
-    "({surface:getComputedStyle(document.querySelector('.worldlab-home')).backgroundColor,heading:getComputedStyle(document.querySelector('#product-overview-title')).fontSize})"
-  );
-  assert.equal(marketing.surface, "rgb(8, 11, 18)");
-  assert.equal(marketing.heading, "48px");
-  scenarios.push(
-    "stored Light product preference leaves narrow marketing surface and hero size unchanged"
-  );
+  const readMarketing = () => evaluate(client.send, `({
+    surface: getComputedStyle(document.querySelector('.landing-home')).backgroundColor,
+    headingSize: getComputedStyle(document.querySelector('#landing-title')).fontSize,
+    layout: document.querySelector('.landing-home').dataset.wdsMode
+  })`);
+  const marketingLight = await readMarketing();
+  await evaluate(client.send, "localStorage.setItem('jcee-product-theme', 'dark')");
+  await navigate(client.send, baseUrl, "/");
+  assert.deepEqual(await readMarketing(), marketingLight);
+  assert.equal(marketingLight.layout, "Light");
+  scenarios.push("stored product theme leaves the narrow marketing page unchanged");
   assert.deepEqual(client.runtimeErrors, []);
   assert.deepEqual(client.networkFailures, []);
   console.log(

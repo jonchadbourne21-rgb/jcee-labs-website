@@ -19,8 +19,8 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
   it("registers lazy routes and metadata without eager-loading the homepage", () => {
     for (const route of ["/experiences/signal-forge","/experiences/evidence-engine"]) {
       expect(routes.filter(x => x === route)).toHaveLength(1);
-      expect(metadata[route].title).toContain("JCEE WorldLab");
-      expect(home).toContain('<BrandFooter');
+      expect(metadata[route].title).toContain(route.endsWith("evidence-engine") ? "Vydrall" : "JCEE WorldLab");
+      expect(home).toContain('className="landing-footer"');
     }
     expect(app).toContain('lazy(() => import("./pages/SignalForgePage"))');
     expect(app).toContain('lazy(() => import("./pages/EvidenceEnginePage"))');
@@ -38,12 +38,15 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
     expect(sitemap).toContain('/experiences/evidence-engine');
   });
   it("preserves correct website chrome and primary H1 within each prototype", () => {
-    for (const s of [forgePage,enginePage]) {
-      expect(s).toContain("<CoreHeader");
-      expect(s).toContain('id="page-content" tabIndex={-1}');
-      expect(s).toContain("<BrandFooter");
-      expect(s).toContain("usePageSeo");
+    for (const page of [forgePage, enginePage]) {
+      expect(page).toContain("<CoreHeader");
+      expect(page).toContain('id="page-content" tabIndex={-1}');
+      expect(page).toContain("<BrandFooter");
     }
+    expect(forgePage).toContain("usePageSeo");
+    expect(enginePage).toContain("usePageSeo");
+    expect(enginePage).toContain('data-workplace-scene="evidence"');
+    expect(enginePage.indexOf("editorial-page buyer-editorial-page")).toBeLessThan(enginePage.indexOf("evidence-workspace"));
     expect(forge).toContain('id="sf-title"');
     expect(engine).toContain("Know what happened.");
   });
@@ -80,6 +83,6 @@ describe("MagicPath concepts are isolated, bounded public experiences", () => {
     expect(footerVisual).toContain("href === '/research#builds-and-experiments'");
     expect(footerVisual).toContain("href === '/experiences/signal-forge').length,0");
     expect(footerVisual).toContain("href === '/experiences/evidence-engine'");
-    expect(footerVisual).toContain("brand must span the navigation grid");
+    expect(footerVisual).toContain("brand must fit within the navigation grid");
   });
 });

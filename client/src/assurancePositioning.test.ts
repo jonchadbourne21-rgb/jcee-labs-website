@@ -26,8 +26,8 @@ describe("buyer-readable public positioning with Assurance Playbook control", ()
   it("leads with the customer workflow and a concrete inquiry", () => {
     expect(plain(product)).toContain("Intelligence that leaves receipts.");
     expect(home).not.toContain('id="orbital-study"');
-    expect(home.indexOf("<ProductOverview />")).toBeLessThan(home.indexOf('id="story"'));
-    expect(home).toContain('href="/consultation?interest=evidence-engine"');
+    expect(home.indexOf('id="workspace"')).toBeLessThan(home.indexOf('id="story"'));
+    expect(home).toContain('href="/consultation"');
     expect(product).toContain('href="/solutions#build"');
     expect(home).not.toContain("JCEE Distribution");
   });
@@ -35,16 +35,16 @@ describe("buyer-readable public positioning with Assurance Playbook control", ()
     const replay = readFileSync(path.resolve(import.meta.dirname, "components", "ReceiptReplay.tsx"), "utf8");
     expect(replay).toContain('data-demo="illustrative"');
     expect(replay).toContain("NOT A LIVE RECEIPT");
-    expect(plain(home)).toContain("Integrations are tested for your workflow before production use.");
-    expect(plain(home)).toContain("Our published tests cover specific configurations.");
+    expect(plain(home)).toContain("Integrations require testing for the agreed workflow before production use.");
+    expect(plain(home)).toContain("Try a fictional booking request");
   });
   it("keeps implementation scoped and public evidence reachable", () => {
-    expect(plain(home)).toContain("paid work follows an agreed scope");
+    expect(plain(home)).toContain("agree the scope before any paid work begins");
     expect(home).toContain('href="/registry"');
     expect(plain(product)).toContain("written findings, acceptance criteria, and a practical next-step plan");
   });
   it("presents the offer, capabilities, problem, customer uses and inquiry in order", () => {
-    const tokens = ["<ProductOverview />", "<CapabilityCatalog />", 'id="story"', 'id="fit"', 'id="consultation"', 'id="evidence"'];
+    const tokens = ['id="workspace"', 'id="story"', 'id="solutions"', 'id="evidence"', 'id="about"', 'id="consultation"'];
     const positions = tokens.map(token => home.indexOf(token));
     for (const position of positions) expect(position).toBeGreaterThan(-1);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));

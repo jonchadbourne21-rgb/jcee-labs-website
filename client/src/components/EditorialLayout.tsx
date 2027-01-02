@@ -1,7 +1,9 @@
 import routeMetadata from "@/content/routeMetadata.json";
 import type { ReactNode } from "react";
 import BrandFooter from "./BrandFooter";
+import "./buyer-page-layout.css";
 import SignaturePanel from "./SignaturePanel";
+import WorkplacePhoto, { type WorkplaceScene } from "./WorkplacePhoto";
 import CoreHeader, { type CoreHeaderCurrent } from "./CoreHeader";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
@@ -11,15 +13,18 @@ export default function EditorialLayout({
   eyebrow,
   description,
   current,
+  workplaceScene,
   children,
 }: {
   title: string;
   eyebrow: string;
   description: string;
   current: CoreHeaderCurrent;
+  workplaceScene?: WorkplaceScene;
   children: ReactNode;
 }) {
   const [location] = useLocation();
+  const buyerPage = ["solutions", "products", "work", "company"].includes(current);
   useEffect(() => {
     const route =
       location
@@ -28,7 +33,7 @@ export default function EditorialLayout({
     const meta = (
       routeMetadata as Record<string, { title: string; description: string }>
     )[route];
-    document.title = meta?.title || `${title} — JCEE WorldLab`;
+    document.title = meta?.title || `${title} — Vydrall`;
     const seoDescription = meta?.description || description;
     document
       .querySelector('meta[name="description"]')
@@ -56,16 +61,22 @@ export default function EditorialLayout({
       ?.setAttribute("content", canonical);
   }, [title, description, location]);
   return (
-    <main className="editorial-page" data-worldlab-section={current} id="top">
+    <main className={buyerPage ? "editorial-page buyer-editorial-page" : "editorial-page"} data-worldlab-section={current} data-workplace-page={workplaceScene} id="top">
       <CoreHeader current={current} />
       <div id="page-content" tabIndex={-1}>
-        <header className="editorial-masthead" data-long-title={title.length > 80 || undefined}>
+        <header className={workplaceScene ? "editorial-masthead workplace-masthead" : "editorial-masthead"} data-long-title={title.length > 80 || undefined} data-workplace-scene={workplaceScene}>
           <div className="editorial-hero-copy">
             <p className="editorial-kicker">{eyebrow}</p>
             <h1>{title}</h1>
             <p className="editorial-deck">{description}</p>
           </div>
-          <SignaturePanel className="editorial-hero-art" label={eyebrow} seedKey={title} />
+          {workplaceScene && (
+            <div>
+              <WorkplacePhoto scene={workplaceScene} />
+              {workplaceScene === "about" && <p className="workplace-caption">Illustrative workplace photography</p>}
+            </div>
+          )}
+          {!buyerPage && !workplaceScene && <SignaturePanel className="editorial-hero-art" label={eyebrow} seedKey={title} />}
         </header>
         {children}
       </div>

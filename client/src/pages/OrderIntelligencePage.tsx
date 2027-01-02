@@ -16,10 +16,10 @@ export default function OrderIntelligencePage() {
     const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
     const a=document.createElement("a"); a.href=url; a.download="order-intelligence-sample-replay.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  return <EditorialLayout current="solutions" eyebrow="WorldLab Industrial / Interactive walkthrough"
+  return <EditorialLayout current="products" workplaceScene="orders" eyebrow="Interactive walkthrough"
     title="Order Intelligence"
-    description="See why checking the target matters. Follow a sample order from preparation and mock permission through a simulated submission and review.">
-    <section className="editorial-section" id="walkthrough">
+    description="Compare what a team ordered with what its system recorded. Replay a missing reply or a mismatch to see when the team can move forward.">
+    <section className="editorial-section demo-workbench demo-workbench-orders" id="walkthrough">
       <div className="je-app oi-replay" data-wds-theme={theme} aria-label="Order Intelligence sample replay">
         <div className="oi-head"><div><p className="oi-kicker">ORDER INTELLIGENCE / SYNTHETIC WALKTHROUGH</p><h2>Review the outcome.</h2></div><WdsAction type="button" onClick={toggleTheme} aria-pressed={theme==="light"}>{theme==="light"?"Dark theme":"Light theme"}</WdsAction></div>
         <p className="oi-boundary">Replay of selected results from our tested synthetic prototype. The browser does not execute the private runtime, create real permission, connect to an ERP, or perform an external action.</p>

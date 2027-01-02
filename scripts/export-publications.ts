@@ -102,6 +102,17 @@ const routeMetadata: Record<
   },
 };
 Object.assign(routeMetadata, pageSeo);
+
+// The buyer pages use the Vydrall brand. Historical research keeps its attribution.
+for (const route of ["/", "/solutions", "/products", "/work", "/company",
+  "/consultation", "/experiences/evidence-engine", "/experiences/order-intelligence"]) {
+  const page = routeMetadata[route];
+  page.title = page.title.replaceAll("JCEE WorldLab", "Vydrall");
+  page.description = page.description
+    .replaceAll("JCEE WorldLab", "Vydrall")
+    .replaceAll("WorldLab's software", "Vydrall’s software");
+}
+
 for (const p of publications)
   routeMetadata[publicationHref(p)] = {
     title: `${p.title} — JCEE WorldLab`,

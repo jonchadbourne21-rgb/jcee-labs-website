@@ -1,0 +1,271 @@
+.workplace-photo {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #e8ecee;
+  isolation: isolate;
+}
+
+.workplace-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-position, center);
+  filter: saturate(.84);
+}
+
+.workplace-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--photo-tint, transparent);
+  pointer-events: none;
+}
+
+.landing-home .landing-workspace-stage {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(36px, 5vw, 70px);
+  padding-top: clamp(160px, 22vw, 285px);
+}
+
+.landing-workspace-stage .workplace-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(305px, 44vw, 540px);
+  border-radius: 24px;
+  --photo-position: 54% 32%;
+  --photo-tint: linear-gradient(180deg, transparent 32%, rgb(28 42 63 / 32%));
+  z-index: -1;
+}
+
+.landing-home .landing-workspace-stage .landing-hero-product {
+  width: min(1060px, calc(100% - 64px));
+  margin-top: 0;
+}
+
+#root .buyer-editorial-page .editorial-masthead.workplace-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 104px);
+  max-width: 1440px;
+  padding-block: clamp(48px, 6vw, 96px);
+  text-align: start;
+  background: #fff;
+}
+
+#root .buyer-editorial-page .workplace-masthead :is(h1, .editorial-deck) {
+  margin-inline: 0;
+}
+
+#root .buyer-editorial-page .workplace-masthead h1 {
+  font-size: clamp(2.4rem, 4.7vw, 4.75rem);
+}
+
+.workplace-masthead .workplace-photo {
+  aspect-ratio: 5 / 4;
+  border-radius: 22px;
+}
+
+.workplace-photo[data-scene="solutions"] {
+  --photo-position: 50% 41%;
+  --photo-tint: linear-gradient(155deg, rgb(36 88 123 / 10%), transparent 65%);
+}
+
+.workplace-photo[data-scene="products"] {
+  --photo-position: 59% 44%;
+  --photo-tint: linear-gradient(5deg, rgb(38 67 88 / 15%), transparent 60%);
+}
+
+.workplace-photo[data-scene="work"] {
+  --photo-position: 49% 50%;
+  --photo-tint: linear-gradient(120deg, rgb(75 43 19 / 14%), transparent 70%);
+}
+
+.workplace-photo[data-scene="about"] {
+  --photo-position: 24% 45%;
+  --photo-tint: linear-gradient(5deg, rgb(33 69 63 / 11%), transparent 65%);
+}
+
+.workplace-photo[data-scene="contact"] {
+  --photo-position: 51% 45%;
+  --photo-tint: linear-gradient(10deg, rgb(29 54 81 / 18%), transparent 65%);
+  aspect-ratio: 16 / 8;
+  border-radius: 18px;
+  margin-top: 26px;
+}
+
+.workplace-caption {
+  color: #536174;
+  font-size: .8125rem;
+  margin: 10px 0 0;
+}
+
+@media (max-width: 760px) {
+  .landing-home .landing-workspace-stage {
+    padding-top: clamp(118px, 26vw, 170px);
+  }
+
+  .landing-workspace-stage .workplace-photo {
+    height: clamp(250px, 60vw, 345px);
+    border-radius: 16px;
+    --photo-position: 51% 28%;
+  }
+
+  .landing-home .landing-workspace-stage .landing-hero-product {
+    width: calc(100% - 18px);
+  }
+
+  #root .buyer-editorial-page .editorial-masthead.workplace-masthead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-block: 46px 32px;
+  }
+
+  .workplace-masthead .workplace-photo {
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 761px) {
+  #root .buyer-editorial-page .workplace-masthead[data-workplace-scene="work"] .editorial-hero-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #root .buyer-editorial-page .workplace-masthead[data-workplace-scene="work"] > :last-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .workplace-masthead .workplace-photo[data-scene="products"] {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Keep the white editorial frame consistent while matching the subject on each page. */
+.workplace-masthead[data-workplace-scene] {
+  --scene-edge: #a6b9c8;
+}
+.workplace-masthead[data-workplace-scene] .editorial-hero-copy::before {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin-bottom: 20px;
+  border-radius: 3px;
+  background: var(--scene-edge);
+}
+.workplace-masthead[data-workplace-scene="solutions"] { --scene-edge: #507c99; }
+.workplace-masthead[data-workplace-scene="products"] { --scene-edge: #666893; }
+.workplace-masthead[data-workplace-scene="work"] { --scene-edge: #99684c; }
+.workplace-masthead[data-workplace-scene="about"] { --scene-edge: #4e7466; }
+.workplace-masthead[data-workplace-scene="evidence"] { --scene-edge: #417b79; }
+.workplace-masthead[data-workplace-scene="orders"] { --scene-edge: #9a6444; }
+.workplace-masthead .workplace-photo[data-scene="evidence"] {
+  aspect-ratio: 16 / 10;
+  --photo-position: 64% 47%;
+  --photo-tint: linear-gradient(135deg, transparent 45%, rgb(10 65 62 / 22%));
+}
+.workplace-masthead .workplace-photo[data-scene="orders"] {
+  aspect-ratio: 16 / 10;
+  --photo-position: 34% 42%;
+  --photo-tint: linear-gradient(20deg, rgb(104 69 33 / 24%), transparent 75%);
+}
+
+#root .buyer-editorial-page [data-page-section="solution-assessment"] { background: #f1f6fa; }
+#root .buyer-editorial-page [data-page-section="product-demos"] { background: #f4f3f9; }
+#root .buyer-editorial-page [data-page-section="product-foundations"] { background: #f8f9fb; }
+#root .buyer-editorial-page [data-page-section="work-case"] { background: #f9f4ee; }
+#root .buyer-editorial-page [data-page-section="about-principles"] { background: #eff5f1; }
+#root .preview-consultation-entry .preview-call-process { border-inline-start: 3px solid #adc2ce; padding-inline-start: 18px; }
+
+#root :is(.buyer-editorial-page, .evidence-demo-frame) .demo-workbench {
+  max-width: none;
+  background: var(--workbench-wash);
+  padding-inline: max(clamp(12px, 2.5vw, 36px), calc((100% - 1440px) / 2));
+}
+.demo-workbench-evidence { --workbench-wash: #edf5f4; }
+.demo-workbench-orders { --workbench-wash: #f8f1eb; }
+.demo-workbench .worldlab-experience-page {
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #bfd1d5;
+  border-radius: 18px;
+  box-shadow: 0 28px 52px -38px rgb(35 60 71 / 55%);
+}
+.demo-workbench .oi-replay { box-shadow: 0 28px 52px -38px rgb(78 58 40 / 48%); }
+
+.landing-workspace-backplate {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: calc(clamp(160px, 22vw, 285px) - 12px);
+  left: 50%;
+  width: min(1090px, calc(100% - 36px));
+  height: clamp(140px, 35vw, 405px);
+  transform: translateX(-50%) perspective(1250px) rotateX(5deg);
+  border: 1px solid rgb(255 255 255 / 71%);
+  border-radius: 23px;
+  background: linear-gradient(150deg, rgb(240 247 255 / 52%), rgb(212 228 243 / 16%));
+  box-shadow: 0 34px 46px -22px rgb(28 47 70 / 58%);
+}
+
+@media (max-width: 760px) {
+  .landing-workspace-backplate { top: calc(clamp(118px, 26vw, 170px) - 8px); width: calc(100% - 8px); border-radius: 16px; }
+  .workplace-masthead[data-workplace-scene] .editorial-hero-copy::before { margin-bottom: 14px; }
+}
+
+/* Use the buyer palette on the pages with photography. Research and
+   standalone application interfaces keep their own color tokens. */
+#root#root#root [data-workplace-page] {
+  --wl-bg: #fff;
+  --wl-ink: #172334;
+  --wl-muted: #44566b;
+  --wl-line: #dce5eb;
+  --worldlab-surface: #f1f5f8;
+  --worldlab-bronze: #305d83;
+  --wl-green: #b9d8f2;
+  --jcee-paper: var(--wl-bg);
+  --jcee-ink: var(--wl-ink);
+  --jcee-muted: var(--wl-muted);
+  --jcee-line: var(--wl-line);
+  --jcee-blue: var(--worldlab-bronze);
+  --jcee-navy: var(--worldlab-bronze);
+  --pv-bg: var(--wl-bg);
+  --pv-surface: var(--worldlab-surface);
+  --pv-panel: var(--worldlab-surface);
+  --pv-line: var(--wl-line);
+  --pv-text: var(--wl-ink);
+  --pv-muted: var(--wl-muted);
+  --pv-link: var(--worldlab-bronze);
+  background: var(--wl-bg) !important;
+  color: var(--wl-ink);
+  color-scheme: light;
+}
+
+#root#root#root [data-workplace-page] :is(.site-header,.brand-footer) {
+  background: var(--wl-bg) !important;
+  color: var(--wl-ink);
+}
+
+#root#root#root [data-workplace-page] :is(.editorial-masthead,.preview-consultation-entry) {
+  color-scheme: light;
+}
+
+#root#root#root [data-workplace-page] .site-header .mobile-nav a:hover {
+  color: var(--wl-ink) !important;
+  background: var(--worldlab-surface);
+}
+
+#root#root#root [data-workplace-page] :is(.preview-consult-intro,.preview-consult-form) :is(.preview-deck,.preview-form-note,.preview-panel-top) {
+  color: var(--wl-muted);
+}
+
+#root#root#root#root .demo-workbench-orders .oi-replay :is(h2,h3) {
+  color: var(--wds-color-text-primary) !important;
+}

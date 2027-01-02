@@ -1,0 +1,38 @@
+#root .site-header .vydrall-wordmark {
+  width: auto;
+  min-width: 0;
+  background: none !important;
+  color: #172334;
+  font-weight: 700;
+}
+
+#root .site-header .vydrall-wordmark::before,
+#root .site-header .vydrall-wordmark::after {
+  content: none !important;
+}
+
+.vydrall-footer-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.vydrall-receipt-mark {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: invert(1) contrast(1.15);
+  mix-blend-mode: multiply;
+}
+
+#root .site-header .vydrall-wordmark,
+.vydrall-footer-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vydrall-wordmark .vydrall-receipt-mark,
+.air-inbox .vydrall-receipt-mark {
+  width: 32px;
+  height: 32px;
+}

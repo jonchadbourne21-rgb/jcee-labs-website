@@ -21,12 +21,12 @@ const protectedProgramPages = [
 
 describe("homepage enterprise contract", () => {
   it("leads with controlled AI work and keeps Infrastructure availability bounded", () => {
-    expect(homeSource).toContain("<ProductOverview />");
+    expect(homeSource).toContain("<WorkflowInbox stage={1} />");
     expect(homeSource).not.toContain('id="orbital-study"');
     expect(productSource).toContain("Put AI to work.");
     expect(productSource).toContain("Build around your business");
     expect(productSource).toContain("DESIGN PARTNERSHIPS");
-    expect(homeSource).toContain("Our published tests cover specific configurations.");
+    expect(homeSource).toContain("Integrations require testing for the agreed workflow before production use.");
     expect(homeSource).not.toContain("JCEE Distribution");
     expect(productSource).toContain("Workflow Assurance");
   });

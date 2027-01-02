@@ -1,4 +1,3 @@
-import AnimatedBrandLogo from "./AnimatedBrandLogo";
 import HexWaveField from "./HexWaveField";
 import "./signature-panel.css";
 type BrandFooterProps = {
@@ -20,7 +19,7 @@ export default function BrandFooter({
       <div className="brand-footer-links">
         <div>
           <span>COMPANY</span>
-          <a href="/company">JCEE WorldLab</a>
+          <a href="/company">About Vydrall</a>
           <a href="/founder">Meet the founder</a>
           <a href="/charter" id="charter">
             Charter
@@ -56,7 +55,7 @@ export default function BrandFooter({
         <div>
           <span>ENGINEERING &amp; CONTACT</span>
           <a href="/services">Engineering Services</a>
-          <a href="/partners">Partner with JCEE WorldLab</a>
+          <a href="/partners">Partner with Vydrall</a>
           <a href="/partners/enterprise">Enterprise pathway</a>
           <a href="/partners/research">Research pathway</a>
           <a href="mailto:sales@jceelabs.com">sales@jceelabs.com ↗</a>
@@ -67,7 +66,7 @@ export default function BrandFooter({
 
       <div className="brand-footer-top brand-footer-bottom-identity">
         <div>
-          <AnimatedBrandLogo />
+          <a href="/" className="vydrall-footer-name"><img className="vydrall-receipt-mark" src="/brand/vydrall-receipt-profile.png" width="40" height="40" alt="" /><span>Vydrall</span></a>
           <a className="footer-founder" href="/founder">
             Founded by Jonathan Matthew Chadbourne ↗
           </a>

@@ -1,35 +1,66 @@
+import { ArrowDownRight, ArrowUpRight, BookOpenCheck, ClipboardCheck, GitCompareArrows, History, RotateCcw, ScanSearch, ShieldCheck, UserRoundCheck } from "lucide-react";
 import EditorialLayout from "@/components/EditorialLayout";
 
-const workflows = [
-  ["Order integrity", "A purchase order and the entered order disagree.", "Compare structured order records, flag missing or duplicate entries, and keep the details a person needs to resolve the discrepancy."],
-  ["Pricing & approval workflows", "A requested discount or credit needs the right approval.", "Build explicit approval rules into the action path, with a review step for exceptions and a record of the decision."],
-  ["System handoffs & recovery", "An API times out after a change may have happened.", "Check the outcome before retrying. Build recovery around the connected system’s lookup and duplicate-prevention behavior, and escalate unresolved cases."],
-  ["IT & service operations", "A change spans several tools and teams.", "Connect the request, permission, execution, and observed result so your team can investigate from one coherent record."],
-];
+import { buyerSolutionGroups } from "@/content/buyerSolutions";
+import "./buyer-solutions.css";
+
+const solutionIcons = {
+  "agent-governance": ShieldCheck,
+  "human-approval": UserRoundCheck,
+  "agent-authorization": ClipboardCheck,
+  "recovery-audit": History,
+  "durable-execution": RotateCcw,
+  "agent-testing": ScanSearch,
+  "order-reconciliation": GitCompareArrows,
+  "knowledge-governance": BookOpenCheck,
+};
 
 export default function SolutionsPage() {
-  return <EditorialLayout current="solutions" eyebrow="Solutions / Software for real operations"
-    title="Make your systems work together. Keep your team in control."
-    description="Custom software, workflow integration, and practical controls for business automation. We help operations and IT teams turn a costly handoff into a process they can run, review, and improve.">
-    <section className="editorial-section">
-      <div className="customer-actions">
-        <a className="editorial-button" href="/consultation">Discuss your workflow ↗</a>
-        <a className="editorial-text-link" href="#design-partners">Explore design partnerships ↓</a>
-      </div>
-      <p className="editorial-kicker">FLAGSHIP INDUSTRY SOLUTION / INDUSTRIAL DISTRIBUTION</p>
-      <h2>WorldLab Industrial: Order Intelligence.</h2>
-      <p>Check purchase orders against entered records, review discrepancies, and understand what remains unresolved. Explore our synthetic workflow before discussing a read-only evaluation of your process.</p>
-      <div className="editorial-actions"><a className="editorial-button" href="/experiences/order-intelligence">Try the sample walkthrough →</a><a className="editorial-text-link" href="/solutions/distribution">See the industrial solution →</a></div>
-      <p>You can start with one workflow alongside your existing ERP, CRM, or service desk. We scope the connections and controls your team needs, then build and test the agreed solution.</p>
+  return <EditorialLayout current="solutions" workplaceScene="solutions" eyebrow="Solutions"
+    title="Make the handoff easier to trust."
+    description="Start with the work your team has to chase down. A booking without a reply, an approval caught between apps, or records that disagree. See where Vydrall can help.">
+    <section className="editorial-section" id="workflows" aria-labelledby="solution-categories">
+      <h2 id="solution-categories">Choose the problem you need to solve</h2>
+      <nav className="buyer-solution-index" aria-label="All eight Solutions">
+        {buyerSolutionGroups.flatMap(group => [...group.categories]).map(category => {
+          const Icon = solutionIcons[category.id];
+          return <a key={category.id} href={`#${category.id}`}>
+            <Icon size={20} aria-hidden="true" />
+            <span>{category.title}</span>
+            <ArrowDownRight size={16} aria-hidden="true" />
+          </a>;
+        })}
+      </nav>
+      {buyerSolutionGroups.map(group => (
+        <section className="buyer-solution-group" key={group.title}>
+          <h3>{group.title}</h3>
+          {group.categories.map(category => {
+            const Icon = solutionIcons[category.id];
+            return (
+              <article className="buyer-solution-card" id={category.id} key={category.id} aria-labelledby={`${category.id}-title`}>
+                <div className="buyer-solution-copy">
+                  <h4 id={`${category.id}-title`}>{category.title}</h4>
+                  <p className="buyer-solution-headline">{category.example.headline}</p>
+                  <p>{category.description}</p>
+                  <a className="editorial-text-link" href={category.href}>{category.label} <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  {category.id === "order-reconciliation" && (
+                    <p><a className="editorial-text-link" href="/solutions/distribution">Explore a read-only evaluation</a></p>
+                  )}
+                </div>
+                <div className="buyer-solution-example">
+                  <div className="buyer-solution-example-label"><Icon size={20} aria-hidden="true" /> Workflow example</div>
+                  <p>{category.example.case}</p>
+                  <dl>{category.example.facts.map(([label, value]) => (
+                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                  ))}</dl>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      ))}
     </section>
-    <section className="editorial-section editorial-section-muted" id="workflows">
-      <p className="editorial-kicker">Where we can help</p>
-      <h2>Less uncertainty between request and result.</h2>
-      <div className="resource-grid">{workflows.map(([title, problem, response]) => <article className="resource-card" key={title}><h3>{title}</h3><p><strong>{problem}</strong></p><p>{response}</p></article>)}</div>
-      <p>These are workflows we can scope and engineer. The exact integrations, policies, and supported failure cases are defined for each engagement.</p>
-      <a className="editorial-text-link" href="/solutions/distribution">Explore industrial distribution →</a>
-    </section>
-    <section className="editorial-section" id="assessment">
+    <section className="editorial-section" id="assessment" data-page-section="solution-assessment">
       <p className="editorial-kicker">01 / Workflow Assurance Assessment</p>
       <h2>Know what to fix—and what to build.</h2>
       <p>Choose one important workflow: quote-to-order, order review, an internal approval, or a multi-system change. We examine the handoffs, permissions, exception handling, and recovery behavior.</p>
@@ -53,7 +84,7 @@ export default function SolutionsPage() {
     <section className="editorial-section" id="design-partners">
       <p className="editorial-kicker">03 / Design partner access</p>
       <h2>Your real workflow. Our next build. A shared measure of success.</h2>
-      <p>We’re inviting operations and IT teams—including industrial distributors—to shape focused pilots with us. Bring a costly exception, a difficult handoff, or an automation project that needs stronger control.</p>
+      <p>We’re inviting automation agencies, software teams, and operations teams to shape focused pilots with us. Bring a costly exception, a difficult handoff, or an automation project that needs stronger control.</p>
       <ol className="growth-sequence">
         <li><span>01</span><h3>Choose the workflow</h3><p>Agree the data route, responsibilities, pilot boundaries, and measures that matter to your team.</p></li>
         <li><span>02</span><h3>Observe alongside it</h3><p>Where suitable, start in shadow mode: inspect approved data and produce comparison or action records without permission to change production records.</p></li>
@@ -63,10 +94,9 @@ export default function SolutionsPage() {
       <a className="editorial-button" href="/consultation">Discuss your workflow ↗</a>
     </section>
     <section className="editorial-section editorial-section-muted">
-      <p className="editorial-kicker">Engineering behind the offer</p>
-      <h2>Built on software you can examine.</h2>
-      <p>Our work includes built action controls, recovery, order comparison, and reviewable records. Every customer integration is tested against your own requirements before production use.</p>
-      <a className="editorial-text-link" href="/technology/engineering-log#current-integration">Explore the software and recorded results →</a>
+      <h2>Start with one workflow.</h2>
+      <p>We’ll map your systems and approval steps, identify where actions can fail or become hard to verify, and give you a written plan with acceptance criteria your team can use.</p>
+      <a className="editorial-button" href="#assessment">See what the assessment includes</a>
     </section>
   </EditorialLayout>;
 }

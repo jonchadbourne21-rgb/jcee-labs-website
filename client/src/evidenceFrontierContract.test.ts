@@ -71,11 +71,11 @@ describe("October evidence and infrastructure claim boundaries", () => {
 
   it("preserves the commercial buyer journey and responsive mobile evidence panels", () => {
     expect(read("components/ProductOverview.tsx")).toContain('id="engage"');
-    const offer = home.indexOf("<ProductOverview />");
+    const offer = home.indexOf('id="workspace"');
     const evidence = home.indexOf('id="evidence-frontier"');
     expect(offer).toBeGreaterThan(-1);
     expect(evidence).toBeGreaterThan(offer);
-    expect(home.replace(/\s+/g, " ")).toContain("Our published tests cover specific configurations.");
+    expect(home.replace(/\s+/g, " ")).toContain("Integrations require testing for the agreed workflow before production use.");
     expect(css).toContain("@media (max-width: 700px)");
     expect(css).toContain(".physical-program-grid");
     expect(css).toContain(".infra-stage-grid");

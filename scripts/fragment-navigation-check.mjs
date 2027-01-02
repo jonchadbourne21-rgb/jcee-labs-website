@@ -52,15 +52,21 @@ try {
     uploadThroughput: 5_000_000,
   });
   const targets = [
-    ["/research", "builds-and-experiments"],
-    ["/solutions", "assessment"],
-    ["/solutions", "build"],
-    ["/solutions", "design-partners"],
-    // The homepage no longer links to /technology#current-integration; that
-    // anchor is still covered by the direct-link check below.
-    // Homepage capability cards open their detail entries on /technology.
-    ["/technology", "detail-authorization"],
-    ["/technology", "detail-qualification"],
+    ["/solutions", "agent-governance", "/"],
+    ["/solutions", "recovery-audit", "/"],
+    ["/solutions", "order-reconciliation", "/"],
+    ["/solutions", "human-approval", "/solutions"],
+    ["/solutions", "agent-authorization", "/solutions"],
+    ["/solutions", "durable-execution", "/solutions"],
+    ["/solutions", "agent-testing", "/solutions"],
+    ["/solutions", "knowledge-governance", "/solutions"],
+    ["/solutions", "assessment", "/services"],
+    ["/solutions", "build", "/services"],
+    ["/solutions", "design-partners", "/services"],
+    ["/research", "builds-and-experiments", "/products"],
+    ["/technology", "detail-authorization", "/solutions"],
+    ["/technology", "detail-governed-knowledge", "/solutions"],
+    ["/technology", "detail-durable-recovery", "/solutions"],
   ];
   let checked = 0;
   async function atTarget(route, id, label) {
@@ -129,18 +135,23 @@ try {
       await send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-motion", value: reducedMotion }],
       });
-      for (const [route, id] of targets) {
-        await navigate(send, base, "/");
+      for (const [route, id, source] of targets) {
+        await navigate(send, base, source);
         const href = `${prefix}${route}#${id}`;
         const clicked = await evaluate(
           send,
           `(() => {
-          const link = [...document.querySelectorAll('a')].find(a => a.getAttribute('href') === ${JSON.stringify(href)});
+          const link = [...document.querySelectorAll('a[href]')].find(a => {
+            const target = new URL(a.href, location.href);
+            return target.origin === location.origin
+              && target.pathname.replace(/\\/+$/, '') === ${JSON.stringify(prefix + route)}
+              && target.hash === ${JSON.stringify("#" + id)};
+          });
           link?.click(); return !!link;
         })()`
         );
-        assert.ok(clicked, `Missing homepage link ${href}`);
-        await atTarget(route, id, `${name}/${reducedMotion} homepage click`);
+        assert.ok(clicked, `Missing link ${href}`);
+        await atTarget(route, id, `${name}/${reducedMotion} link click`);
         await send("Page.reload", { ignoreCache: true });
         await sleep(200);
         await atTarget(route, id, `${name}/${reducedMotion} reload`);

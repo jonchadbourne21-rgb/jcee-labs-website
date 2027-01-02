@@ -16,7 +16,7 @@ try {
   const base=`http://127.0.0.1:${port}`;
   await waitForUrl(base,'production footer server');
   client=await connect(debug);
-  for(const route of ['/','/assurance']) for(const width of [1440,1280,768,390,320]) {
+  for(const route of ['/solutions','/assurance']) for(const width of [1440,1280,768,390,320]) {
     await client.send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<=390});
     await navigate(client.send,base,route);
     await client.send('Runtime.evaluate',{expression:`document.querySelector('.brand-footer').scrollIntoView({block:'start'});`});
@@ -25,7 +25,7 @@ try {
       const f=document.querySelector('.brand-footer');
       const sel=x=>f.querySelector(x);
       const pos=x=>{const r=sel(x).getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,top:r.top+scrollY,bottom:r.bottom+scrollY}};
-      return {text:f.innerText,tag:sel('.brand-footer-wordmark').innerText,founder:sel('.footer-founder').innerText,founderHref:sel('.footer-founder').getAttribute('href'),links:[...sel('.brand-footer-links').querySelectorAll('a')].map(x=>x.getAttribute('href')),logo:[...f.querySelectorAll('.animated-brand svg')].some(x=>x.getBoundingClientRect().width>0&&x.querySelectorAll('path').length>0&&x.querySelectorAll('animateTransform').length===4)&&sel('.animated-brand-link')?.getAttribute('aria-label')==='JCEE WorldLab home',width:innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,top:pos('.brand-footer-wordmark'),nav:pos('.brand-footer-links'),field:pos('.brand-footer-field'),identity:pos('.brand-footer-bottom-identity'),founderPos:pos('.footer-founder'),lockup:pos('.animated-brand'),meta:pos('.brand-footer-meta'),footerRect:((r)=>({x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}))(f.getBoundingClientRect())};
+      return {text:f.innerText,tag:sel('.brand-footer-wordmark').innerText,founder:sel('.footer-founder').innerText,founderHref:sel('.footer-founder').getAttribute('href'),links:[...sel('.brand-footer-links').querySelectorAll('a')].map(x=>x.getAttribute('href')),logo:!!sel('.vydrall-footer-name img')?.naturalWidth && sel('.vydrall-footer-name span')?.textContent.trim()==='Vydrall',width:innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,top:pos('.brand-footer-wordmark'),nav:pos('.brand-footer-links'),field:pos('.brand-footer-field'),identity:pos('.brand-footer-bottom-identity'),founderPos:pos('.footer-founder'),lockup:pos('.vydrall-footer-name'),meta:pos('.brand-footer-meta'),footerRect:((r)=>({x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}))(f.getBoundingClientRect())};
     })()`});
     assert.ok(!state.exceptionDetails,'Footer DOM evaluation failed');
     const v=state.result.value;
@@ -49,14 +49,14 @@ try {
     const rect=v.footerRect;
     if(width>=1001) {
       assert.ok(Math.abs(rect.x)<=1 && Math.abs(rect.width-v.clientWidth)<=1,'footer must span the desktop viewport');
-      assert.ok(Math.abs(v.field.left)<=1 && Math.abs(v.field.right-v.clientWidth)<=1,'footer field must reach both edges');
-      assert.ok(Math.abs(v.lockup.left-v.nav.left)<=1 && Math.abs(v.lockup.right-v.nav.right)<=1,'brand must span the navigation grid');
-      assert.ok(Math.abs((v.founderPos.left+v.founderPos.right)/2-v.clientWidth/2)<=1,'founder credit must be centered');
+      assert.ok(Math.abs((v.field.left+v.field.right)-v.clientWidth)<=2 && v.field.width>=v.nav.width-1 && v.field.right<=v.clientWidth+1,'footer field must be centered and span its content frame');
+      assert.ok(v.lockup.left>=v.nav.left-1 && v.lockup.right<=v.nav.right+1,'brand must fit within the navigation grid');
+      assert.ok(Math.abs(v.founderPos.left-v.lockup.left)<=1 && v.founderPos.right<=v.nav.right+1,'founder credit must align under the brand');
     }
 
     const ss=await client.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:true,clip:{...rect,scale:1}});
     const bytes=Buffer.from(ss.data,'base64');
-    const name=`footer-${route==='/'?'home':'assurance'}-${width}.png`;
+    const name=`footer-${route.slice(1)}-${width}.png`;
     await writeFile(path.join(out,name),bytes);
     rows.push({route,width,name,sha256:createHash('sha256').update(bytes).digest('hex'),pass:true});
   }
